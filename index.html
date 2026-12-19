@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b0f19">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-slgNHdRiFF7B3Fk9TqwojTacadBHRKoaUseRV/ptbhQ=&#x27; https://maps.googleapis.com https://maps.gstatic.com https://www.youtube.com https://s.ytimg.com https://www.youtube-nocookie.com; style-src &#x27;unsafe-inline&#x27; https://fonts.googleapis.com; font-src data: https://fonts.gstatic.com; img-src &#x27;self&#x27; data: blob: https://i.ytimg.com https://i1.ytimg.com https://i2.ytimg.com https://i3.ytimg.com https://i4.ytimg.com https://maps.googleapis.com https://maps.gstatic.com https://tile.openstreetmap.org; connect-src &#x27;self&#x27; https://api.bigdatacloud.net https://overpass-api.de https://api.open-meteo.com https://api.met.no https://maps.googleapis.com https://maps.gstatic.com https://www.youtube.com https://www.youtube-nocookie.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://vtvgo.vn; media-src &#x27;self&#x27; data: blob: https://translate.google.com; manifest-src &#x27;self&#x27;; worker-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-tlr7gdeEqX9NRKTXsQ1LAtPJJ1V54JJbNv8JHpS5hDM=&#x27; https://maps.googleapis.com https://maps.gstatic.com https://www.youtube.com https://s.ytimg.com https://www.youtube-nocookie.com; style-src &#x27;unsafe-inline&#x27; https://fonts.googleapis.com; font-src data: https://fonts.gstatic.com; img-src &#x27;self&#x27; data: blob: https://i.ytimg.com https://i1.ytimg.com https://i2.ytimg.com https://i3.ytimg.com https://i4.ytimg.com https://maps.googleapis.com https://maps.gstatic.com https://tile.openstreetmap.org; connect-src &#x27;self&#x27; https://api.bigdatacloud.net https://overpass-api.de https://api.open-meteo.com https://api.met.no https://maps.googleapis.com https://maps.gstatic.com https://www.youtube.com https://www.youtube-nocookie.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://vtvgo.vn; media-src &#x27;self&#x27; data: blob: https://translate.google.com; manifest-src &#x27;self&#x27;; worker-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
 <title>PHAN ĐẠI VƯƠNG • Omoda C5 Luxury</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMxMTE1MWQiLz48cGF0aCBkPSJNMTQgMTUgMzIgNDkgNTAgMTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmNDA1NSIgc3Ryb2tlLXdpZHRoPSI5Ii8+PC9zdmc+">
 <style>/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */
@@ -831,6 +831,104 @@ html[data-omoda-fx="quiet"] .duo-shell .hub-grid::before{animation:none;opacity:
 ;
 
 'use strict';
+/* Background audio policy & silent top-level keep-alive channel (enabled by default). */
+(function(root){
+  'use strict';
+  const KEY='omoda-background-audio-v1';
+  let enabled=true, playingWanted=false, keepAudio=null, keepUrl=null, primed=false;
+  try{const v=root.localStorage?.getItem(KEY);if(v==='0')enabled=false;}catch{}
+  function ensureAudio(){
+    if(keepAudio||!root.document)return keepAudio;
+    try{
+      const buf=new Uint8Array(44+8000), dv=new DataView(buf.buffer);
+      buf.set([82,73,70,70],0); dv.setUint32(4,8036,true);
+      buf.set([87,65,86,69,102,109,116,32],8); dv.setUint32(16,16,true);
+      dv.setUint16(20,1,true); dv.setUint16(22,1,true);
+      dv.setUint32(24,8000,true); dv.setUint32(28,8000,true);
+      dv.setUint16(32,1,true); dv.setUint16(34,8,true);
+      buf.set([100,97,116,97],36); dv.setUint32(40,8000,true);
+      buf.fill(128,44);
+      keepUrl=root.URL.createObjectURL(new Blob([buf],{type:'audio/wav'}));
+      const a=root.document.createElement('audio');
+      a.src=keepUrl; a.loop=true; a.preload='auto'; a.volume=0.001; a.playsInline=true;
+      a.setAttribute('playsinline',''); a.setAttribute('aria-hidden','true');
+      a.dataset.omodaKeepalive='1';
+      (root.document.body||root.document.documentElement).appendChild(a);
+      keepAudio=a;
+    }catch{}
+    return keepAudio;
+  }
+  function syncKeepAlive(){
+    const a=ensureAudio();
+    try{if(enabled&&playingWanted&&root.navigator?.audioSession)root.navigator.audioSession.type='playback';}catch{}
+    if(!a)return;
+    if(enabled&&playingWanted){
+      if(a.paused)a.play().catch(()=>{});
+    }else if(!a.paused){
+      try{a.pause();}catch{}
+    }
+  }
+  function prime(){
+    if(primed)return;
+    const a=ensureAudio();
+    if(!a)return;
+    primed=true;
+    if(enabled&&playingWanted)syncKeepAlive();
+  }
+  if(root.document){
+    root.addEventListener('pointerdown',prime,{passive:true,capture:true});
+    root.addEventListener('keydown',prime,{passive:true,capture:true});
+    root.document.addEventListener('visibilitychange',()=>{if(enabled&&playingWanted)syncKeepAlive();});
+  }
+  function set(val){
+    enabled=val!==false;
+    try{root.localStorage?.setItem(KEY,enabled?'1':'0');}catch{}
+    syncKeepAlive();
+    try{root.dispatchEvent(new Event('omoda-youtube-renderability'));}catch{}
+    renderSetting();
+  }
+  let checkbox=null, statusEl=null;
+  function renderSetting(){
+    if(!checkbox?.isConnected)return;
+    checkbox.checked=enabled;
+    if(statusEl)statusEl.textContent=enabled
+      ?'Đang bật · Tiếp tục phát nhạc khi ẩn trang hoặc chuyển sang tab khác.'
+      :'Đang tắt · Tự tạm dừng nhạc khi rời khỏi tab.';
+  }
+  function mountSetting(){
+    const doc=root.document;
+    if(!doc)return;
+    const body=doc.querySelector('.duo-settings:not(.duo-media-dialog) .duo-settings-body');
+    if(!body||body.querySelector('#omoda-bg-audio-setting'))return;
+    const section=doc.createElement('section'), title=doc.createElement('h3');
+    const label=doc.createElement('label'), desc=doc.createElement('p'), info=doc.createElement('p');
+    section.id='omoda-bg-audio-setting';
+    title.textContent='Phát nhạc chạy nền';
+    checkbox=doc.createElement('input');
+    checkbox.type='checkbox';
+    checkbox.checked=enabled;
+    checkbox.setAttribute('aria-describedby','omoda-bg-audio-info');
+    checkbox.addEventListener('change',()=>set(checkbox.checked));
+    label.append(checkbox,' Cho phép chạy nền nhạc khi trang ẩn hoặc chuyển tab khác');
+    desc.textContent='Duy trì âm thanh YouTube, Nhạc thiết bị và nút điều khiển màn hình khóa (MediaSession) khi chuyển tab hoặc thu nhỏ trình duyệt.';
+    info.id='omoda-bg-audio-info';
+    info.setAttribute('role','status');
+    statusEl=info;
+    section.append(title,label,desc,info);
+    body.prepend(section);
+    renderSetting();
+  }
+  if(root.document){
+    if(root.document.readyState==='loading')root.document.addEventListener('DOMContentLoaded',mountSetting,{once:true});
+    else mountSetting();
+    if(root.MutationObserver)new root.MutationObserver(mountSetting).observe(root.document.documentElement,{subtree:true,childList:true});
+  }
+  root.OmodaBgPolicy=Object.freeze({
+    enabled:()=>enabled,
+    set,
+    syncPlaying(active){playingWanted=Boolean(active);syncKeepAlive();}
+  });
+})(globalThis);
 // Local-only adapters: keep all calls to the reference site's private backend disabled.
 /* Native visible iframe for when the YouTube API bridge cannot initialize. */
 (function(root){
@@ -888,7 +986,13 @@ html[data-omoda-fx="quiet"] .duo-shell .hub-grid::before{animation:none;opacity:
     }
   }
   function visible(){
-    if(wrap.hidden||document.hidden||(document.fullscreenElement&&!document.fullscreenElement.contains(frame)))return false;
+    if(wrap.hidden)return false;
+    if(window.OmodaBgPolicy?.enabled?.()!==false){
+      if(document.hidden)return true;
+      const r=frame.getBoundingClientRect();
+      return r.width>0&&r.height>0;
+    }
+    if(document.hidden||(document.fullscreenElement&&!document.fullscreenElement.contains(frame)))return false;
     const r=frame.getBoundingClientRect();
     if(r.width<200||r.height<200)return false;
     const vw=window.visualViewport?.width||innerWidth,vh=window.visualViewport?.height||innerHeight;
@@ -908,8 +1012,10 @@ html[data-omoda-fx="quiet"] .duo-shell .hub-grid::before{animation:none;opacity:
     const d=media?.dataset;
     const selection=d?.ytSelection||requested||"";
     const dropNative=()=>{nativeFrame?.remove();nativeFrame=null;};
-    if(d?.viewMode==="local"||(nativeSource&&document.hidden)){dropNative();hideDock(true);return;}
+    const bgOk=window.OmodaBgPolicy?.enabled?.()!==false;
+    if(d?.viewMode==="local"||(!bgOk&&nativeSource&&document.hidden)){dropNative();hideDock(true);return;}
     if(!selection){dropNative();hideDock(true);return;}
+    if(bgOk&&document.hidden&&!wrap.hidden)return;
     const r=anchor?.getBoundingClientRect();
     const width=window.innerWidth, height=window.innerHeight;
     const canDock=width>=218&&height>=270;
@@ -2502,6 +2608,7 @@ function omodaFindPinned(query){
       if(!audio.paused)return; // Ignore a queued event from a previous source.
       active=false;
       if(wanted&&interrupted)recover();
+      else if(wanted&&env.document?.hidden&&!isUserPaused&&env.OmodaBgPolicy?.enabled?.()!==false){interrupted=true;recover();}
       else if(!audio.ended)wanted=false; // Do not override a native Pause.
       emit();
     });
@@ -3136,7 +3243,7 @@ function omodaFindPinned(query){
   const player=()=>window.OmodaLocalAudio;
   const action=(localAction,ytAction)=>arg=>selected==='local'?localAction(player(),arg):ytAction(youtube?.controls,arg);
   const ms=window.OmodaMediaSession.create({
-    allowAction:name=>selected==='local'||name==='pause'||name==='stop'||window.omodaYT?.visible(),
+    allowAction:name=>selected==='local'||name==='pause'||name==='stop'||window.OmodaBgPolicy?.enabled?.()!==false||window.omodaYT?.visible(),
     actions:{
       play:action(p=>p.start(true),v=>v?.play()),
       pause:action(p=>p.pause(true),v=>v?.pause()),
@@ -3149,12 +3256,19 @@ function omodaFindPinned(query){
     }
   });
   function display(){
+    const bgOk=window.OmodaBgPolicy?.enabled?.()!==false;
     if(selected==='local'&&local?.file){
+      window.OmodaBgPolicy?.syncPlaying?.(false);
       ms.update({track:{id:'local:'+local.index,title:local.file.name,artist:'Nhạc thiết bị',album:'OMODA C5',
         artwork:[{src:'./icon-512.png',sizes:'512x512',type:'image/png'}]},playing:local.playing,duration:local.duration,position:local.time,rate:local.rate});
     }else if(selected==='youtube'&&youtube?.track){
-      ms.update({...youtube,playing:youtube.playing&&window.omodaYT?.visible()});
-    }else ms.clear();
+      const activePlay=Boolean(youtube.playing&&(bgOk||window.omodaYT?.visible()));
+      window.OmodaBgPolicy?.syncPlaying?.(activePlay);
+      ms.update({...youtube,playing:activePlay});
+    }else{
+      window.OmodaBgPolicy?.syncPlaying?.(false);
+      ms.clear();
+    }
   }
   function volumes(){
     const el=player()?.audio;
@@ -3414,7 +3528,7 @@ S.current=Ji(c,o.OverlayView),C.current=new o.TrafficLayer;let l=()=>F(c.getRend
    if(!owner.owns()){
      if(nativeClaim.current)return;
      // Playback using YouTube's native controls must work when this is the active tab.
-     if(document.activeElement!==g.getIframe?.()){g.pauseVideo();return;}
+     if(document.activeElement!==g.getIframe?.()&&!(document.hidden&&window.OmodaBgPolicy?.enabled?.()!==false)){g.pauseVideo();return;}
      const revision=production.current.snapshot().generation, requested=n.id;
      const marker=nativeClaim.current={};
      void owner.request().then(granted=>{
@@ -3461,7 +3575,7 @@ S.current=Ji(c,o.OverlayView),C.current=new o.TrafficLayer;let l=()=>F(c.getRend
  const player=o.current;if(player&&h.current&&player.getPlayerState()!==fa.PLAYING){
   h.current=!1;s.current.transitionUntil=performance.now()+1800;try{player.playVideo();}catch{}
  }e();});};
- return e(),document.addEventListener("resume",restore),window.addEventListener("pageshow",restore),document.addEventListener(`visibilitychange`,e),window.addEventListener(`omoda-youtube-renderability`,e),window.addEventListener(`resize`,e),window.addEventListener(`pageshow`,e),document.addEventListener(`fullscreenchange`,e),()=>{document.removeEventListener("resume",restore),window.removeEventListener("pageshow",restore),document.removeEventListener(`visibilitychange`,e),window.removeEventListener(`omoda-youtube-renderability`,e),window.removeEventListener(`resize`,e),window.removeEventListener(`pageshow`,e),document.removeEventListener(`fullscreenchange`,e)}},[t.visible,y,b]),(0,l.useEffect)(()=>{let e=window.setInterval(()=>{let e=o.current,t=s.current;if(e&&!m.current&&navigator.onLine)try{if(t.playlist?.anchor||(x(e),_a(e)!==t.id||!t.id))return;
+ const bgGuard=()=>{if(document.hidden&&window.OmodaBgPolicy?.enabled?.()!==false&&s.current.playing&&owner.owns()&&!u.current){s.current.transitionUntil=Math.max(s.current.transitionUntil||0,performance.now()+3200);window.OmodaBgPolicy?.syncPlaying?.(!0);for(const ms of [120,550,1400])window.setTimeout(()=>{if(!document.hidden||window.OmodaBgPolicy?.enabled?.()===false||!s.current.playing||!owner.owns())return;const pl=o.current;try{if(pl&&pl.getPlayerState?.()===fa.PAUSED){s.current.transitionUntil=performance.now()+2e3;pl.playVideo();}}catch{}},ms);}};const onVis=()=>{bgGuard();e();};return e(),document.addEventListener("resume",restore),window.addEventListener("pageshow",restore),document.addEventListener(`visibilitychange`,onVis),window.addEventListener(`omoda-youtube-renderability`,e),window.addEventListener(`resize`,e),window.addEventListener(`pageshow`,e),document.addEventListener(`fullscreenchange`,e),()=>{document.removeEventListener("resume",restore),window.removeEventListener("pageshow",restore),document.removeEventListener(`visibilitychange`,onVis),window.removeEventListener(`omoda-youtube-renderability`,e),window.removeEventListener(`resize`,e),window.removeEventListener(`pageshow`,e),document.removeEventListener(`fullscreenchange`,e)}},[t.visible,y,b]),(0,l.useEffect)(()=>{let e=window.setInterval(()=>{let e=o.current,t=s.current;if(e&&!m.current&&navigator.onLine)try{if(t.playlist?.anchor||(x(e),_a(e)!==t.id||!t.id))return;
    const observation=activity(e,e.getPlayerState());
    if(observation)recovery.current.sample(observation);
    let n=e.getCurrentTime()||0,i=e.getDuration()||0,a=e.isMuted(),o=e.getVolume();if(i<=0)return;(n>0||!t.seconds)&&(t.seconds=n),r(e=>e.currentTime===n&&e.duration===i&&e.isMuted===a&&e.volume===o?e:{...e,currentTime:n,duration:i,isMuted:a,volume:o})}catch{}},500),t=()=>{d.current=s.current.playing,recovery.current.suspend(),y({offline:!0})},n=()=>{y({offline:!1});let e=d.current||u.current||f.current;d.current=!1;let t=s.current;if(e&&t.playing&&(t.id||t.playlist)&&owner.owns()&&!m.current&&window.omodaYT.visible()&&window.OmodaSound.owns("youtube")){
