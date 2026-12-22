@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b0f19">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-dT1gH5bTelJNAkTGzp+PctzEIiytoEpSzPsvl6BoU08=&#x27; https://maps.googleapis.com https://maps.gstatic.com https://www.youtube.com https://s.ytimg.com https://www.youtube-nocookie.com; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://fonts.googleapis.com; font-src &#x27;self&#x27; data: https://fonts.gstatic.com; img-src &#x27;self&#x27; data: blob: https://i.ytimg.com https://i1.ytimg.com https://i2.ytimg.com https://i3.ytimg.com https://i4.ytimg.com https://maps.googleapis.com https://maps.gstatic.com https://tile.openstreetmap.org; connect-src &#x27;self&#x27; https://fonts.googleapis.com https://fonts.gstatic.com https://api.bigdatacloud.net https://overpass-api.de https://api.open-meteo.com https://api.met.no https://maps.googleapis.com https://maps.gstatic.com https://www.youtube.com https://www.youtube-nocookie.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://vtvgo.vn; media-src &#x27;self&#x27; data: blob: https://translate.google.com; manifest-src &#x27;self&#x27;; worker-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-z/L+qAjONrne04A8Ctawse4gpWcReetWl1ZKzNpehWE=&#x27; https://maps.googleapis.com https://maps.gstatic.com https://www.youtube.com https://s.ytimg.com https://www.youtube-nocookie.com; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://fonts.googleapis.com; font-src &#x27;self&#x27; data: https://fonts.gstatic.com; img-src &#x27;self&#x27; data: blob: https://i.ytimg.com https://i1.ytimg.com https://i2.ytimg.com https://i3.ytimg.com https://i4.ytimg.com https://maps.googleapis.com https://maps.gstatic.com https://tile.openstreetmap.org; connect-src &#x27;self&#x27; https://fonts.googleapis.com https://fonts.gstatic.com https://api.bigdatacloud.net https://overpass-api.de https://api.open-meteo.com https://api.met.no https://maps.googleapis.com https://maps.gstatic.com https://www.youtube.com https://www.youtube-nocookie.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://vtvgo.vn; media-src &#x27;self&#x27; data: blob: https://translate.google.com; manifest-src &#x27;self&#x27;; worker-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
 <title>PHAN ĐẠI VƯƠNG • Omoda C5 Luxury</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMxMTE1MWQiLz48cGF0aCBkPSJNMTQgMTUgMzIgNDkgNTAgMTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmNDA1NSIgc3Ryb2tlLXdpZHRoPSI5Ii8+PC9zdmc+">
 <style>/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */
@@ -3183,8 +3183,22 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRkZwAQBXRUJQVlA4WAoAAAAQA
   let lastSkipAt = 0;
   let autoplayPendingUnlock = false;
   let consecutiveSkips = 0;
+  let adSkipCapability = "PLATFORM_RESTRICTED_IFRAME";
+  let adSkippedCount = 0;
 
   let session = loadSession();
+
+  /* Listen for real-time status from permitted companion extension / WebView host */
+  global.addEventListener?.("message", (ev) => {
+    const d = ev?.data;
+    if (!d || d.type !== "OMODA_YT_ADSKIP_STATUS") return;
+    if (typeof ev.origin === "string" && !/^https:\/\/(www\.|m\.)?youtube(-nocookie)?\.com$/i.test(ev.origin)) {
+      return;
+    }
+    adSkipCapability = d.state || "ACTIVE_READY";
+    if (Number.isFinite(d.skippedCount)) adSkippedCount = d.skippedCount;
+    logEvent(lastKnownState, adSkipCapability, null, d.detail || "companion-adskip", `skipped=${adSkippedCount}`);
+  });
 
   function loadSession() {
     try {
@@ -3233,6 +3247,8 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRkZwAQBXRUJQVlA4WAoAAAAQA
       lastTitle: session.title,
       lastPosition: session.position,
       logCount: logs.length,
+      adSkipCapability,
+      adSkippedCount,
     };
   }
 
@@ -4295,6 +4311,16 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRkZwAQBXRUJQVlA4WAoAAAAQA
         h("span", null, label)
       );
 
+    const yt = global.OmodaYTWatchdog;
+    const ytSnap = useSyncExternalStore(
+      yt ? yt.subscribe : () => () => {},
+      yt ? yt.getSnapshot : () => ({ adSkipCapability: "PLATFORM_RESTRICTED_IFRAME", adSkippedCount: 0 })
+    );
+    const adSkipText =
+      ytSnap.adSkipCapability === "PLATFORM_RESTRICTED_IFRAME"
+        ? "Giới hạn trình duyệt (Cross-Origin IFrame) — cài Extension đi kèm (extensions/youtube-auto-skip) hoặc dùng YouTube Premium"
+        : `Đang hoạt động (${ytSnap.adSkipCapability} · Đã bỏ qua: ${ytSnap.adSkippedCount || 0})`;
+
     return h(
       "section",
       { "aria-label": "Thiết lập quyền & AI yên tĩnh" },
@@ -4302,6 +4328,7 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRkZwAQBXRUJQVlA4WAoAAAAQA
       h("p", null, "Ứng dụng tắt toàn bộ tiếng bíp, âm báo, TTS và audio ngoài — chỉ phát duy nhất nhạc từ YouTube."),
       row("Vị trí GPS chính xác cao", gpsState.permission),
       row("Micro giọng nói (chỉ xin khi chủ động bật)", mic),
+      h("p", null, h("strong", null, "Tự bỏ qua quảng cáo YouTube: "), adSkipText),
       h("hr", { style: { opacity: 0.15, margin: "10px 0" } }),
       h("strong", null, "Công tắc Tự động hóa AI (Chế độ không gây ồn):"),
       toggleRow("autoPlayYouTube", "Tự động phát tiếp nhạc YouTube khi mở ứng dụng"),
