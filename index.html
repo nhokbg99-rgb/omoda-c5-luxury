@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b0f19">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-9CR9iDxQlQFkHBEf5sOmIJNQLOodU4EUVdD7GAqKFUs=&#x27; https://maps.googleapis.com https://maps.gstatic.com https://www.youtube.com https://s.ytimg.com https://www.youtube-nocookie.com; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://fonts.googleapis.com; font-src &#x27;self&#x27; data: https://fonts.gstatic.com; img-src &#x27;self&#x27; data: blob: https://i.ytimg.com https://i1.ytimg.com https://i2.ytimg.com https://i3.ytimg.com https://i4.ytimg.com https://maps.googleapis.com https://maps.gstatic.com https://tile.openstreetmap.org; connect-src &#x27;self&#x27; https://fonts.googleapis.com https://fonts.gstatic.com https://api.bigdatacloud.net https://overpass-api.de https://api.open-meteo.com https://api.met.no https://maps.googleapis.com https://maps.gstatic.com https://www.youtube.com https://www.youtube-nocookie.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://vtvgo.vn; media-src &#x27;self&#x27; data: blob: https://translate.google.com; manifest-src &#x27;self&#x27;; worker-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-n+22U1r8vDIfYIhWFdJOsnPFU85bqVBeTiec1vkfCyw=&#x27; https://maps.googleapis.com https://maps.gstatic.com https://www.youtube.com https://s.ytimg.com https://www.youtube-nocookie.com; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://fonts.googleapis.com; font-src &#x27;self&#x27; data: https://fonts.gstatic.com; img-src &#x27;self&#x27; data: blob: https://i.ytimg.com https://i1.ytimg.com https://i2.ytimg.com https://i3.ytimg.com https://i4.ytimg.com https://maps.googleapis.com https://maps.gstatic.com https://tile.openstreetmap.org; connect-src &#x27;self&#x27; https://fonts.googleapis.com https://fonts.gstatic.com https://api.bigdatacloud.net https://overpass-api.de https://api.open-meteo.com https://api.met.no https://maps.googleapis.com https://maps.gstatic.com https://www.youtube.com https://www.youtube-nocookie.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://vtvgo.vn; media-src &#x27;self&#x27; data: blob: https://translate.google.com; manifest-src &#x27;self&#x27;; worker-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
 <title>PHAN ĐẠI VƯƠNG • Omoda C5 Luxury</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMxMTE1MWQiLz48cGF0aCBkPSJNMTQgMTUgMzIgNDkgNTAgMTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmNDA1NSIgc3Ryb2tlLXdpZHRoPSI5Ii8+PC9zdmc+">
 <style>/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */
@@ -2839,6 +2839,62 @@ html[data-omoda-perf="low"] .duo-shell .cockpit-weather-bar.is-floating-dock {
   }
 }
 
+/* Human-in-the-Loop Undo Skip Toast & Privacy Store Controls */
+.omoda-undo-toast {
+  position: fixed;
+  right: 18px;
+  bottom: 62px;
+  z-index: 9990;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 13px;
+  border-radius: 12px;
+  background: rgba(8, 16, 32, 0.92);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(56, 189, 248, 0.34);
+  box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.85);
+  color: #f1f5f9;
+  font-family: var(--cockpit-font-sans);
+  font-size: 12px;
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.omoda-undo-toast.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
+}
+
+.omoda-undo-btn {
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 0;
+  background: #38bdf8;
+  color: #04101f;
+  font-weight: 700;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.omoda-privacy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  border-radius: 9px;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.34);
+  color: #e0f2fe;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
 
 </style>
 </head>
@@ -3525,6 +3581,347 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRkZwAQBXRUJQVlA4WAoAAAAQA
       notify();
     },
     enforceSingletonIframes,
+  });
+})(globalThis);
+
+;
+/* === MODULE: cockpit/privacy-sponsor-shield.js === */
+/* ==========================================================================
+   OMODA C5 LUXURY — ZERO-LOGIN PRIVACY STORE (INDEXEDDB), AI SPONSOR SHIELD,
+   HUMAN-IN-THE-LOOP UNDO TOAST, KEYBOARD SHORTCUTS & <smart-yt-player> SDK
+   - 100% Zero-Login local storage (IndexedDB + JSON Export/Import).
+   - Calls /api/ai-segments to detect [start, end, category, confidence].
+   - Seamless skip + Undo Skip toast + false-positive local exclusion.
+   - Standard media keyboard shortcuts (Space/K, J/L, M, F) — zero noise.
+   - Registers embeddable Web Component <smart-yt-player>.
+   ========================================================================== */
+(function (global) {
+  "use strict";
+
+  if (global.OmodaPrivacyShield) return;
+
+  const DB_NAME = "omoda_c5_privacy_db";
+  const DB_VER = 1;
+  const STATS_KEY = "omoda.privacy.shield.v1";
+
+  const subs = new Set();
+  let dbPromise = null;
+  let lastUndo = null;
+  let toastTimer = null;
+
+  let state = loadState();
+
+  function loadState() {
+    try {
+      const raw = JSON.parse(global.localStorage?.getItem(STATS_KEY) || "null");
+      if (raw && typeof raw === "object") {
+        return {
+          enabled: raw.enabled !== false,
+          savedSeconds: Number(raw.savedSeconds || 0),
+          skippedCount: Number(raw.skippedCount || 0),
+          historyCount: Number(raw.historyCount || 0),
+          exclusions: Array.isArray(raw.exclusions) ? raw.exclusions.slice(-100) : [],
+          lastToast: null,
+        };
+      }
+    } catch {}
+    return {
+      enabled: true,
+      savedSeconds: 0,
+      skippedCount: 0,
+      historyCount: 0,
+      exclusions: [],
+      lastToast: null,
+    };
+  }
+
+  let cachedSnapshot = { ...state };
+
+  function emit() {
+    cachedSnapshot = { ...state };
+    try {
+      global.localStorage?.setItem(
+        STATS_KEY,
+        JSON.stringify({
+          enabled: state.enabled,
+          savedSeconds: state.savedSeconds,
+          skippedCount: state.skippedCount,
+          historyCount: state.historyCount,
+          exclusions: state.exclusions,
+        })
+      );
+    } catch {}
+    subs.forEach((fn) => {
+      try { fn(cachedSnapshot); } catch {}
+    });
+  }
+
+  /* 1. IndexedDB Zero-Login Privacy Store */
+  function openDb() {
+    if (dbPromise) return dbPromise;
+    if (!global.indexedDB) return Promise.resolve(null);
+    dbPromise = new Promise((resolve) => {
+      try {
+        const req = global.indexedDB.open(DB_NAME, DB_VER);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains("history")) {
+            db.createObjectStore("history", { keyPath: "id" });
+          }
+          if (!db.objectStoreNames.contains("segments")) {
+            db.createObjectStore("segments", { keyPath: "videoId" });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => resolve(null);
+      } catch {
+        resolve(null);
+      }
+    });
+    return dbPromise;
+  }
+
+  async function recordWatchHistory(title, videoId = "") {
+    if (!title) return;
+    const db = await openDb();
+    if (!db) return;
+    try {
+      const tx = db.transaction("history", "readwrite");
+      const store = tx.objectStore("history");
+      const id = videoId || title.toLowerCase().slice(0, 64);
+      store.put({ id, videoId, title, watchedAt: Date.now() });
+      const countReq = store.count();
+      countReq.onsuccess = () => {
+        if (state.historyCount !== countReq.result) {
+          state.historyCount = countReq.result;
+          emit();
+        }
+      };
+    } catch {}
+  }
+
+  async function getAllHistory() {
+    const db = await openDb();
+    if (!db) return [];
+    return new Promise((resolve) => {
+      try {
+        const tx = db.transaction("history", "readonly");
+        const req = tx.objectStore("history").getAll();
+        req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : []);
+        req.onerror = () => resolve([]);
+      } catch {
+        resolve([]);
+      }
+    });
+  }
+
+  async function exportBackupJson() {
+    const history = await getAllHistory();
+    const payload = {
+      app: "OMODA C5 Luxury Digital Cockpit",
+      exportedAt: new Date().toISOString(),
+      privacyStats: {
+        enabled: state.enabled,
+        savedSeconds: state.savedSeconds,
+        skippedCount: state.skippedCount,
+        exclusions: state.exclusions,
+      },
+      aiPrefs: global.OmodaSilentAI?.getPrefs?.() || {},
+      history,
+    };
+    const json = JSON.stringify(payload, null, 2);
+    if (global.document && global.URL?.createObjectURL) {
+      const blob = new Blob([json], { type: "application/json" });
+      const url = global.URL.createObjectURL(blob);
+      const a = global.document.createElement("a");
+      a.href = url;
+      a.download = "omoda-c5-privacy-backup.json";
+      a.click();
+      global.setTimeout(() => global.URL.revokeObjectURL(url), 1500);
+    }
+    return payload;
+  }
+
+  async function importBackupJson(jsonText) {
+    const parsed = typeof jsonText === "string" ? JSON.parse(jsonText) : jsonText;
+    if (!parsed || typeof parsed !== "object") throw new Error("Tệp JSON không hợp lệ");
+    if (parsed.privacyStats) {
+      state.enabled = parsed.privacyStats.enabled !== false;
+      state.savedSeconds = Number(parsed.privacyStats.savedSeconds || 0);
+      state.skippedCount = Number(parsed.privacyStats.skippedCount || 0);
+      state.exclusions = Array.isArray(parsed.privacyStats.exclusions)
+        ? parsed.privacyStats.exclusions.slice(-100)
+        : [];
+    }
+    if (parsed.aiPrefs && global.OmodaSilentAI?.setPref) {
+      Object.entries(parsed.aiPrefs).forEach(([k, v]) => global.OmodaSilentAI.setPref(k, Boolean(v)));
+    }
+    if (Array.isArray(parsed.history) && parsed.history.length > 0) {
+      const db = await openDb();
+      if (db) {
+        const tx = db.transaction("history", "readwrite");
+        const store = tx.objectStore("history");
+        parsed.history.slice(0, 500).forEach((item) => {
+          if (item && item.id && item.title) store.put(item);
+        });
+        state.historyCount = parsed.history.length;
+      }
+    }
+    emit();
+    return true;
+  }
+
+  /* 2. AI Sponsor / Segment Detection API Client */
+  async function detectSegments(videoId, duration, cues, threshold = 0.72) {
+    if (!state.enabled || !videoId || !Array.isArray(cues) || cues.length === 0) return [];
+    try {
+      const res = await global.fetch?.("/api/ai-segments", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ video_id: videoId, duration: Math.max(1, duration || 600), cues, threshold }),
+      });
+      if (!res || !res.ok) return [];
+      const segments = await res.json();
+      if (!Array.isArray(segments)) return [];
+      return segments.filter((s) => {
+        const key = `${videoId}:${s.start}-${s.end}`;
+        return !state.exclusions.includes(key) && Number(s.confidence) >= threshold;
+      });
+    } catch {
+      return [];
+    }
+  }
+
+  /* 3. Human-in-the-Loop Undo Skip Toast (Visual Only — Zero Sound) */
+  function ensureToastNode() {
+    if (!global.document) return null;
+    let el = global.document.getElementById("omoda-undo-skip-toast");
+    if (!el) {
+      el = global.document.createElement("div");
+      el.id = "omoda-undo-skip-toast";
+      el.className = "omoda-undo-toast";
+      el.setAttribute("role", "status");
+      el.setAttribute("aria-live", "polite");
+      el.innerHTML =
+        '<span class="omoda-undo-msg"></span>' +
+        '<button type="button" class="omoda-undo-btn">Hoàn tác</button>';
+      el.querySelector(".omoda-undo-btn")?.addEventListener("click", () => undoLastSkip());
+      (global.document.body || global.document.documentElement)?.appendChild(el);
+    }
+    return el;
+  }
+
+  function showUndoToast(videoId, segment, onSeekBack) {
+    const dur = Math.max(1, Math.round((segment.end || 0) - (segment.start || 0)));
+    state.savedSeconds += dur;
+    state.skippedCount += 1;
+    lastUndo = { videoId, segment, onSeekBack };
+    emit();
+
+    const el = ensureToastNode();
+    if (!el) return;
+    const msg = el.querySelector(".omoda-undo-msg");
+    if (msg) {
+      msg.textContent = `AI đã bỏ qua ${segment.category} (${dur}s) · Tiết kiệm ${state.savedSeconds}s`;
+    }
+    el.classList.add("is-visible");
+    if (toastTimer) global.clearTimeout(toastTimer);
+    toastTimer = global.setTimeout(() => {
+      el.classList.remove("is-visible");
+    }, 5500);
+  }
+
+  function undoLastSkip() {
+    if (!lastUndo) return;
+    const { videoId, segment, onSeekBack } = lastUndo;
+    const key = `${videoId}:${segment.start}-${segment.end}`;
+    if (!state.exclusions.includes(key)) {
+      state.exclusions = [...state.exclusions.slice(-99), key];
+    }
+    const dur = Math.max(1, Math.round((segment.end || 0) - (segment.start || 0)));
+    state.savedSeconds = Math.max(0, state.savedSeconds - dur);
+    try { onSeekBack?.(segment.start); } catch {}
+    lastUndo = null;
+    global.document?.getElementById("omoda-undo-skip-toast")?.classList.remove("is-visible");
+    emit();
+  }
+
+  /* 4. Standard Media Keyboard Shortcuts (Space/K, J/L, M, F) — Safe When Typing */
+  if (global.document) {
+    global.addEventListener(
+      "keydown",
+      (ev) => {
+        if (ev.defaultPrevented || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+        const tag = String(ev.target?.tagName || "").toUpperCase();
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || ev.target?.isContentEditable) return;
+        const k = ev.key.toLowerCase();
+        if (k === " " || k === "k") {
+          const btn =
+            global.document.querySelector('[data-testid="player-controls"] [data-testid="btn-play"]') ||
+            global.document.querySelector('[data-testid="player-controls"] button[aria-label*="Phát"]') ||
+            global.document.querySelector('[data-testid="player-controls"] button[aria-label*="Tạm dừng"]');
+          if (btn) { ev.preventDefault(); btn.click(); }
+        } else if (k === "l") {
+          const next = global.document.querySelector('[data-testid="player-controls"] [data-testid="btn-next"]');
+          if (next) { ev.preventDefault(); next.click(); }
+        } else if (k === "j") {
+          const prev = global.document.querySelector('[data-testid="player-controls"] [data-testid="btn-prev"]');
+          if (prev) { ev.preventDefault(); prev.click(); }
+        } else if (k === "m") {
+          const mute = global.document.querySelector('[data-testid="player-controls"] button[aria-label*="tiếng"]');
+          if (mute) { ev.preventDefault(); mute.click(); }
+        } else if (k === "f") {
+          if (global.document.fullscreenElement) global.document.exitFullscreen?.().catch?.(() => {});
+          else global.document.documentElement?.requestFullscreen?.().catch?.(() => {});
+        }
+      },
+      false
+    );
+
+    /* Observe currently playing YouTube title to persist Zero-Login IndexedDB History */
+    let lastRecordedTitle = "";
+    global.setInterval(() => {
+      const title = global.document?.querySelector('[data-testid="now-title"]')?.textContent?.trim() || "";
+      if (title && title !== lastRecordedTitle) {
+        lastRecordedTitle = title;
+        void recordWatchHistory(title);
+      }
+    }, 4000);
+  }
+
+  /* 5. Embeddable Web Component <smart-yt-player> (Shadow DOM SDK) */
+  if (global.customElements && !global.customElements.get("smart-yt-player")) {
+    class SmartYtPlayerElement extends global.HTMLElement {
+      connectedCallback() {
+        const videoId = (this.getAttribute("video-id") || "").replace(/[^a-zA-Z0-9_-]/g, "");
+        if (!videoId) return;
+        const shadow = this.shadowRoot || this.attachShadow({ mode: "open" });
+        shadow.innerHTML =
+          '<style>:host{display:block;width:100%;aspect-ratio:16/9;background:#040812;border-radius:12px;overflow:hidden}iframe{width:100%;height:100%;border:0}</style>' +
+          `<iframe src="https://www.youtube.com/embed/${videoId}?rel=0&modestbranding=1&iv_load_policy=3&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+      }
+    }
+    try {
+      global.customElements.define("smart-yt-player", SmartYtPlayerElement);
+    } catch {}
+  }
+
+  global.OmodaPrivacyShield = Object.freeze({
+    subscribe(fn) {
+      subs.add(fn);
+      return () => subs.delete(fn);
+    },
+    getSnapshot: () => cachedSnapshot,
+    setEnabled(val) {
+      state.enabled = Boolean(val);
+      emit();
+    },
+    detectSegments,
+    showUndoToast,
+    undoLastSkip,
+    recordWatchHistory,
+    exportBackupJson,
+    importBackupJson,
   });
 })(globalThis);
 
@@ -4321,6 +4718,19 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRkZwAQBXRUJQVlA4WAoAAAAQA
         ? "Chế độ trình duyệt CarPlay / WebView: tự làm sạch khung YouTube & tự bỏ qua bài lỗi; đăng nhập YouTube Premium trên trình duyệt để phát 100% không quảng cáo"
         : `Đang hoạt động (${ytSnap.adSkipCapability} · Đã bỏ qua: ${ytSnap.adSkippedCount || 0})`;
 
+    const shield = global.OmodaPrivacyShield;
+    const shieldSnap = useSyncExternalStore(
+      shield ? shield.subscribe : () => () => {},
+      shield ? shield.getSnapshot : () => ({ enabled: true, savedSeconds: 0, skippedCount: 0, historyCount: 0 })
+    );
+
+    const handleImportFile = (ev) => {
+      const file = ev.target?.files?.[0];
+      if (!file) return;
+      file.text().then((txt) => shield?.importBackupJson?.(txt)).catch(() => {});
+      ev.target.value = "";
+    };
+
     return h(
       "section",
       { "aria-label": "Thiết lập quyền & AI yên tĩnh" },
@@ -4336,7 +4746,48 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRkZwAQBXRUJQVlA4WAoAAAAQA
       toggleRow("autoRecovery", "Tự động phát hiện & khôi phục lỗi dừng nhạc YouTube (Watchdog)"),
       toggleRow("bodyLightSweep", "Hiệu ứng ánh sáng quét thân xe & viền kính mờ"),
       toggleRow("lowPowerMode", "Chế độ tiết kiệm pin / Giảm hiệu ứng (Low Power Mode)"),
-      toggleRow("handsFreeMic", "Điều khiển rảnh tay bằng Micro (mặc định tắt để tránh tạp âm)")
+      toggleRow("handsFreeMic", "Điều khiển rảnh tay bằng Micro (mặc định tắt để tránh tạp âm)"),
+      h("hr", { style: { opacity: 0.15, margin: "10px 0" } }),
+      h("strong", null, "Quyền riêng tư (Zero-Login IndexedDB) & AI Lọc Tài trợ:"),
+      h(
+        "label",
+        { style: { display: "flex", alignItems: "center", gap: "8px", margin: "6px 0", cursor: "pointer" } },
+        h("input", {
+          type: "checkbox",
+          checked: Boolean(shieldSnap.enabled),
+          onChange: (ev) => shield?.setEnabled?.(ev.target.checked),
+        }),
+        h("span", null, "AI bỏ qua phân đoạn tài trợ / Intro / Outro (kèm nút Hoàn tác)")
+      ),
+      h(
+        "p",
+        { style: { fontSize: "12px", opacity: 0.85 } },
+        `Lưu cục bộ (không cần đăng nhập): ${shieldSnap.historyCount} bài · Đã bỏ qua ${shieldSnap.skippedCount} đoạn (${shieldSnap.savedSeconds}s)`
+      ),
+      h(
+        "div",
+        { style: { display: "flex", gap: "8px", flexWrap: "wrap", marginTop: "6px" } },
+        h(
+          "button",
+          {
+            type: "button",
+            className: "omoda-privacy-btn",
+            onClick: () => void shield?.exportBackupJson?.(),
+          },
+          "Xuất dữ liệu JSON"
+        ),
+        h(
+          "label",
+          { className: "omoda-privacy-btn", style: { cursor: "pointer" } },
+          "Nhập dữ liệu JSON",
+          h("input", {
+            type: "file",
+            accept: "application/json,.json",
+            style: { display: "none" },
+            onChange: handleImportFile,
+          })
+        )
+      )
     );
   }
 
