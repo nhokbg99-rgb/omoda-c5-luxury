@@ -6,14 +6,7 @@
 <meta name="theme-color" content="#0b0f19">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-DZ/BNU10LYuSHgl32SPK+BEJF3DDELOoRWlym+Ko1MI=&#x27; https://maps.googleapis.com https://maps.gstatic.com https://www.youtube.com https://s.ytimg.com https://www.youtube-nocookie.com; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://fonts.googleapis.com; font-src &#x27;self&#x27; data: https://fonts.gstatic.com; img-src &#x27;self&#x27; data: blob: https://i.ytimg.com https://i1.ytimg.com https://i2.ytimg.com https://i3.ytimg.com https://i4.ytimg.com https://maps.googleapis.com https://maps.gstatic.com https://tile.openstreetmap.org; connect-src &#x27;self&#x27; https:; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://vtvgo.vn; media-src &#x27;self&#x27; data: blob: https:; manifest-src &#x27;self&#x27;; worker-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
-<!-- Trình phát YouTube: mở sớm kết nối tới máy chủ YouTube để giảm thời gian tải video.
-     Ghi chú về quảng cáo: quảng cáo hiển thị bên trong trình phát YouTube do YouTube quyết định.
-     Trang này không chặn, không ẩn và không bỏ qua các quảng cáo đó. Các tham số nhúng hợp lệ
-     đang áp dụng: rel=0 (hạn chế video gợi ý), iv_load_policy=3 (ẩn chú thích), playsinline. -->
-<link rel="preconnect" href="https://www.youtube.com">
-<link rel="preconnect" href="https://s.ytimg.com">
-<link rel="preconnect" href="https://i.ytimg.com">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-GlSHjPtVnkfOGMJjKDl24fAz9Y8eE3lrulsNnGNStHA=&#x27; https://maps.googleapis.com https://maps.gstatic.com https://www.youtube.com https://s.ytimg.com https://www.youtube-nocookie.com; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://fonts.googleapis.com; font-src &#x27;self&#x27; data: https://fonts.gstatic.com; img-src &#x27;self&#x27; data: blob: https://i.ytimg.com https://i1.ytimg.com https://i2.ytimg.com https://i3.ytimg.com https://i4.ytimg.com https://maps.googleapis.com https://maps.gstatic.com https://tile.openstreetmap.org; connect-src &#x27;self&#x27; https:; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://vtvgo.vn; media-src &#x27;self&#x27; data: blob: https:; manifest-src &#x27;self&#x27;; worker-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
 <title>PHAN ĐẠI VƯƠNG • Omoda C5 Luxury</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMxMTE1MWQiLz48cGF0aCBkPSJNMTQgMTUgMzIgNDkgNTAgMTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmNDA1NSIgc3Ryb2tlLXdpZHRoPSI5Ii8+PC9zdmc+">
 <style>/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */
@@ -1578,220 +1571,10 @@ body {
 }
 
 /* ==========================================================================
-   3. RIGHT ZONE — LUXURY AUTOMOTIVE MUSIC & ENTERTAINMENT CENTER (.duo-media)
+   3. RIGHT ZONE — RETIRE LEGACY DETACHED DOCK (STYLES NOW IN cockpit/music-player.css)
    ========================================================================== */
-.duo-shell .duo-media [data-testid="media-player"] {
-  background:
-    radial-gradient(90% 45% at 50% 0%, rgba(30, 58, 138, 0.14), transparent 65%),
-    linear-gradient(180deg, #070d1a 0%, #050a14 100%) !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  font-family: var(--cockpit-font-sans);
-}
-
-/* Top Media Toolbar — Crisp Single-Line Automotive Touch Controls */
-.duo-shell .duo-media .duo-media-main-toolbar {
-  height: auto !important;
-  min-height: 46px !important;
-  padding: 6px 10px !important;
-  background: rgba(10, 17, 30, 0.84) !important;
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
-  gap: 6px !important;
-  flex-wrap: nowrap !important;
-}
-
-.duo-shell .duo-media .duo-media-main-toolbar button {
-  white-space: nowrap !important;
-  flex-shrink: 0;
-  border-radius: 10px !important;
-  font-size: clamp(10.5px, 0.65vw + 4px, 12.5px) !important;
-  font-weight: 600 !important;
-  min-height: 34px;
-  padding: 5px 9px !important;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.05);
-  color: #cbd5e1;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
-
-.duo-shell .duo-media .duo-media-main-toolbar button[aria-pressed="true"] {
-  background: linear-gradient(180deg, rgba(225, 29, 72, 0.90), rgba(190, 18, 60, 0.90)) !important;
-  border-color: rgba(251, 113, 133, 0.65) !important;
-  color: #ffffff !important;
-  box-shadow: 0 4px 14px -4px rgba(225, 29, 72, 0.55) !important;
-}
-
-.duo-shell .duo-media .duo-media-main-toolbar [data-testid="btn-tv"][aria-pressed="true"] {
-  background: linear-gradient(180deg, rgba(14, 116, 144, 0.9), rgba(2, 132, 199, 0.9)) !important;
-  border-color: rgba(56, 189, 248, 0.6) !important;
-  box-shadow: 0 4px 14px -4px rgba(56, 189, 248, 0.5) !important;
-}
-
-.duo-shell .duo-media .duo-media-main-toolbar [role="search"] {
-  min-width: 110px !important;
-}
-
-.duo-shell .duo-media .duo-media-main-toolbar [data-testid="search-input"] {
-  background: rgba(5, 10, 20, 0.85) !important;
-  border: 1px solid rgba(255, 255, 255, 0.10) !important;
-  border-radius: 10px !important;
-  min-height: 34px;
-  padding-left: 30px !important;
-  padding-right: 26px !important;
-  font-size: 12px !important;
-}
-
-.duo-shell .duo-media .duo-media-main-toolbar [data-testid="search-input"]:focus {
-  border-color: rgba(56, 189, 248, 0.6) !important;
-  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.16);
-}
-
-.duo-shell .duo-media .duo-media-main-toolbar [data-testid="search-submit"] {
-  background: linear-gradient(180deg, #e11d48, #be123c) !important;
-  border-color: rgba(251, 113, 133, 0.5) !important;
-  color: #fff !important;
-}
-
-/* Quick Picks Strip — Single-Line Horizontal Luxury Pills */
-.duo-shell .omoda-picks {
-  margin: 0 !important;
-  padding: 5px 10px !important;
-  background: rgba(8, 14, 26, 0.72);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  display: flex;
-  align-items: center;
-  flex-wrap: nowrap !important;
-  gap: 6px !important;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-.duo-shell .omoda-picks::-webkit-scrollbar {
-  display: none;
-}
-
-.duo-shell .omoda-picks-label {
-  font-family: var(--cockpit-font-sans) !important;
-  font-size: 10.5px !important;
-  font-weight: 600 !important;
-  color: #7dd3fc !important;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-.duo-shell .omoda-picks .omoda-pick {
-  min-height: 28px !important;
-  padding: 3px 10px !important;
-  border-radius: 999px !important;
-  background: rgba(255, 255, 255, 0.05) !important;
-  border: 1px solid rgba(255, 255, 255, 0.10) !important;
-  color: #e2e8f0 !important;
-  font-family: var(--cockpit-font-sans) !important;
-  font-size: 11px !important;
-  font-weight: 500 !important;
-  white-space: nowrap !important;
-  flex-shrink: 0;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
-}
-
-.duo-shell .omoda-picks .omoda-pick:is(:hover, :focus-visible) {
-  background: rgba(225, 29, 72, 0.24) !important;
-  border-color: rgba(251, 113, 133, 0.55) !important;
-  color: #ffffff !important;
-}
-
-/* Now-Playing Transport Bar — Clean Uniform Automotive Controls */
-.duo-shell .duo-media [data-testid="player-controls"] {
-  background: rgba(8, 14, 26, 0.94) !important;
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
-  padding: 8px 10px !important;
-  gap: 8px !important;
-  flex-wrap: nowrap !important;
-}
-
-.duo-shell .duo-media [data-testid="player-controls"] button {
-  white-space: nowrap !important;
-  border-radius: 11px !important;
-}
-
-.duo-shell .duo-media .duo-track-label img {
-  width: 36px !important;
-  height: 36px !important;
-  border-radius: 8px !important;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  object-fit: cover;
-  flex-shrink: 0;
-}
-
-.duo-shell .duo-media [data-testid="now-title"] {
-  font-size: 12px !important;
-  font-weight: 600 !important;
-  color: #f8fafc !important;
-  white-space: nowrap !important;
-}
-
-/* Bottom Media Status & Honest Ad-Free Policy Strip */
-.duo-shell .duo-media [data-testid="footer-status"] {
-  font-size: 11px !important;
-  white-space: nowrap !important;
-}
-
-.omoda-ad-policy-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 2px 7px;
-  border-radius: 999px;
-  font-size: 9.5px;
-  font-weight: 600;
-  white-space: nowrap;
-  flex-shrink: 0;
-  border: 1px solid rgba(56, 189, 248, 0.25);
-  background: rgba(56, 189, 248, 0.10);
-  color: #bae6fd;
-}
-
-.omoda-ad-policy-pill.is-adfree {
-  border-color: rgba(16, 185, 129, 0.35);
-  background: rgba(16, 185, 129, 0.14);
-  color: #6ee7b7;
-}
-
-/* Keep Non-Stage / Hidden YouTube Dock Alive In-Viewport (>=220x220px, opacity:0.01, z-index:-1)
-   so audio never pauses on tab switches or Android/CarPlay WebView — ZERO extra UI! */
-body > section.omoda-youtube-dock[hidden],
-body > section.omoda-youtube-dock:not(.stage),
-body > section.omoda-youtube-dock.omoda-yt-keepalive-hidden,
-body > section.omoda-youtube-dock.omoda-yt-keepalive-hidden[hidden] {
-  display: flex !important;
-  visibility: visible !important;
-  position: fixed !important;
-  inset: auto auto 0 0 !important;
-  left: 0 !important;
-  right: auto !important;
-  top: auto !important;
-  bottom: 0 !important;
-  width: 220px !important;
-  height: 220px !important;
-  inline-size: 220px !important;
-  block-size: 220px !important;
-  min-inline-size: 220px !important;
-  min-block-size: 220px !important;
-  opacity: 0.01 !important;
-  pointer-events: none !important;
-  z-index: -1 !important;
-  border: 0 !important;
-  box-shadow: none !important;
-}
-
-body > section.omoda-youtube-dock.stage:not([hidden]):not(.omoda-yt-keepalive-hidden) {
-  border-radius: 0 !important;
-  border: 0 !important;
-  box-shadow: none !important;
-  background: #040811 !important;
+body > section.omoda-youtube-dock {
+  display: none !important;
 }
 
 /* ==========================================================================
@@ -1856,21 +1639,6 @@ body > section.omoda-youtube-dock.stage:not([hidden]):not(.omoda-yt-keepalive-hi
   .cockpit-compact-dock {
     grid-template-columns: minmax(0, 1fr);
     gap: 6px;
-  }
-}
-
-/* Narrow Split Media Pane (50:50 at 1280px = ~615px wide): keep controls ultra-crisp on one row */
-@container pane (width <= 680px) {
-  .duo-media [data-testid="player-controls"] {
-    flex-wrap: wrap !important;
-    padding: 6px 8px !important;
-    gap: 5px !important;
-  }
-}
-
-@media (orientation: portrait) and (max-width: 480px) {
-  body:has(.omoda-youtube-dock:not([hidden]):not(.stage)) .duo-shell .duo-panels {
-    padding-block-end: 0 !important;
   }
 }
 
@@ -2954,6 +2722,919 @@ html[data-omoda-perf="low"] .duo-shell .cockpit-weather-bar.is-floating-dock {
 }
 
 
+
+/* ==========================================================================
+   OMODA C5 LUXURY — RIGHT-PANE PREMIUM AUTOMOTIVE YOUTUBE MUSIC PLAYER
+   Scoped STRICTLY to .duo-shell .duo-media .omoda-mp-shell
+   (High specificity beats all legacy .duo-shell / .duo-media base rules cleanly,
+    and NEVER affects Left HUB, Map, Header or Footer.)
+   ========================================================================== */
+
+.duo-shell .duo-media .omoda-mp-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #0b1120 0%, #070b15 100%);
+  color: #f8fafc;
+  font-family: var(--cockpit-font-sans, "Be Vietnam Pro", system-ui, sans-serif);
+  overflow: hidden;
+  user-select: none;
+  box-sizing: border-box;
+}
+
+.duo-shell .duo-media .omoda-mp-shell *,
+.duo-shell .duo-media .omoda-mp-shell *::before,
+.duo-shell .duo-media .omoda-mp-shell *::after {
+  box-sizing: border-box;
+}
+
+/* --- ZONE 1: TOP HEADER --- */
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 8px;
+  padding: 7px 12px;
+  background: rgba(11, 18, 32, 0.94);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+  min-height: 46px;
+}
+
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-brand {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-brand-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, rgba(225, 29, 72, 0.30), rgba(159, 18, 57, 0.22));
+  border: 1px solid rgba(251, 113, 133, 0.44);
+  color: #fda4af;
+  flex-shrink: 0;
+}
+
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-title {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  color: #f8fafc;
+  white-space: nowrap;
+}
+
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+  background: rgba(30, 41, 59, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  color: #cbd5e1;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #94a3b8;
+  flex-shrink: 0;
+}
+
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-status-pill.is-ready {
+  background: rgba(14, 116, 144, 0.22);
+  border-color: rgba(56, 189, 248, 0.38);
+  color: #bae6fd;
+}
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-status-pill.is-ready .omoda-mp-dot {
+  background: #38bdf8;
+}
+
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-status-pill.is-playing {
+  background: rgba(5, 150, 105, 0.24);
+  border-color: rgba(52, 211, 153, 0.48);
+  color: #a7f3d0;
+}
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-status-pill.is-playing .omoda-mp-dot {
+  background: #34d399;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.8);
+}
+
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-status-pill.is-loading {
+  background: rgba(217, 119, 6, 0.20);
+  border-color: rgba(251, 191, 36, 0.42);
+  color: #fde68a;
+}
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-status-pill.is-loading .omoda-mp-dot {
+  background: #fbbf24;
+}
+
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-status-pill.is-error,
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-status-pill.is-offline {
+  background: rgba(190, 18, 60, 0.26);
+  border-color: rgba(251, 113, 133, 0.52);
+  color: #fecdd3;
+}
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-status-pill.is-error .omoda-mp-dot,
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-status-pill.is-offline .omoda-mp-dot {
+  background: #fb7185;
+}
+
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 auto;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-url-form {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex: 1 1 170px;
+  max-width: 280px;
+  min-width: 110px;
+}
+
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-url-icon {
+  position: absolute;
+  left: 9px;
+  color: #64748b;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  z-index: 1;
+}
+
+.duo-shell .duo-media .omoda-mp-shell input.omoda-mp-url-input {
+  width: 100%;
+  min-width: 0;
+  height: 34px;
+  min-height: 34px;
+  padding: 0 8px 0 28px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(4, 9, 18, 0.88);
+  color: #f8fafc;
+  font-size: 12px;
+  line-height: 1.2;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.duo-shell .duo-media .omoda-mp-shell input.omoda-mp-url-input::placeholder {
+  color: #64748b;
+}
+
+.duo-shell .duo-media .omoda-mp-shell input.omoda-mp-url-input:focus {
+  border-color: rgba(56, 189, 248, 0.62);
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.16);
+}
+
+.duo-shell .duo-media .omoda-mp-shell button.omoda-mp-url-submit {
+  height: 34px;
+  min-height: 34px;
+  min-width: 0;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(251, 113, 133, 0.50);
+  background: linear-gradient(180deg, #e11d48, #be123c);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: transform 0.15s ease, filter 0.2s ease;
+}
+
+.duo-shell .duo-media .omoda-mp-shell button.omoda-mp-url-submit:hover {
+  background: linear-gradient(180deg, #f43f5e, #e11d48);
+  filter: brightness(1.04);
+}
+
+.duo-shell .duo-media .omoda-mp-shell button.omoda-mp-url-submit:active {
+  transform: scale(0.96);
+}
+
+.duo-shell .duo-media .omoda-mp-shell button.omoda-mp-tv-btn {
+  height: 34px;
+  min-height: 34px;
+  min-width: 0;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(56, 189, 248, 0.30);
+  background: rgba(15, 23, 42, 0.86);
+  color: #7dd3fc;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.duo-shell .duo-media .omoda-mp-shell button.omoda-mp-tv-btn:hover {
+  background: rgba(30, 41, 59, 0.92);
+  border-color: rgba(56, 189, 248, 0.52);
+}
+
+.duo-shell .duo-media .omoda-mp-shell button.omoda-mp-tv-btn span {
+  display: inline;
+}
+
+.duo-shell .duo-media .omoda-mp-shell button.omoda-mp-tv-btn.is-active {
+  background: linear-gradient(180deg, rgba(14, 116, 144, 0.92), rgba(2, 132, 199, 0.88));
+  border-color: rgba(125, 211, 252, 0.72);
+  color: #ffffff;
+}
+
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-inline-hint {
+  padding: 5px 12px;
+  background: rgba(190, 18, 60, 0.22);
+  border-bottom: 1px solid rgba(251, 113, 133, 0.34);
+  color: #fecdd3;
+  font-size: 11.5px;
+  flex-shrink: 0;
+}
+
+/* --- ZONE 2: CENTER OFFICIAL YOUTUBE VIDEO STAGE (100% VISIBLE & UNOBSTRUCTED) --- */
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-stage {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 200px;
+  width: 100%;
+  background: #03060d;
+  overflow: hidden;
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+}
+
+/* Override legacy base CSS `.duo-media [data-testid=yt-host]{inset:50%...;transform:translate(-50%,-50%)}` */
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-yt-slot,
+.duo-shell .duo-media .omoda-mp-shell [data-testid="yt-host"] {
+  position: relative !important;
+  inset: 0 !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: auto !important;
+  bottom: auto !important;
+  transform: none !important;
+  aspect-ratio: auto !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: block !important;
+}
+
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-yt-inner,
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-yt-slot iframe {
+  width: 100% !important;
+  height: 100% !important;
+  border: 0 !important;
+  display: block !important;
+}
+
+/* Error / Offline Recovery Card (ONLY mounts on actual error or offline disconnect) */
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-fault-card {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+  padding: 20px;
+  background: rgba(5, 10, 20, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: 12px;
+}
+
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-fault-icon {
+  color: #fbbf24;
+  display: flex;
+}
+
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-fault-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-fault-msg {
+  margin: 0;
+  max-width: 420px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #cbd5e1;
+}
+
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-fault-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-fault-btn {
+  height: 38px;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(30, 41, 59, 0.90);
+  color: #f8fafc;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: background-color 0.18s ease, transform 0.15s ease;
+}
+
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-fault-btn.is-primary {
+  background: linear-gradient(180deg, #e11d48, #be123c);
+  border-color: rgba(251, 113, 133, 0.55);
+}
+
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-fault-btn:active {
+  transform: scale(0.96);
+}
+
+/* In-Pane Track List Drawer */
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-drawer {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  background: rgba(7, 12, 24, 0.96);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 13px;
+}
+
+.duo-shell .duo-media .omoda-mp-shell button.omoda-mp-drawer-close {
+  height: 32px;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(30, 41, 59, 0.85);
+  color: #f8fafc;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-drawer-list {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.duo-shell .duo-media .omoda-mp-shell button.omoda-mp-drawer-item {
+  width: 100%;
+  min-height: 46px;
+  height: auto;
+  padding: 6px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(15, 23, 42, 0.72);
+  color: #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.duo-shell .duo-media .omoda-mp-shell button.omoda-mp-drawer-item:hover {
+  background: rgba(30, 41, 59, 0.88);
+}
+
+.duo-shell .duo-media .omoda-mp-shell button.omoda-mp-drawer-item.is-active {
+  background: rgba(225, 29, 72, 0.20);
+  border-color: rgba(251, 113, 133, 0.55);
+  color: #ffffff;
+}
+
+.duo-shell .duo-media .omoda-mp-shell button.omoda-mp-drawer-item img {
+  width: 48px;
+  height: 32px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-drawer-meta {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-drawer-meta b {
+  font-size: 12.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-drawer-meta small {
+  font-size: 11px;
+  color: #94a3b8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-drawer-idx {
+  font-family: var(--cockpit-font-mono, monospace);
+  font-size: 11px;
+  color: #7dd3fc;
+  flex-shrink: 0;
+}
+
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-drawer-note {
+  padding: 16px;
+  font-size: 12.5px;
+  color: #cbd5e1;
+  line-height: 1.5;
+}
+
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-tv-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  background: #000000;
+}
+
+/* Autoplay Policy Bar (strictly BELOW video stage — never covers YouTube player) */
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-autoplay-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 12px;
+  background: rgba(190, 18, 60, 0.22);
+  border-top: 1px solid rgba(251, 113, 133, 0.36);
+  font-size: 11.5px;
+  color: #ffe4e6;
+  flex-shrink: 0;
+}
+
+.duo-shell .duo-media .omoda-mp-shell button.omoda-mp-autoplay-btn {
+  height: 30px;
+  min-height: 30px;
+  padding: 0 12px;
+  border-radius: 9px;
+  border: 0;
+  background: #e11d48;
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* --- ZONE 3: NOW PLAYING TRACK INFO & INTERACTIVE SEEK BAR --- */
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-now-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 7px 12px 5px;
+  background: rgba(10, 16, 30, 0.96);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+}
+
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-track-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-thumb {
+  width: 44px;
+  height: 30px;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  flex-shrink: 0;
+}
+
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-track-text {
+  min-width: 0;
+  flex: 1;
+}
+
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-track-title {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #f8fafc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.25;
+}
+
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-track-sub {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 1px;
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-author {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-pos-chip {
+  font-family: var(--cockpit-font-mono, monospace);
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  color: #7dd3fc;
+  flex-shrink: 0;
+}
+
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-progress-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 20px;
+}
+
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-time {
+  font-family: var(--cockpit-font-mono, monospace);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  color: #94a3b8;
+  min-width: 36px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+/* Clean sleek range sliders (explicitly override base `.duo-shell input { min-height:44px; border:1px...; padding:8px 10px }`) */
+.duo-shell .duo-media .omoda-mp-shell input[type="range"].omoda-mp-seek,
+.duo-shell .duo-media .omoda-mp-shell input[type="range"].omoda-mp-vol-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  min-height: 6px;
+  max-height: 6px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+  box-shadow: none;
+}
+
+.duo-shell .duo-media .omoda-mp-shell input[type="range"].omoda-mp-seek {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    #e11d48 0%,
+    #fb7185 var(--mp-pct, 0%),
+    rgba(148, 163, 184, 0.24) var(--mp-pct, 0%),
+    rgba(148, 163, 184, 0.24) 100%
+  );
+}
+
+.duo-shell .duo-media .omoda-mp-shell input[type="range"].omoda-mp-seek:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+
+.duo-shell .duo-media .omoda-mp-shell input[type="range"].omoda-mp-seek::-webkit-slider-thumb,
+.duo-shell .duo-media .omoda-mp-shell input[type="range"].omoda-mp-vol-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #f8fafc;
+  border: 2px solid #e11d48;
+  box-shadow: 0 0 8px rgba(225, 29, 72, 0.60);
+  margin-top: 0;
+}
+
+.duo-shell .duo-media .omoda-mp-shell input[type="range"].omoda-mp-vol-slider::-webkit-slider-thumb {
+  border-color: #38bdf8;
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.60);
+}
+
+/* --- ZONE 4: AUTOMOTIVE TOUCH CONTROLS (>=44x44px FOR CAR TOUCHSCREEN) --- */
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-controls {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  padding: 6px 12px 7px !important;
+  height: auto !important;
+  min-height: 56px !important;
+  max-height: none !important;
+  overflow: visible !important;
+  margin: 0 !important;
+  background: rgba(8, 13, 25, 0.96);
+  flex-shrink: 0;
+  flex-wrap: nowrap !important;
+}
+
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-controls > .omoda-mp-transport {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  width: auto !important;
+  gap: 7px !important;
+  flex-shrink: 0;
+}
+
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-controls > .omoda-mp-volume {
+  display: flex !important;
+  align-items: center !important;
+  width: auto !important;
+  gap: 8px !important;
+  flex: 1 1 110px;
+  min-width: 0;
+  max-width: 215px;
+  justify-content: flex-end !important;
+}
+
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-controls button.omoda-mp-btn {
+  position: relative;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 13px;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  background: rgba(24, 34, 54, 0.88);
+  color: #e2e8f0;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.14s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.2s ease;
+}
+
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-controls button.omoda-mp-btn:hover {
+  background: rgba(36, 49, 74, 0.96);
+  border-color: rgba(148, 163, 184, 0.34);
+  color: #ffffff;
+}
+
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-controls button.omoda-mp-btn:active {
+  transform: scale(0.93);
+}
+
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-controls button.omoda-mp-btn.is-primary {
+  width: 52px;
+  min-width: 52px;
+  height: 44px;
+  min-height: 44px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #10b981, #059669);
+  border-color: rgba(110, 231, 183, 0.55);
+  color: #ffffff;
+  box-shadow: 0 6px 18px -4px rgba(16, 185, 129, 0.55);
+}
+
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-controls button.omoda-mp-btn.is-primary.is-playing {
+  background: linear-gradient(135deg, #e11d48, #be123c);
+  border-color: rgba(251, 113, 133, 0.65);
+  box-shadow: 0 6px 18px -4px rgba(225, 29, 72, 0.60);
+}
+
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-controls button.omoda-mp-btn.is-active {
+  background: rgba(14, 116, 144, 0.34);
+  border-color: rgba(56, 189, 248, 0.62);
+  color: #e0f2fe;
+}
+
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-controls button.omoda-mp-btn.is-muted {
+  background: rgba(190, 18, 60, 0.26);
+  border-color: rgba(251, 113, 133, 0.50);
+  color: #fda4af;
+}
+
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-repeat-tag {
+  position: absolute;
+  right: 4px;
+  bottom: 3px;
+  font-family: var(--cockpit-font-mono, monospace);
+  font-size: 9px;
+  font-weight: 800;
+  color: #7dd3fc;
+  line-height: 1;
+}
+
+.duo-shell .duo-media .omoda-mp-shell input[type="range"].omoda-mp-vol-slider {
+  flex: 1 1 70px;
+  min-width: 64px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    #38bdf8 0%,
+    #7dd3fc var(--mp-vol, 80%),
+    rgba(148, 163, 184, 0.24) var(--mp-vol, 80%),
+    rgba(148, 163, 184, 0.24) 100%
+  );
+}
+
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-vol-pct {
+  font-family: var(--cockpit-font-mono, monospace);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  color: #94a3b8;
+  min-width: 34px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* --- ZONE 5: BOTTOM PLAYLIST SWITCHER & SYSTEM STATUS --- */
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 6px 12px 7px;
+  background: rgba(5, 9, 18, 0.98);
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  flex-shrink: 0;
+}
+
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-playlists {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  max-width: 100%;
+}
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-playlists::-webkit-scrollbar {
+  display: none;
+}
+
+.duo-shell .duo-media .omoda-mp-shell button.omoda-mp-pl-pill {
+  height: 30px;
+  min-height: 30px;
+  min-width: 0;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: rgba(15, 23, 42, 0.82);
+  color: #cbd5e1;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.duo-shell .duo-media .omoda-mp-shell button.omoda-mp-pl-pill:hover {
+  background: rgba(30, 41, 59, 0.92);
+  border-color: rgba(148, 163, 184, 0.36);
+  color: #ffffff;
+}
+
+.duo-shell .duo-media .omoda-mp-shell button.omoda-mp-pl-pill.is-active {
+  background: linear-gradient(180deg, rgba(225, 29, 72, 0.32), rgba(159, 18, 57, 0.24));
+  border-color: rgba(251, 113, 133, 0.62);
+  color: #fff1f2;
+}
+
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-sys-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 10.5px;
+  color: #64748b;
+  line-height: 1.2;
+}
+
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-sys-status {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-yt-attr {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #94a3b8;
+  text-decoration: none;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-yt-attr:hover {
+  color: #f8fafc;
+}
+
+/* Compact split (e.g., 70:30 where right panel is ~420px wide) */
+@container pane (width <= 500px) {
+  .duo-shell .duo-media .omoda-mp-shell .omoda-mp-title {
+    display: none;
+  }
+  .duo-shell .duo-media .omoda-mp-shell .omoda-mp-controls {
+    gap: 6px !important;
+    padding: 5px 8px 6px !important;
+  }
+  .duo-shell .duo-media .omoda-mp-shell .omoda-mp-controls > .omoda-mp-transport {
+    gap: 5px !important;
+  }
+  .duo-shell .duo-media .omoda-mp-shell .omoda-mp-controls button.omoda-mp-btn {
+    width: 38px;
+    min-width: 38px;
+    height: 38px;
+    min-height: 38px;
+  }
+  .duo-shell .duo-media .omoda-mp-shell .omoda-mp-controls button.omoda-mp-btn.is-primary {
+    width: 44px;
+    min-width: 44px;
+    height: 40px;
+    min-height: 40px;
+  }
+  .duo-shell .duo-media .omoda-mp-shell .omoda-mp-controls > .omoda-mp-volume {
+    max-width: 150px;
+    gap: 5px !important;
+  }
+  .duo-shell .duo-media .omoda-mp-shell input[type="range"].omoda-mp-vol-slider {
+    min-width: 44px;
+  }
+  .duo-shell .duo-media .omoda-mp-shell button.omoda-mp-pl-pill {
+    height: 28px;
+    min-height: 28px;
+    padding: 0 9px;
+    font-size: 10.5px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -3113,33 +3794,130 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
 })(globalThis);
 
 ;
-/* === MODULE: cockpit/yt-engine-fix.js === */
+/* === MODULE: cockpit/music-player-engine.js === */
 /* ==========================================================================
-   OMODA C5 LUXURY — HEADLESS YOUTUBE PLAYBACK RELIABILITY ENGINE (ZERO UI)
-   - Strict Zero-Extra-UI policy: reuses 100% of existing original controls.
-   - Safe singleton YT IFrame API loader (preserves callback chain, no dupes).
-   - Fixes 101/150/153 & origin/referrer:
-       playsinline: 1, enablejsapi: 1, rel: 0, iv_load_policy: 3, fs: 0,
-       conditional origin (http/https only), referrerpolicy + allow attrs.
-   - Persistent >= 220x220px opacity:0.01 DOM retention when hidden/audio-only
-     (NEVER display:none, visibility:hidden, or 0x0px -> zero background pause).
-   - Command queue before onReady, one-shot silent Autoplay unlock on first tap,
-     debounced ENDED lock, silent loop-guarded error skip (2/5/100/101/150/153),
-     buffering stall + online auto-resume, Media Session API & Screen Wake Lock.
+   OMODA C5 LUXURY — PREMIUM AUTOMOTIVE YOUTUBE MUSIC PLAYER (RIGHT PANE)
+   - 100% Official YouTube IFrame Player API (single script load, single player).
+   - Fully visible unobstructed iframe directly inside the right Music Player
+     container (ZERO hidden iframes, ZERO background audio hacks, ZERO ad
+     blocking/skipping/interception, preserves YouTube branding & controls).
+   - Complete 14-function touch-optimized infotainment controls:
+     Play, Pause, Resume, Prev, Next, Volume Slider, Mute/Unmute, Seekable
+     Progress Bar, Elapsed Time, Total Duration, Playlist Switcher (+ Track
+     Drawer + YouTube Video/Playlist URL loader), Repeat (Off / All / One),
+     Now-Playing metadata synced from official API, Loading/Offline/Error
+     states with Retry & Next.
+   - Policy-compliant visibility pause when tab or Media pane is hidden.
+   - Safe non-sensitive localStorage persistence (volume, mute, repeat, playlist).
    ========================================================================== */
 (function (global) {
   "use strict";
 
-  if (global.OmodaYTEngineFix) return;
-
+  const STORAGE_KEY = "omoda.musicPlayer.prefs.v1";
   const YT_ID_RE = /^[A-Za-z0-9_-]{11}$/;
-  const STATE_KEY = "omoda.yt.headless.state.v1";
+  const YT_LIST_RE = /^[A-Za-z0-9_-]{10,64}$/;
+  const API_TIMEOUT_MS = 12000;
 
-  /* 1. Universal YouTube Video ID & Playlist ID Extractor */
-  function parseYouTubeUrl(raw) {
+  /* Verified Embeddable Curated Driving Playlists (Single Video & Official YT Playlist) */
+  const BUILTIN_PLAYLISTS = [
+    {
+      id: "vpop-drive",
+      name: "V-Pop Lái Xe",
+      type: "tracks",
+      tracks: [
+        { id: "FN7ALfpGxiI", title: "Nơi Này Có Anh", author: "Sơn Tùng M-TP Official" },
+        { id: "xypzmu5mMPY", title: "Muộn Rồi Mà Sao Còn", author: "Sơn Tùng M-TP Official" },
+        { id: "vTJdVE_gjI0", title: "Đi Về Nhà", author: "Đen x JustaTee" },
+        { id: "knW7-x7Y7RE", title: "Hãy Trao Cho Anh ft. Snoop Dogg", author: "Sơn Tùng M-TP Official" },
+        { id: "Llw9Q6akRo4", title: "Lạc Trôi", author: "Sơn Tùng M-TP Official" },
+        { id: "JxBnLmCOEJ8", title: "Ai Muốn Nghe Không", author: "Đen Vâu Official" },
+      ],
+    },
+    {
+      id: "lofi-night",
+      name: "Lofi & Chill Đêm",
+      type: "tracks",
+      tracks: [
+        { id: "lTRiuFIWV54", title: "1 A.M Study Session [lofi hip hop]", author: "Lofi Girl" },
+        { id: "4xDzrJKXOOY", title: "Synthwave Radio — beats to chill", author: "Lofi Girl" },
+        { id: "5yx6BWlEVcY", title: "Chillhop Radio — jazzy & lofi beats", author: "Chillhop Music" },
+        { id: "7NOSDKb0HlU", title: "Lofi Hip Hop Radio — beats to relax", author: "Chillhop Music" },
+      ],
+    },
+    {
+      id: "edm-highway",
+      name: "EDM Cao Tốc",
+      type: "tracks",
+      tracks: [
+        { id: "K4DyBUG242c", title: "Cartoon, Jéja — On & On", author: "NoCopyrightSounds" },
+        { id: "3nQNiWdeH2Q", title: "Janji — Heroes Tonight", author: "NoCopyrightSounds" },
+        { id: "TW9d8vYrVFQ", title: "Elektronomia — Sky High", author: "NoCopyrightSounds" },
+        { id: "yJg-Y5byMMw", title: "Warriyo — Mortals", author: "NoCopyrightSounds" },
+        { id: "n8X9_MgEdCg", title: "TheFatRat — Unity", author: "TheFatRat" },
+        { id: "B7xai5u_tnk", title: "TheFatRat — Monody", author: "TheFatRat" },
+        { id: "p7ZsBPK656s", title: "Disfigure — Blank", author: "NoCopyrightSounds" },
+      ],
+    },
+    {
+      id: "yt-h2o-playlist",
+      name: "Playlist H2O Remix",
+      type: "yt_playlist",
+      playlistId: "UUGO3xOdjuKhULFkwwPoE3Mg",
+      tracks: [],
+    },
+  ];
+
+  /* 1. Safe LocalStorage Preferences (UI & volume only — ZERO sensitive user data) */
+  function readPrefs() {
+    const fallback = {
+      volume: 80,
+      muted: false,
+      repeat: "all", // "off" | "all" | "one"
+      playlistId: BUILTIN_PLAYLISTS[0].id,
+      trackIndex: 0,
+      customTracks: [],
+    };
+    try {
+      const raw = JSON.parse(global.localStorage?.getItem(STORAGE_KEY) || "null");
+      if (!raw || typeof raw !== "object") return fallback;
+      const customTracks = Array.isArray(raw.customTracks)
+        ? raw.customTracks
+            .filter((t) => t && typeof t.id === "string" && YT_ID_RE.test(t.id))
+            .slice(0, 30)
+            .map((t) => ({
+              id: t.id,
+              title: String(t.title || "Video YouTube").slice(0, 90),
+              author: String(t.author || "YouTube").slice(0, 60),
+            }))
+        : [];
+      return {
+        volume: Number.isFinite(raw.volume) ? Math.max(0, Math.min(100, Math.round(raw.volume))) : fallback.volume,
+        muted: Boolean(raw.muted),
+        repeat: ["off", "all", "one"].includes(raw.repeat) ? raw.repeat : fallback.repeat,
+        playlistId: typeof raw.playlistId === "string" ? raw.playlistId : fallback.playlistId,
+        trackIndex: Number.isInteger(raw.trackIndex) && raw.trackIndex >= 0 ? raw.trackIndex : 0,
+        customTracks,
+      };
+    } catch {
+      return fallback;
+    }
+  }
+
+  function savePrefs(patch) {
+    try {
+      const next = { ...readPrefs(), ...(patch || {}) };
+      global.localStorage?.setItem(STORAGE_KEY, JSON.stringify(next));
+    } catch {}
+  }
+
+  /* 2. Universal YouTube Video / Playlist URL & ID Parser */
+  function parseYouTubeInput(raw) {
     const s = String(raw || "").trim();
-    if (!s) return { videoId: "", playlistId: "", startSeconds: 0 };
-    if (YT_ID_RE.test(s)) return { videoId: s, playlistId: "", startSeconds: 0 };
+    if (!s) return { kind: "empty", videoId: "", playlistId: "", startSeconds: 0 };
+    if (YT_ID_RE.test(s)) return { kind: "video", videoId: s, playlistId: "", startSeconds: 0 };
+    if (YT_LIST_RE.test(s) && /^(PL|UU|OL|RD|LL)/i.test(s)) {
+      return { kind: "playlist", videoId: "", playlistId: s, startSeconds: 0 };
+    }
 
     let videoId = "";
     let playlistId = "";
@@ -3147,21 +3925,25 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
 
     try {
       const u = new URL(/^https?:\/\//i.test(s) ? s : "https://" + s);
-      const host = u.hostname.replace(/^www\./i, "").toLowerCase();
-      playlistId = (u.searchParams.get("list") || "").replace(/[^A-Za-z0-9_-]/g, "");
+      const host = u.hostname.replace(/^www\.|^m\./i, "").toLowerCase();
+      const rawList = (u.searchParams.get("list") || "").trim();
+      if (YT_LIST_RE.test(rawList)) playlistId = rawList;
+
       const tRaw = u.searchParams.get("t") || u.searchParams.get("start") || "";
       if (tRaw) {
         const m = String(tRaw).match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?$/i);
-        if (m) startSeconds = (Number(m[1] || 0) * 3600) + (Number(m[2] || 0) * 60) + Number(m[3] || 0);
+        if (m) startSeconds = Number(m[1] || 0) * 3600 + Number(m[2] || 0) * 60 + Number(m[3] || 0);
         else if (/^\d+$/.test(tRaw)) startSeconds = Number(tRaw);
       }
+
       if (host === "youtu.be") {
         const seg = u.pathname.split("/").filter(Boolean)[0] || "";
         if (YT_ID_RE.test(seg)) videoId = seg;
-      } else if (host.endsWith("youtube.com") || host.endsWith("youtube-nocookie.com")) {
-        const v = u.searchParams.get("v") || "";
-        if (YT_ID_RE.test(v)) videoId = v;
-        else {
+      } else if (host === "youtube.com" || host === "music.youtube.com" || host === "youtube-nocookie.com") {
+        const v = (u.searchParams.get("v") || "").trim();
+        if (YT_ID_RE.test(v)) {
+          videoId = v;
+        } else {
           const parts = u.pathname.split("/").filter(Boolean);
           if (parts.length >= 2 && ["embed", "shorts", "live", "v"].includes(parts[0]) && YT_ID_RE.test(parts[1])) {
             videoId = parts[1];
@@ -3171,65 +3953,126 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
     } catch {
       const vm = s.match(/(?:v=|\/embed\/|\/shorts\/|\/live\/|youtu\.be\/)([A-Za-z0-9_-]{11})/);
       if (vm) videoId = vm[1];
-      const lm = s.match(/[?&]list=([A-Za-z0-9_-]{10,})/);
+      const lm = s.match(/[?&]list=([A-Za-z0-9_-]{10,64})/);
       if (lm) playlistId = lm[1];
     }
 
-    return { videoId, playlistId, startSeconds };
+    if (videoId && playlistId) return { kind: "video_in_playlist", videoId, playlistId, startSeconds };
+    if (videoId) return { kind: "video", videoId, playlistId: "", startSeconds };
+    if (playlistId) return { kind: "playlist", videoId: "", playlistId, startSeconds: 0 };
+    return { kind: "invalid", videoId: "", playlistId: "", startSeconds: 0 };
   }
 
-  /* 2. Safe localStorage Helpers (strict try/catch + schema validation) */
-  function readSavedState() {
-    try {
-      const raw = JSON.parse(global.localStorage?.getItem(STATE_KEY) || "null");
-      if (raw && typeof raw === "object") {
-        return {
-          videoId: typeof raw.videoId === "string" && YT_ID_RE.test(raw.videoId) ? raw.videoId : "",
-          time: Number.isFinite(raw.time) && raw.time >= 0 ? raw.time : 0,
-          volume: Number.isFinite(raw.volume) ? Math.max(0, Math.min(100, raw.volume)) : 80,
-        };
+  /* 3. Singleton Official YouTube IFrame Player API Loader (loads script STRICTLY ONCE) */
+  let ytApiPromise = null;
+
+  function loadYouTubeAPI(forceRetry = false) {
+    if (global.YT && typeof global.YT.Player === "function") {
+      return Promise.resolve(global.YT);
+    }
+    if (ytApiPromise && !forceRetry) return ytApiPromise;
+
+    ytApiPromise = new Promise((resolve, reject) => {
+      if (typeof global.document === "undefined") {
+        ytApiPromise = null;
+        reject(new Error("Môi trường không hỗ trợ trình duyệt"));
+        return;
       }
-    } catch {}
-    return { videoId: "", time: 0, volume: 80 };
+      if (global.navigator?.onLine === false) {
+        ytApiPromise = null;
+        reject(new Error("Không có kết nối Internet để tải YouTube API"));
+        return;
+      }
+
+      let settled = false;
+      const cleanup = (timer, pollId) => {
+        if (timer) global.clearTimeout(timer);
+        if (pollId) global.clearInterval(pollId);
+      };
+
+      const prevReady = global.onYouTubeIframeAPIReady;
+      const finishOk = (timer, pollId) => {
+        if (settled) return;
+        settled = true;
+        cleanup(timer, pollId);
+        resolve(global.YT);
+      };
+      const finishErr = (msg, timer, pollId) => {
+        if (settled) return;
+        settled = true;
+        cleanup(timer, pollId);
+        ytApiPromise = null;
+        reject(new Error(msg));
+      };
+
+      const timeoutId = global.setTimeout(() => {
+        finishErr("Tải YouTube IFrame API quá thời gian. Nhấn Thử tải lại.", timeoutId, pollId);
+      }, API_TIMEOUT_MS);
+
+      const pollId = global.setInterval(() => {
+        if (global.YT && typeof global.YT.Player === "function") {
+          finishOk(timeoutId, pollId);
+        }
+      }, 120);
+
+      global.onYouTubeIframeAPIReady = function omodaChainedYTReady() {
+        if (typeof prevReady === "function" && prevReady !== omodaChainedYTReady) {
+          try { prevReady(); } catch {}
+        }
+        if (global.YT && typeof global.YT.Player === "function") {
+          finishOk(timeoutId, pollId);
+        }
+      };
+
+      // Strictly ensure ONLY ONE script tag for youtube.com/iframe_api exists in DOM
+      let script = global.document.querySelector('script[src*="youtube.com/iframe_api"]');
+      if (script && forceRetry) {
+        script.remove();
+        script = null;
+      }
+      if (!script) {
+        script = global.document.createElement("script");
+        script.src = "https://www.youtube.com/iframe_api";
+        script.async = true;
+        script.dataset.omodaYtApi = "1";
+        script.onerror = () => {
+          finishErr("Không thể kết nối máy chủ YouTube IFrame API.", timeoutId, pollId);
+        };
+        (global.document.head || global.document.documentElement).appendChild(script);
+      }
+    });
+
+    return ytApiPromise;
   }
 
-  function writeSavedState(patch) {
-    try {
-      const next = { ...readSavedState(), ...(patch || {}) };
-      global.localStorage?.setItem(STATE_KEY, JSON.stringify(next));
-    } catch {}
-  }
-
-  /* 3. Screen Wake Lock API (feature-detected + auto re-acquire on visibilitychange) */
-  let wakeLock = null;
-  async function acquireWakeLock() {
-    try {
-      if (!global.navigator?.wakeLock?.request) return false;
-      if (wakeLock && !wakeLock.released) return true;
-      wakeLock = await global.navigator.wakeLock.request("screen");
-      wakeLock.addEventListener?.("release", () => { wakeLock = null; });
-      return true;
-    } catch {
-      return false;
+  /* 4. Official YouTube Error Code Translator (Vietnamese Driver-Friendly) */
+  function describeYTError(code) {
+    switch (Number(code)) {
+      case 2:
+        return "Mã video hoặc danh sách phát không hợp lệ (Lỗi 2).";
+      case 5:
+        return "Trình phát HTML5 gặp sự cố với video này (Lỗi 5).";
+      case 100:
+        return "Video không tồn tại, đã bị xóa hoặc đang ở chế độ riêng tư (Lỗi 100).";
+      case 101:
+      case 150:
+        return "Chủ sở hữu video không cho phép phát trong trình phát nhúng (Lỗi " + code + ").";
+      case 153:
+        return "YouTube yêu cầu thông tin nguồn trang hợp lệ để nhúng video này (Lỗi 153).";
+      default:
+        return "Trình phát YouTube gặp lỗi không xác định (Mã " + code + ").";
     }
   }
 
-  /* 4. Runtime Singleton Player Tracker & Watchdog State */
-  let activePlayer = null;
-  let isPlayerReady = false;
-  let isUserPaused = false;
-  let autoplayNeedsUnlock = false;
-  let lastVideoId = readSavedState().videoId;
-  let trackedVideoId = lastVideoId; // bài mà lastValidTime đang thuộc về
-  let lastValidTime = readSavedState().time;
-  let lastVolume = readSavedState().volume;
-  let lastEndedKey = "";
-  let lastEndedAt = 0;
-  let bufferingSince = 0;
-  let stagnantSince = 0;
-  let lastCheckedTime = -1;
-  let skipTimer = null;
-  const failedInCycle = new Set();
+  function formatTime(sec) {
+    if (!Number.isFinite(sec) || sec < 0) return "0:00";
+    const total = Math.floor(sec);
+    const h = Math.floor(total / 3600);
+    const m = Math.floor((total % 3600) / 60);
+    const s = total % 60;
+    if (h > 0) return `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    return `${m}:${String(s).padStart(2, "0")}`;
+  }
 
   function getValidOrigin() {
     try {
@@ -3241,520 +4084,1141 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
     return null;
   }
 
-  function hardenIframeElement(iframe) {
-    if (!iframe || iframe.tagName !== "IFRAME") return;
-    try {
-      iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
-      iframe.setAttribute("allow", "autoplay; encrypted-media; picture-in-picture");
-      iframe.setAttribute("playsinline", "1");
-    } catch {}
+  function thumbUrl(videoId) {
+    return videoId && YT_ID_RE.test(videoId)
+      ? `https://i.ytimg.com/vi/${videoId}/mqdefault.jpg`
+      : "";
   }
 
-  function findOriginalButton(selectorList) {
-    if (!global.document) return null;
-    for (const sel of selectorList) {
-      const el = global.document.querySelector(sel);
-      if (el) return el;
-    }
-    return null;
-  }
-
-  function clickOriginalNext() {
-    const btn = findOriginalButton([
-      '[data-testid="player-controls"] [data-testid="btn-next"]',
-      '[data-testid="player-controls"] button[aria-label*="Bài tiếp"]',
-      '[data-testid="player-controls"] button[aria-label*="Chuyển bài"]',
-      '[data-testid="media-player"] button[title*="Chuyển bài"]',
-    ]);
-    if (btn && !btn.disabled) {
-      try { btn.click(); } catch {}
-      return true;
-    }
-    return false;
-  }
-
-  function clickOriginalPrev() {
-    const btn = findOriginalButton([
-      '[data-testid="player-controls"] [data-testid="btn-prev"]',
-      '[data-testid="player-controls"] button[aria-label*="Bài trước"]',
-      '[data-testid="player-controls"] button[title*="Lùi bài"]',
-    ]);
-    if (btn && !btn.disabled) {
-      try { btn.click(); } catch {}
-      return true;
-    }
-    return false;
-  }
-
-  function clickOriginalPlay() {
-    const btn = findOriginalButton([
-      '[data-testid="player-controls"] [data-testid="btn-play"]',
-      '[data-testid="player-controls"] button[aria-label*="Phát"]',
-      ".omoda-youtube-play",
-    ]);
-    if (btn && !btn.disabled) {
-      try { btn.click(); } catch {}
-      return true;
-    }
-    return false;
-  }
-
-  /* 5. Zero-UI One-Shot Autoplay Unlock on First User Interaction */
-  let unlockArmed = false;
-  function armSilentAutoplayUnlock() {
-    if (unlockArmed || !global.document) return;
-    unlockArmed = true;
-    autoplayNeedsUnlock = true;
-
-    const unlock = () => {
-      unlockArmed = false;
-      autoplayNeedsUnlock = false;
-      ["pointerdown", "click", "touchend"].forEach((ev) => {
-        global.document.removeEventListener(ev, unlock, true);
-      });
-      if (isUserPaused) return;
-      void acquireWakeLock();
-      if (activePlayer && isPlayerReady) {
-        try {
-          activePlayer.unMute?.();
-          activePlayer.setVolume?.(lastVolume);
-          activePlayer.playVideo?.();
-        } catch {}
-      } else {
-        clickOriginalPlay();
-      }
+  /* 5. Crisp Inline SVG Automotive Icons */
+  function Icon({ React, name, size = 18 }) {
+    const h = React.createElement;
+    const base = {
+      width: size,
+      height: size,
+      viewBox: "0 0 24 24",
+      fill: "none",
+      stroke: "currentColor",
+      strokeWidth: 2,
+      strokeLinecap: "round",
+      strokeLinejoin: "round",
+      "aria-hidden": "true",
     };
-
-    ["pointerdown", "click", "touchend"].forEach((ev) => {
-      global.document.addEventListener(ev, unlock, { capture: true, passive: true, once: true });
-    });
-  }
-
-  /* 6. Background Media Session API Sync (Steering Wheel Keys + Metadata) */
-  function syncMediaSession(playingState) {
-    const ms = global.navigator?.mediaSession;
-    if (!ms) return;
-    try {
-      const titleEl = global.document?.querySelector('[data-testid="now-title"]');
-      const title = titleEl?.textContent?.trim() || "OMODA C5 Music";
-      const vid = (() => {
-        try { return activePlayer?.getVideoData?.()?.video_id || lastVideoId; } catch { return lastVideoId; }
-      })();
-      if (typeof global.MediaMetadata === "function") {
-        const artwork = YT_ID_RE.test(vid)
-          ? [
-              { src: `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`, sizes: "480x360", type: "image/jpeg" },
-              { src: `https://i.ytimg.com/vi/${vid}/maxresdefault.jpg`, sizes: "1280x720", type: "image/jpeg" },
-            ]
-          : [];
-        ms.metadata = new global.MediaMetadata({
-          title,
-          artist: "OMODA C5 Luxury",
-          album: "YouTube",
-          artwork,
-        });
-      }
-      if (playingState) ms.playbackState = playingState;
-      const dur = Number(activePlayer?.getDuration?.()) || 0;
-      const cur = Number(activePlayer?.getCurrentTime?.()) || 0;
-      if (typeof ms.setPositionState === "function" && dur > 0 && Number.isFinite(cur)) {
-        ms.setPositionState({ duration: dur, playbackRate: 1, position: Math.max(0, Math.min(dur, cur)) });
-      }
-    } catch {}
-  }
-
-  function bindMediaSessionHandlers() {
-    const ms = global.navigator?.mediaSession;
-    if (!ms || typeof ms.setActionHandler !== "function") return;
-    const bind = (act, fn) => { try { ms.setActionHandler(act, fn); } catch {} };
-    bind("play", () => {
-      isUserPaused = false;
-      if (activePlayer && isPlayerReady) {
-        try { activePlayer.unMute?.(); activePlayer.playVideo?.(); } catch {}
-      } else {
-        clickOriginalPlay();
-      }
-    });
-    bind("pause", () => {
-      isUserPaused = true;
-      if (activePlayer && isPlayerReady) {
-        try { activePlayer.pauseVideo?.(); } catch {}
-      }
-    });
-    bind("previoustrack", () => clickOriginalPrev());
-    bind("nexttrack", () => clickOriginalNext());
-    bind("seekto", (d) => {
-      if (d && Number.isFinite(d.seekTime) && activePlayer && isPlayerReady) {
-        try { activePlayer.seekTo?.(Math.max(0, d.seekTime), true); } catch {}
-      }
-    });
-  }
-
-  /* 7. Intercept window.YT.Player Cleanly to Enforce Config, Command Queue & Error Recovery */
-  function wrapYTPlayerConstructor(YT) {
-    if (!YT || typeof YT.Player !== "function" || YT.Player.__omodaHardened) return;
-    const OriginalPlayer = YT.Player;
-
-    function HardenedYTPlayer(elementOrId, config = {}) {
-      // Prevent duplicate YT.Player instances if React re-mounts
-      if (activePlayer && activePlayer !== this) {
-        try {
-          if (typeof activePlayer.getIframe === "function") {
-            const oldIframe = activePlayer.getIframe();
-            if (oldIframe && !oldIframe.isConnected) {
-              activePlayer.destroy?.();
-              activePlayer = null;
-            }
-          }
-        } catch {}
-      }
-
-      const rawVars = { ...(config.playerVars || {}) };
-      // Standard safe embed parameters (remove deprecated modestbranding)
-      delete rawVars.modestbranding;
-      rawVars.playsinline = 1;
-      rawVars.enablejsapi = 1;
-      rawVars.rel = 0;
-      rawVars.iv_load_policy = 3;
-      rawVars.fs = 0;
-
-      const validOrigin = getValidOrigin();
-      if (validOrigin) rawVars.origin = validOrigin;
-      else delete rawVars.origin;
-
-      const pendingCommands = [];
-      let readyFlag = false;
-      const origEvents = config.events || {};
-
-      const wrappedEvents = {
-        ...origEvents,
-        onReady: (ev) => {
-          readyFlag = true;
-          isPlayerReady = true;
-          activePlayer = instance;
-          hardenIframeElement(instance.getIframe?.());
-
-          // Flush queued commands safely in order
-          while (pendingCommands.length) {
-            const { method, args } = pendingCommands.shift();
-            try {
-              if (typeof instance[method] === "function") instance[method](...args);
-            } catch {}
-          }
-
-          if (typeof origEvents.onReady === "function") {
-            try { origEvents.onReady(ev); } catch {}
-          }
-          syncMediaSession("paused");
-        },
-        onAutoplayBlocked: (ev) => {
-          armSilentAutoplayUnlock();
-          if (typeof origEvents.onAutoplayBlocked === "function") {
-            try { origEvents.onAutoplayBlocked(ev); } catch {}
-          }
-        },
-        onStateChange: (ev) => {
-          const code = Number(ev?.data);
-          // Debounce duplicate ENDED callbacks for the same videoId within 1800ms
-          if (code === 0) {
-            let vid = "";
-            try { vid = instance.getVideoData?.()?.video_id || lastVideoId; } catch {}
-            const now = Date.now();
-            if (vid && vid === lastEndedKey && now - lastEndedAt < 1800) {
-              return;
-            }
-            lastEndedKey = vid;
-            lastEndedAt = now;
-          } else if (code === 1) {
-            // PLAYING
-            isUserPaused = false;
-            autoplayNeedsUnlock = false;
-            bufferingSince = 0;
-            stagnantSince = 0;
-            failedInCycle.clear();
-            void acquireWakeLock();
-            try {
-              const vd = instance.getVideoData?.();
-              if (vd?.video_id && YT_ID_RE.test(vd.video_id)) {
-                lastVideoId = vd.video_id;
-                writeSavedState({ videoId: lastVideoId });
-              }
-              const v = instance.getVolume?.();
-              if (Number.isFinite(v)) {
-                lastVolume = v;
-                writeSavedState({ volume: lastVolume });
-              }
-            } catch {}
-            syncMediaSession("playing");
-          } else if (code === 2) {
-            // PAUSED
-            bufferingSince = 0;
-            stagnantSince = 0;
-            syncMediaSession("paused");
-          } else if (code === 3) {
-            // BUFFERING
-            if (!bufferingSince) bufferingSince = Date.now();
-          }
-
-          if (typeof origEvents.onStateChange === "function") {
-            try { origEvents.onStateChange(ev); } catch {}
-          }
-        },
-        onError: (ev) => {
-          const errCode = Number(ev?.data);
-          let vid = "";
-          try { vid = instance.getVideoData?.()?.video_id || lastVideoId || "unknown"; } catch {}
-
-          if (typeof origEvents.onError === "function") {
-            try { origEvents.onError(ev); } catch {}
-          }
-
-          // Silent Smart Error Recovery (2, 5, 100, 101, 150, 153) with loop guard — zero popup/toast!
-          if ([2, 5, 100, 101, 150, 153].includes(errCode) && !isUserPaused && global.navigator?.onLine !== false) {
-            if (!failedInCycle.has(vid) && failedInCycle.size < 8) {
-              failedInCycle.add(vid);
-              if (skipTimer) global.clearTimeout(skipTimer);
-              skipTimer = global.setTimeout(() => {
-                skipTimer = null;
-                if (!isUserPaused && global.navigator?.onLine !== false) {
-                  clickOriginalNext();
-                }
-              }, 550);
-            }
-          }
-        },
-      };
-
-      const instance = new OriginalPlayer(elementOrId, {
-        ...config,
-        playerVars: rawVars,
-        events: wrappedEvents,
-      });
-
-      activePlayer = instance;
-      isPlayerReady = false;
-
-      // Apply safe iframe attributes right away if already mounted
-      try { hardenIframeElement(instance.getIframe?.()); } catch {}
-
-      // Command queue proxy for calls issued before onReady
-      const queuedMethods = [
-        "playVideo",
-        "pauseVideo",
-        "loadVideoById",
-        "cueVideoById",
-        "loadPlaylist",
-        "seekTo",
-        "setVolume",
-        "mute",
-        "unMute",
-      ];
-      for (const method of queuedMethods) {
-        const origFn = instance[method];
-        if (typeof origFn !== "function") continue;
-        instance[method] = function (...args) {
-          if (method === "setVolume" && Number.isFinite(Number(args[0]))) {
-            lastVolume = Math.max(0, Math.min(100, Number(args[0])));
-            writeSavedState({ volume: lastVolume });
-          }
-          if (!readyFlag) {
-            pendingCommands.push({ method, args });
-            return;
-          }
-          try {
-            return origFn.apply(instance, args);
-          } catch {}
-        };
-      }
-
-      return instance;
-    }
-
-    HardenedYTPlayer.prototype = OriginalPlayer.prototype;
-    HardenedYTPlayer.__omodaHardened = true;
-    YT.Player = HardenedYTPlayer;
-  }
-
-  /* Watch for window.YT availability without breaking existing onYouTubeIframeAPIReady chains */
-  function installYTApiHook() {
-    if (global.YT && typeof global.YT.Player === "function") {
-      wrapYTPlayerConstructor(global.YT);
-      return;
-    }
-    const prevReady = global.onYouTubeIframeAPIReady;
-    global.onYouTubeIframeAPIReady = function chainedYTReady() {
-      if (global.YT) wrapYTPlayerConstructor(global.YT);
-      if (typeof prevReady === "function") {
-        try { prevReady(); } catch {}
-      }
-    };
-    // Also poll briefly in case original bundle reassigns onYouTubeIframeAPIReady
-    const apiWatcher = global.setInterval(() => {
-      if (global.YT && typeof global.YT.Player === "function") {
-        wrapYTPlayerConstructor(global.YT);
-        global.clearInterval(apiWatcher);
-      }
-    }, 120);
-    global.setTimeout(() => global.clearInterval(apiWatcher), 20000);
-  }
-
-  /* 8. Persistent Audio-Safe Dock & Anti-External-Redirect Guard (Zero Extra UI) */
-  function enforcePersistentDockAndNoRedirects() {
-    if (!global.document) return;
-
-    // Neutralize target="_blank" outbound YouTube links so clicking never leaves the web screen
-    global.document.querySelectorAll('a[target="_blank"]').forEach((a) => {
-      const href = String(a.getAttribute("href") || "");
-      if (/youtube\.com|youtu\.be/i.test(href) || a.classList.contains("omoda-youtube-open") || a.dataset?.testid === "open-app-link") {
-        a.removeAttribute("target");
-        a.style.display = "none";
-      }
-    });
-
-    // Harden all YouTube iframes with strict referrer & permissions policy
-    global.document.querySelectorAll('iframe[src*="youtube.com/embed"], iframe[src*="youtube-nocookie.com/embed"]').forEach(hardenIframeElement);
-
-    // Ensure .omoda-youtube-dock NEVER drops to display:none (keeps >=220x220px alive behind backdrop when hidden)
-    const dock = global.document.querySelector(".omoda-youtube-dock");
-    if (dock) {
-      dock.classList.toggle("omoda-yt-keepalive-hidden", Boolean(dock.hidden));
-    }
-
-    // Wrap window.omodaYT.visible once available so background 220x220 keepalive dock stays renderable for audio
-    if (global.omodaYT && typeof global.omodaYT.visible === "function" && !global.omodaYT.visible.__omodaKeepalive) {
-      const origVisible = global.omodaYT.visible;
-      const wrappedVisible = function keepaliveVisible() {
-        try {
-          if (origVisible.call(global.omodaYT)) return true;
-          const d = global.document?.querySelector(".omoda-youtube-dock");
-          if (d && d.querySelector("iframe")) {
-            const r = d.getBoundingClientRect();
-            if (r.width >= 200 && r.height >= 200) return true;
-          }
-        } catch {}
-        return false;
-      };
-      wrappedVisible.__omodaKeepalive = true;
-      global.omodaYT.visible = wrappedVisible;
+    switch (name) {
+      case "music":
+        return h("svg", base, h("path", { d: "M9 18V5l12-2v13" }), h("circle", { cx: 6, cy: 18, r: 3 }), h("circle", { cx: 18, cy: 16, r: 3 }));
+      case "play":
+        return h("svg", { ...base, fill: "currentColor", stroke: "none" }, h("path", { d: "M6.5 4.8a1 1 0 0 1 1.5-.86l11.6 7.2a1 1 0 0 1 0 1.72l-11.6 7.2A1 1 0 0 1 6.5 19.2V4.8Z" }));
+      case "pause":
+        return h("svg", { ...base, fill: "currentColor", stroke: "none" }, h("rect", { x: 6, y: 4.5, width: 4.2, height: 15, rx: 1.2 }), h("rect", { x: 13.8, y: 4.5, width: 4.2, height: 15, rx: 1.2 }));
+      case "prev":
+        return h("svg", { ...base, fill: "currentColor", stroke: "none" }, h("rect", { x: 4, y: 5, width: 2.6, height: 14, rx: 1 }), h("path", { d: "M19 5.5v13a.8.8 0 0 1-1.25.66l-9.6-6.5a.8.8 0 0 1 0-1.32l9.6-6.5A.8.8 0 0 1 19 5.5Z" }));
+      case "next":
+        return h("svg", { ...base, fill: "currentColor", stroke: "none" }, h("rect", { x: 17.4, y: 5, width: 2.6, height: 14, rx: 1 }), h("path", { d: "M5 5.5v13a.8.8 0 0 0 1.25.66l9.6-6.5a.8.8 0 0 0 0-1.32l-9.6-6.5A.8.8 0 0 0 5 5.5Z" }));
+      case "vol":
+        return h("svg", base, h("polygon", { points: "11 5 6 9 2 9 2 15 6 15 11 19 11 5" }), h("path", { d: "M15.5 8.5a5 5 0 0 1 0 7" }), h("path", { d: "M19 5a9 9 0 0 1 0 14" }));
+      case "mute":
+        return h("svg", base, h("polygon", { points: "11 5 6 9 2 9 2 15 6 15 11 19 11 5" }), h("line", { x1: 22, y1: 9, x2: 16, y2: 15 }), h("line", { x1: 16, y1: 9, x2: 22, y2: 15 }));
+      case "repeat":
+        return h("svg", base, h("path", { d: "m17 2 4 4-4 4" }), h("path", { d: "M3 11v-1a4 4 0 0 1 4-4h14" }), h("path", { d: "m7 22-4-4 4-4" }), h("path", { d: "M21 13v1a4 4 0 0 1-4 4H3" }));
+      case "list":
+        return h("svg", base, h("line", { x1: 8, y1: 6, x2: 21, y2: 6 }), h("line", { x1: 8, y1: 12, x2: 21, y2: 12 }), h("line", { x1: 8, y1: 18, x2: 21, y2: 18 }), h("circle", { cx: 4, cy: 6, r: 1 }), h("circle", { cx: 4, cy: 12, r: 1 }), h("circle", { cx: 4, cy: 18, r: 1 }));
+      case "retry":
+        return h("svg", base, h("path", { d: "M21 12a9 9 0 1 1-2.64-6.36" }), h("path", { d: "M21 3v6h-6" }));
+      case "tv":
+        return h("svg", base, h("rect", { x: 2, y: 7, width: 20, height: 14, rx: 2 }), h("polyline", { points: "17 2 12 7 7 2" }));
+      case "alert":
+        return h("svg", base, h("path", { d: "M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" }), h("line", { x1: 12, y1: 9, x2: 12, y2: 13 }), h("line", { x1: 12, y1: 17, x2: 12.01, y2: 17 }));
+      case "link":
+        return h("svg", base, h("path", { d: "M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" }), h("path", { d: "M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" }));
+      case "ext":
+        return h("svg", base, h("path", { d: "M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" }), h("polyline", { points: "15 3 21 3 21 9" }), h("line", { x1: 10, y1: 14, x2: 21, y2: 3 }));
+      default:
+        return null;
     }
   }
 
-  /* 9. Track User Pause Intent + Stall Recovery + Online Reconnect Watchdog */
-  function attachLifecycleAndWatchdog() {
-    if (!global.document) return;
+  /* 6. Main Right-Pane Music Player Component */
+  function RightPane({ React, visible = true, tvComponent, tvChannels }) {
+    const h = React.createElement;
+    const { useState, useEffect, useRef, useCallback, useMemo } = React;
 
-    global.document.addEventListener(
-      "click",
-      (ev) => {
-        const btn = ev.target?.closest?.("button");
-        if (!btn) return;
-        const inControls = btn.closest('[data-testid="player-controls"]') || btn.classList.contains("omoda-youtube-play");
-        if (!inControls) return;
-        const txt = (btn.getAttribute("aria-label") || btn.textContent || "").toLowerCase();
-        if (txt.includes("tạm dừng") || txt.includes("pause")) {
-          isUserPaused = true;
-          if (skipTimer) { global.clearTimeout(skipTimer); skipTimer = null; }
-        } else if (txt.includes("phát") || txt.includes("play") || txt.includes("tiếp tục")) {
-          isUserPaused = false;
-          failedInCycle.clear();
-          void acquireWakeLock();
-        }
-      },
-      true
+    const initialPrefs = useMemo(() => readPrefs(), []);
+
+    // Curated + optional user-added tracks & custom YouTube playlist
+    const [customTracks, setCustomTracks] = useState(initialPrefs.customTracks);
+    const [customYtPlaylist, setCustomYtPlaylist] = useState(null);
+    const playlists = useMemo(() => {
+      const list = [...BUILTIN_PLAYLISTS];
+      if (customTracks.length) {
+        list.push({ id: "custom-saved", name: "Đã thêm (" + customTracks.length + ")", type: "tracks", tracks: customTracks });
+      }
+      if (customYtPlaylist) {
+        list.push(customYtPlaylist);
+      }
+      return list;
+    }, [customTracks, customYtPlaylist]);
+
+    const [activePlaylistId, setActivePlaylistId] = useState(() => {
+      const exists = BUILTIN_PLAYLISTS.some((p) => p.id === initialPrefs.playlistId) ||
+        (initialPrefs.playlistId === "custom-saved" && initialPrefs.customTracks.length > 0);
+      return exists ? initialPrefs.playlistId : BUILTIN_PLAYLISTS[0].id;
+    });
+    const activePlaylist = useMemo(
+      () => playlists.find((p) => p.id === activePlaylistId) || playlists[0],
+      [playlists, activePlaylistId]
     );
 
-    // Auto-resume at last valid timestamp when network comes back online
-    global.addEventListener?.("online", () => {
-      failedInCycle.clear();
-      if (isUserPaused || !activePlayer || !isPlayerReady) return;
+    const [trackIndex, setTrackIndex] = useState(() => {
+      const pl = BUILTIN_PLAYLISTS.find((p) => p.id === initialPrefs.playlistId) || BUILTIN_PLAYLISTS[0];
+      if (pl.type === "tracks" && pl.tracks.length > 0) {
+        return Math.min(initialPrefs.trackIndex, pl.tracks.length - 1);
+      }
+      return 0;
+    });
+
+    // Official Player API & UI state (STRICTLY synced from real YT.Player events!)
+    const [apiStatus, setApiStatus] = useState("loading"); // "loading" | "ready" | "error"
+    const [ytState, setYtState] = useState(-1);            // -1 unstarted, 0 ended, 1 playing, 2 paused, 3 buffering, 5 cued
+    const [isOnline, setIsOnline] = useState(() => global.navigator?.onLine !== false);
+    const [errorInfo, setErrorInfo] = useState(null);      // { code, message } | null
+    const [autoplayNotice, setAutoplayNotice] = useState(false);
+
+    const [volume, setVolume] = useState(initialPrefs.volume);
+    const [muted, setMuted] = useState(initialPrefs.muted);
+    const [repeat, setRepeat] = useState(initialPrefs.repeat); // "off" | "all" | "one"
+
+    const [currentTime, setCurrentTime] = useState(0);
+    const [duration, setDuration] = useState(0);
+    const [isScrubbing, setIsScrubbing] = useState(false);
+    const [scrubValue, setScrubValue] = useState(0);
+
+    const [nowMeta, setNowMeta] = useState(() => {
+      const t = activePlaylist.type === "tracks" ? activePlaylist.tracks[trackIndex] : null;
+      return {
+        videoId: t?.id || "",
+        title: t?.title || activePlaylist.name,
+        author: t?.author || "YouTube",
+        playlistPos: activePlaylist.type === "tracks" ? `${trackIndex + 1}/${activePlaylist.tracks.length}` : "",
+      };
+    });
+
+    const [urlInput, setUrlInput] = useState("");
+    const [inputHint, setInputHint] = useState("");
+    const [drawerOpen, setDrawerOpen] = useState(false);
+
+    // Preserve existing TV mode cleanly (pauses YouTube while TV is active)
+    const [tvOpen, setTvOpen] = useState(false);
+    const [tvUrl, setTvUrl] = useState(() => (Array.isArray(tvChannels) && tvChannels[0]?.url) || "https://vtvgo.vn/xem-truc-tuyen-kenh-vtv1-1.html");
+
+    const mountSlotRef = useRef(null);
+    const playerRef = useRef(null);
+    const readyRef = useRef(false);
+    const mountedRef = useRef(true);
+    const actionLockRef = useRef(0);
+    const lastEndedStampRef = useRef(0);
+    const stateRef = useRef({
+      activePlaylist,
+      trackIndex,
+      repeat,
+      volume,
+      muted,
+      visible,
+      tvOpen,
+      isScrubbing,
+      userHasInteracted: false,
+    });
+    stateRef.current = {
+      ...stateRef.current,
+      activePlaylist,
+      trackIndex,
+      repeat,
+      volume,
+      muted,
+      visible,
+      tvOpen,
+      isScrubbing,
+    };
+
+    const currentTrack = activePlaylist.type === "tracks" ? activePlaylist.tracks[trackIndex] || activePlaylist.tracks[0] : null;
+
+    // Sync real metadata directly from official YouTube Player API
+    const syncMetadataFromPlayer = useCallback((p) => {
+      if (!p || !mountedRef.current) return;
       try {
-        const st = Number(activePlayer.getPlayerState?.());
-        if (st !== 1) {
-          if (lastValidTime > 1) activePlayer.seekTo?.(lastValidTime, true);
-          activePlayer.playVideo?.();
+        const vd = typeof p.getVideoData === "function" ? p.getVideoData() : null;
+        const st = stateRef.current;
+        const pl = st.activePlaylist;
+        const fallbackTrack = pl.type === "tracks" ? pl.tracks[st.trackIndex] : null;
+        const vid = vd?.video_id && YT_ID_RE.test(vd.video_id) ? vd.video_id : fallbackTrack?.id || "";
+        const title = (vd?.title && vd.title.trim()) || fallbackTrack?.title || pl.name;
+        const author = (vd?.author && vd.author.trim()) || fallbackTrack?.author || "YouTube";
+
+        let playlistPos = "";
+        if (pl.type === "tracks" && pl.tracks.length > 0) {
+          playlistPos = `${st.trackIndex + 1}/${pl.tracks.length}`;
+        } else if (pl.type === "yt_playlist" && typeof p.getPlaylist === "function") {
+          const arr = p.getPlaylist();
+          const idx = typeof p.getPlaylistIndex === "function" ? p.getPlaylistIndex() : 0;
+          if (Array.isArray(arr) && arr.length > 0 && idx >= 0) {
+            playlistPos = `${idx + 1}/${arr.length}`;
+          }
+        }
+
+        setNowMeta((prev) =>
+          prev.videoId === vid && prev.title === title && prev.author === author && prev.playlistPos === playlistPos
+            ? prev
+            : { videoId: vid, title, author, playlistPos }
+        );
+
+        const d = Number(p.getDuration?.()) || 0;
+        const t = Number(p.getCurrentTime?.()) || 0;
+        if (Number.isFinite(d) && d >= 0) setDuration(d);
+        if (!st.isScrubbing && Number.isFinite(t) && t >= 0) setCurrentTime(t);
+
+        const pMuted = typeof p.isMuted === "function" ? Boolean(p.isMuted()) : st.muted;
+        const pVol = typeof p.getVolume === "function" ? Number(p.getVolume()) : st.volume;
+        if (pMuted !== st.muted) setMuted(pMuted);
+        if (Number.isFinite(pVol) && Math.round(pVol) !== st.volume) setVolume(Math.round(pVol));
+      } catch {}
+    }, []);
+
+    // Load or Cue media on the SINGLE existing YT.Player instance (never destroys/recreates iframe!)
+    const loadSourceIntoPlayer = useCallback((pl, idx, shouldPlay, startSeconds = 0) => {
+      const p = playerRef.current;
+      if (!p || !readyRef.current) return;
+      setErrorInfo(null);
+      setAutoplayNotice(false);
+      setCurrentTime(startSeconds || 0);
+      setDuration(0);
+
+      try {
+        if (pl.type === "yt_playlist" && pl.playlistId) {
+          const opts = {
+            list: pl.playlistId,
+            listType: "playlist",
+            index: Math.max(0, idx),
+            startSeconds: Math.max(0, startSeconds || 0),
+          };
+          if (shouldPlay) p.loadPlaylist(opts);
+          else p.cuePlaylist(opts);
+          try { p.setLoop(stateRef.current.repeat === "all"); } catch {}
+        } else {
+          const tr = pl.tracks[idx] || pl.tracks[0];
+          if (!tr || !YT_ID_RE.test(tr.id)) return;
+          setNowMeta({
+            videoId: tr.id,
+            title: tr.title,
+            author: tr.author || "YouTube",
+            playlistPos: `${idx + 1}/${pl.tracks.length}`,
+          });
+          const opts = { videoId: tr.id, startSeconds: Math.max(0, startSeconds || 0) };
+          if (shouldPlay) p.loadVideoById(opts);
+          else p.cueVideoById(opts);
+        }
+      } catch (err) {
+        setErrorInfo({ code: -1, message: "Không thể tải nội dung lên trình phát YouTube." });
+      }
+    }, []);
+
+    // Step track forward/backward (supports both curated lists & native YT playlists, debounced!)
+    const stepTrack = useCallback((delta, fromAutoEnd = false) => {
+      const now = Date.now();
+      if (!fromAutoEnd && now - actionLockRef.current < 260) return;
+      actionLockRef.current = now;
+
+      const st = stateRef.current;
+      const pl = st.activePlaylist;
+      const p = playerRef.current;
+      const wantPlay = fromAutoEnd || st.userHasInteracted;
+
+      if (pl.type === "yt_playlist" && p && readyRef.current) {
+        setErrorInfo(null);
+        setAutoplayNotice(false);
+        try {
+          if (delta > 0) p.nextVideo();
+          else p.previousVideo();
+          if (wantPlay) p.playVideo();
+        } catch {}
+        return;
+      }
+
+      const len = pl.tracks.length;
+      if (!len) return;
+      let nextIdx = st.trackIndex + delta;
+      if (nextIdx >= len) {
+        if (fromAutoEnd && st.repeat === "off") {
+          setYtState(0);
+          return;
+        }
+        nextIdx = 0;
+      } else if (nextIdx < 0) {
+        nextIdx = len - 1;
+      }
+
+      setTrackIndex(nextIdx);
+      savePrefs({ playlistId: pl.id, trackIndex: nextIdx });
+      loadSourceIntoPlayer(pl, nextIdx, wantPlay, 0);
+    }, [loadSourceIntoPlayer]);
+
+    // Initialize the SINGLE official YT.Player inside #omoda-mp-yt-slot
+    const bootPlayer = useCallback(async (forceRetryApi = false) => {
+      if (!mountedRef.current || !mountSlotRef.current) return;
+      setApiStatus("loading");
+      setErrorInfo(null);
+
+      try {
+        const YT = await loadYouTubeAPI(forceRetryApi);
+        if (!mountedRef.current || !mountSlotRef.current) return;
+
+        // Destroy any stale instance cleanly before creating the single player
+        if (playerRef.current) {
+          try { playerRef.current.destroy(); } catch {}
+          playerRef.current = null;
+          readyRef.current = false;
+        }
+
+        mountSlotRef.current.replaceChildren();
+        const hostDiv = global.document.createElement("div");
+        hostDiv.className = "omoda-mp-yt-inner";
+        mountSlotRef.current.appendChild(hostDiv);
+
+        const st = stateRef.current;
+        const pl = st.activePlaylist;
+        const firstTrack = pl.type === "tracks" ? pl.tracks[st.trackIndex] || pl.tracks[0] : null;
+        const validOrigin = getValidOrigin();
+
+        // STRICT OFFICIAL YOUTUBE PARAMETERS ONLY (no deprecated/unsupported flags!)
+        const playerVars = {
+          autoplay: 0,      // Never auto-play audio before explicit user interaction
+          controls: 1,      // Preserve YouTube's official controls, logo, and ad UI
+          rel: 0,
+          playsinline: 1,
+          enablejsapi: 1,
+        };
+        if (validOrigin) playerVars.origin = validOrigin;
+        if (pl.type === "yt_playlist" && pl.playlistId) {
+          playerVars.listType = "playlist";
+          playerVars.list = pl.playlistId;
+        }
+
+        const config = {
+          width: "100%",
+          height: "100%",
+          host: "https://www.youtube.com",
+          playerVars,
+          events: {
+            onReady: (ev) => {
+              if (!mountedRef.current) return;
+              const p = ev.target;
+              playerRef.current = p;
+              readyRef.current = true;
+              setApiStatus("ready");
+              setErrorInfo(null);
+
+              // Set clean iframe attributes without restricting YouTube branding/features
+              try {
+                const iframe = p.getIframe?.();
+                if (iframe) {
+                  iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+                  iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+                }
+              } catch {}
+
+              try {
+                p.setVolume(stateRef.current.volume);
+                if (stateRef.current.muted) p.mute();
+                else p.unMute();
+                if (stateRef.current.activePlaylist.type === "yt_playlist") {
+                  p.setLoop(stateRef.current.repeat === "all");
+                }
+              } catch {}
+
+              syncMetadataFromPlayer(p);
+            },
+            onStateChange: (ev) => {
+              if (!mountedRef.current) return;
+              const code = Number(ev.data);
+              const p = ev.target;
+              setYtState(code);
+
+              if (code === 1) {
+                // PLAYING
+                stateRef.current.userHasInteracted = true;
+                setErrorInfo(null);
+                setAutoplayNotice(false);
+                syncMetadataFromPlayer(p);
+              } else if (code === 2 || code === 5) {
+                // PAUSED / CUED
+                syncMetadataFromPlayer(p);
+              } else if (code === 0) {
+                // ENDED — debounced to prevent double skips
+                const now = Date.now();
+                if (now - lastEndedStampRef.current < 1400) return;
+                lastEndedStampRef.current = now;
+
+                const curSt = stateRef.current;
+                if (curSt.repeat === "one") {
+                  try {
+                    p.seekTo(0, true);
+                    p.playVideo();
+                  } catch {}
+                  return;
+                }
+                if (curSt.activePlaylist.type === "tracks") {
+                  stepTrack(1, true);
+                } else if (curSt.activePlaylist.type === "yt_playlist" && curSt.repeat === "all") {
+                  try { p.playVideoAt?.(0); } catch {}
+                }
+              }
+            },
+            onAutoplayBlocked: () => {
+              if (!mountedRef.current) return;
+              setAutoplayNotice(true);
+            },
+            onError: (ev) => {
+              if (!mountedRef.current) return;
+              const code = Number(ev?.data);
+              setErrorInfo({ code, message: describeYTError(code) });
+              setYtState(-1);
+            },
+          },
+        };
+
+        if (firstTrack && YT_ID_RE.test(firstTrack.id)) {
+          config.videoId = firstTrack.id;
+        }
+
+        playerRef.current = new YT.Player(hostDiv, config);
+      } catch (err) {
+        if (!mountedRef.current) return;
+        setApiStatus("error");
+        setErrorInfo({
+          code: -1,
+          message: err?.message || "Không thể khởi tạo trình phát YouTube IFrame API.",
+        });
+      }
+    }, [stepTrack, syncMetadataFromPlayer]);
+
+    // Mount once & tear down cleanly on unmount
+    useEffect(() => {
+      mountedRef.current = true;
+      void bootPlayer(false);
+      return () => {
+        mountedRef.current = false;
+        readyRef.current = false;
+        if (playerRef.current) {
+          try { playerRef.current.destroy(); } catch {}
+          playerRef.current = null;
+        }
+      };
+    }, [bootPlayer]);
+
+    // Lightweight 500ms progress sync ONLY when actively PLAYING and visible (ZERO idle CPU!)
+    useEffect(() => {
+      if (ytState !== 1 || !visible || tvOpen || !readyRef.current) return;
+      const id = global.setInterval(() => {
+        const p = playerRef.current;
+        if (!p || !readyRef.current || stateRef.current.isScrubbing) return;
+        try {
+          const t = Number(p.getCurrentTime?.()) || 0;
+          const d = Number(p.getDuration?.()) || 0;
+          if (Number.isFinite(t) && t >= 0) setCurrentTime(t);
+          if (Number.isFinite(d) && d >= 0) setDuration(d);
+        } catch {}
+      }, 500);
+      return () => global.clearInterval(id);
+    }, [ytState, visible, tvOpen]);
+
+    // Compliant Visibility Handling (YouTube ToS): pause playback cleanly when tab or Music pane is hidden or TV opens
+    useEffect(() => {
+      const pauseIfPlaying = () => {
+        const p = playerRef.current;
+        if (!p || !readyRef.current) return;
+        try {
+          if (Number(p.getPlayerState?.()) === 1) {
+            p.pauseVideo();
+          }
+        } catch {}
+      };
+
+      if (!visible || tvOpen) {
+        pauseIfPlaying();
+      }
+
+      const onVisChange = () => {
+        if (global.document?.hidden) {
+          pauseIfPlaying();
+        }
+      };
+      global.document?.addEventListener?.("visibilitychange", onVisChange);
+      return () => global.document?.removeEventListener?.("visibilitychange", onVisChange);
+    }, [visible, tvOpen]);
+
+    // Online / Offline Resilience
+    useEffect(() => {
+      const onOff = () => {
+        setIsOnline(false);
+        try {
+          if (playerRef.current && readyRef.current && Number(playerRef.current.getPlayerState?.()) === 1) {
+            playerRef.current.pauseVideo();
+          }
+        } catch {}
+      };
+      const onOn = () => {
+        setIsOnline(true);
+        if (!readyRef.current && apiStatus === "error") {
+          void bootPlayer(true);
+        }
+      };
+      global.addEventListener?.("offline", onOff);
+      global.addEventListener?.("online", onOn);
+      return () => {
+        global.removeEventListener?.("offline", onOff);
+        global.removeEventListener?.("online", onOn);
+      };
+    }, [apiStatus, bootPlayer]);
+
+    /* --- Official Player Control Actions --- */
+    const handlePlayPause = useCallback(() => {
+      const now = Date.now();
+      if (now - actionLockRef.current < 220) return;
+      actionLockRef.current = now;
+      stateRef.current.userHasInteracted = true;
+      setAutoplayNotice(false);
+
+      if (!isOnline) {
+        setErrorInfo({ code: -1, message: "Đang mất kết nối Internet. Vui lòng kiểm tra mạng." });
+        return;
+      }
+      const p = playerRef.current;
+      if (!p || !readyRef.current) {
+        void bootPlayer(true);
+        return;
+      }
+      try {
+        const st = Number(p.getPlayerState?.());
+        if (st === 1) {
+          p.pauseVideo();
+        } else {
+          setErrorInfo(null);
+          p.playVideo();
         }
       } catch {}
-    });
+    }, [bootPlayer, isOnline]);
 
-    // Re-acquire Wake Lock safely whenever tab returns to visible
-    global.document.addEventListener("visibilitychange", () => {
-      if (global.document.visibilityState === "visible" && !isUserPaused) {
-        void acquireWakeLock();
+    const handleVolumeChange = useCallback((ev) => {
+      const val = Math.max(0, Math.min(100, Math.round(Number(ev.target.value) || 0)));
+      setVolume(val);
+      const nextMuted = val === 0;
+      setMuted(nextMuted);
+      savePrefs({ volume: val, muted: nextMuted });
+      const p = playerRef.current;
+      if (p && readyRef.current) {
+        try {
+          p.setVolume(val);
+          if (nextMuted) p.mute();
+          else p.unMute();
+        } catch {}
       }
-    });
+    }, []);
 
-    // Lightweight 1.5s watchdog: save playback progress, catch stalled buffering/frozen PLAYING
-    global.setInterval(() => {
-      enforcePersistentDockAndNoRedirects();
-      if (!activePlayer || !isPlayerReady) return;
-      try {
-        // Khi bài đang phát đổi (chuyển bài / playlist), đặt lại mốc tiến trình cho bài MỚI.
-        // Nếu không, watchdog có thể tua bài mới về mốc giây của bài cũ khi buffer hoặc đứng hình.
-        const curVid = String(activePlayer.getVideoData?.()?.video_id || "");
-        if (YT_ID_RE.test(curVid) && curVid !== trackedVideoId) {
-          trackedVideoId = curVid;
-          lastValidTime = 0;
-          lastCheckedTime = -1;
-          stagnantSince = 0;
-          bufferingSince = 0;
-        }
-        const st = Number(activePlayer.getPlayerState?.());
-        const cur = Number(activePlayer.getCurrentTime?.()) || 0;
-
-        if (st === 1) {
-          if (cur > 0 && Math.abs(cur - lastCheckedTime) >= 0.2) {
-            lastCheckedTime = cur;
-            lastValidTime = cur;
-            stagnantSince = 0;
-            bufferingSince = 0;
-            writeSavedState({ time: cur });
-            syncMediaSession("playing");
-          } else if (!isUserPaused) {
-            if (!stagnantSince) stagnantSince = Date.now();
-            else if (Date.now() - stagnantSince > 8500 && global.navigator?.onLine !== false) {
-              stagnantSince = Date.now();
-              if (lastValidTime > 1) activePlayer.seekTo?.(lastValidTime, true);
-              activePlayer.playVideo?.();
+    const handleToggleMute = useCallback(() => {
+      const nextMuted = !muted;
+      setMuted(nextMuted);
+      savePrefs({ muted: nextMuted });
+      const p = playerRef.current;
+      if (p && readyRef.current) {
+        try {
+          if (nextMuted) p.mute();
+          else {
+            p.unMute();
+            if (volume === 0) {
+              setVolume(50);
+              p.setVolume(50);
+              savePrefs({ volume: 50, muted: false });
             }
           }
-        } else if (st === 3 && !isUserPaused) {
-          if (!bufferingSince) bufferingSince = Date.now();
-          else if (Date.now() - bufferingSince > 9500 && global.navigator?.onLine !== false) {
-            bufferingSince = Date.now();
-            if (lastValidTime > 1) activePlayer.seekTo?.(lastValidTime, true);
-            activePlayer.playVideo?.();
-          }
-        } else {
-          bufferingSince = 0;
-          stagnantSince = 0;
-        }
-      } catch {}
-    }, 1500);
-
-    if (typeof global.MutationObserver === "function") {
-      const bootObs = () => {
-        if (!global.document.body) return;
-        const obs = new global.MutationObserver(() => enforcePersistentDockAndNoRedirects());
-        obs.observe(global.document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "src"] });
-      };
-      if (global.document.readyState === "loading") {
-        global.document.addEventListener("DOMContentLoaded", bootObs, { once: true });
-      } else {
-        bootObs();
+        } catch {}
       }
-    }
+    }, [muted, volume]);
+
+    const handleCycleRepeat = useCallback(() => {
+      const order = ["off", "all", "one"];
+      const next = order[(order.indexOf(repeat) + 1) % order.length];
+      setRepeat(next);
+      savePrefs({ repeat: next });
+      if (activePlaylist.type === "yt_playlist" && playerRef.current && readyRef.current) {
+        try { playerRef.current.setLoop(next === "all"); } catch {}
+      }
+    }, [repeat, activePlaylist]);
+
+    const handleScrubStart = () => {
+      setIsScrubbing(true);
+      setScrubValue(currentTime);
+    };
+
+    const handleScrubInput = (ev) => {
+      const v = Number(ev.target.value) || 0;
+      setScrubValue(v);
+      setCurrentTime(v);
+    };
+
+    const handleScrubCommit = (ev) => {
+      const v = Number(ev.target.value) || 0;
+      setIsScrubbing(false);
+      setCurrentTime(v);
+      if (playerRef.current && readyRef.current && duration > 0) {
+        try { playerRef.current.seekTo(v, true); } catch {}
+      }
+    };
+
+    const handleSelectPlaylist = useCallback((pl) => {
+      stateRef.current.userHasInteracted = true;
+      setActivePlaylistId(pl.id);
+      setTrackIndex(0);
+      setTvOpen(false);
+      savePrefs({ playlistId: pl.id, trackIndex: 0 });
+      loadSourceIntoPlayer(pl, 0, true, 0);
+    }, [loadSourceIntoPlayer]);
+
+    const handlePickTrack = useCallback((idx) => {
+      stateRef.current.userHasInteracted = true;
+      setTrackIndex(idx);
+      setDrawerOpen(false);
+      savePrefs({ playlistId: activePlaylist.id, trackIndex: idx });
+      loadSourceIntoPlayer(activePlaylist, idx, true, 0);
+    }, [activePlaylist, loadSourceIntoPlayer]);
+
+    const handleRetry = useCallback(() => {
+      stateRef.current.userHasInteracted = true;
+      setErrorInfo(null);
+      setAutoplayNotice(false);
+      if (!readyRef.current || apiStatus === "error") {
+        void bootPlayer(true);
+      } else {
+        loadSourceIntoPlayer(activePlaylist, trackIndex, true, currentTime > 2 ? Math.floor(currentTime) : 0);
+      }
+    }, [activePlaylist, apiStatus, bootPlayer, currentTime, loadSourceIntoPlayer, trackIndex]);
+
+    const handleLoadCustomUrl = useCallback((ev) => {
+      ev.preventDefault();
+      const parsed = parseYouTubeInput(urlInput);
+      if (parsed.kind === "empty") return;
+      if (parsed.kind === "invalid") {
+        setInputHint("Nhập link YouTube (watch, youtu.be, playlist) hoặc mã video 11 ký tự.");
+        return;
+      }
+      setInputHint("");
+      setUrlInput("");
+      stateRef.current.userHasInteracted = true;
+      setTvOpen(false);
+
+      if (parsed.kind === "playlist") {
+        const dynamicPl = {
+          id: "yt-custom-list",
+          name: "Playlist đã dán",
+          type: "yt_playlist",
+          playlistId: parsed.playlistId,
+          tracks: [],
+        };
+        setCustomYtPlaylist(dynamicPl);
+        setActivePlaylistId(dynamicPl.id);
+        setTrackIndex(0);
+        loadSourceIntoPlayer(dynamicPl, 0, true, 0);
+        setNowMeta({ videoId: "", title: "Playlist YouTube", author: parsed.playlistId, playlistPos: "" });
+        return;
+      }
+
+      // Single video (or video inside playlist)
+      const vid = parsed.videoId;
+      const newTrack = { id: vid, title: "Video YouTube · " + vid, author: "YouTube" };
+      const deduped = [newTrack, ...customTracks.filter((t) => t.id !== vid)].slice(0, 30);
+      setCustomTracks(deduped);
+      const customPl = { id: "custom-saved", name: "Đã thêm (" + deduped.length + ")", type: "tracks", tracks: deduped };
+      setActivePlaylistId("custom-saved");
+      setTrackIndex(0);
+      savePrefs({ playlistId: "custom-saved", trackIndex: 0, customTracks: deduped });
+      loadSourceIntoPlayer(customPl, 0, true, parsed.startSeconds || 0);
+    }, [customTracks, loadSourceIntoPlayer, urlInput]);
+
+    /* --- Derived Display Labels --- */
+    const isPlaying = ytState === 1;
+    const isBuffering = ytState === 3;
+    const isLiveStream = duration === 0 && isPlaying;
+
+    const statusBadge = !isOnline
+      ? { cls: "is-offline", label: "Mất kết nối mạng" }
+      : errorInfo
+        ? { cls: "is-error", label: "Lỗi phát nhạc" }
+        : apiStatus === "loading"
+          ? { cls: "is-loading", label: "Đang tải API…" }
+          : isBuffering
+            ? { cls: "is-loading", label: "Đang đệm…" }
+            : isPlaying
+              ? { cls: "is-playing", label: "Đang phát" }
+              : ytState === 2
+                ? { cls: "is-paused", label: "Tạm dừng" }
+                : { cls: "is-ready", label: "Đã kết nối" };
+
+    const repeatMeta =
+      repeat === "one"
+        ? { label: "Lặp 1 bài", short: "1", active: true }
+        : repeat === "all"
+          ? { label: "Lặp danh sách", short: "∞", active: true }
+          : { label: "Không lặp", short: "", active: false };
+
+    const progressVal = isScrubbing ? scrubValue : currentTime;
+    const progressPct = duration > 0 ? Math.min(100, Math.max(0, (progressVal / duration) * 100)) : 0;
+    const watchHref = nowMeta.videoId
+      ? `https://www.youtube.com/watch?v=${nowMeta.videoId}`
+      : activePlaylist.type === "yt_playlist" && activePlaylist.playlistId
+        ? `https://www.youtube.com/playlist?list=${encodeURIComponent(activePlaylist.playlistId)}`
+        : "https://www.youtube.com/";
+
+    const TvViewComp = tvComponent;
+
+    return h(
+      "section",
+      {
+        className: "omoda-mp-shell",
+        "data-testid": "media-player",
+        "data-mp-state": statusBadge.cls,
+        "aria-label": "Trình phát nhạc YouTube",
+      },
+
+      /* ZONE 1: TOP HEADER (MUSIC PLAYER + LIVE STATUS + URL/PLAYLIST INPUT + TV TOGGLE) */
+      h(
+        "header",
+        { className: "omoda-mp-header" },
+        h(
+          "div",
+          { className: "omoda-mp-brand" },
+          h("span", { className: "omoda-mp-brand-icon" }, h(Icon, { React, name: "music", size: 15 })),
+          h("span", { className: "omoda-mp-title" }, "MUSIC PLAYER"),
+          h(
+            "span",
+            {
+              className: "omoda-mp-status-pill " + statusBadge.cls,
+              "data-testid": "mp-connection-status",
+              role: "status",
+            },
+            h("i", { className: "omoda-mp-dot", "aria-hidden": "true" }),
+            statusBadge.label
+          )
+        ),
+        h(
+          "div",
+          { className: "omoda-mp-header-actions" },
+          h(
+            "form",
+            { className: "omoda-mp-url-form", onSubmit: handleLoadCustomUrl, role: "search" },
+            h("span", { className: "omoda-mp-url-icon" }, h(Icon, { React, name: "link", size: 13 })),
+            h("input", {
+              type: "text",
+              className: "omoda-mp-url-input",
+              value: urlInput,
+              onChange: (ev) => {
+                setUrlInput(ev.target.value);
+                if (inputHint) setInputHint("");
+              },
+              placeholder: "Dán link YouTube hoặc Playlist…",
+              "aria-label": "Dán link video hoặc playlist YouTube",
+              "data-testid": "mp-url-input",
+            }),
+            h(
+              "button",
+              {
+                type: "submit",
+                className: "omoda-mp-url-submit",
+                "data-testid": "mp-url-submit",
+                title: "Tải video hoặc danh sách phát YouTube",
+              },
+              "Phát"
+            )
+          ),
+          TvViewComp &&
+            h(
+              "button",
+              {
+                type: "button",
+                className: "omoda-mp-tv-btn" + (tvOpen ? " is-active" : ""),
+                "data-testid": "btn-tv",
+                "aria-pressed": tvOpen,
+                onClick: () => setTvOpen((v) => !v),
+                title: tvOpen ? "Quay lại Music Player" : "Xem truyền hình VTV Go",
+              },
+              h(Icon, { React, name: "tv", size: 15 }),
+              h("span", null, tvOpen ? "Nhạc" : "TV")
+            )
+        )
+      ),
+
+      inputHint &&
+        h("div", { className: "omoda-mp-inline-hint", role: "status" }, inputHint),
+
+      /* ZONE 2: CENTER STAGE — UNOBSTRUCTED OFFICIAL YOUTUBE IFRAME (ZERO HIDDEN IFRAMES) */
+      h(
+        "div",
+        { className: "omoda-mp-stage" },
+        h("div", {
+          ref: mountSlotRef,
+          id: "omoda-mp-yt-slot",
+          className: "omoda-mp-yt-slot",
+          "data-testid": "yt-host",
+        }),
+
+        /* Error / Offline / API-Failure Panel (shown ONLY when an actual fault prevents playback) */
+        (!isOnline || errorInfo) &&
+          !tvOpen &&
+          h(
+            "div",
+            { className: "omoda-mp-fault-card", role: "alert", "data-testid": "player-error" },
+            h("span", { className: "omoda-mp-fault-icon" }, h(Icon, { React, name: "alert", size: 28 })),
+            h(
+              "strong",
+              { className: "omoda-mp-fault-title" },
+              !isOnline ? "Mất kết nối Internet" : "Không thể phát video này"
+            ),
+            h(
+              "p",
+              { className: "omoda-mp-fault-msg" },
+              !isOnline
+                ? "Kết nối mạng trên xe đang gián đoạn. Hệ thống sẽ sẵn sàng phát lại khi có mạng."
+                : errorInfo.message
+            ),
+            h(
+              "div",
+              { className: "omoda-mp-fault-actions" },
+              h(
+                "button",
+                {
+                  type: "button",
+                  className: "omoda-mp-fault-btn is-primary",
+                  "data-testid": "mp-btn-retry",
+                  onClick: handleRetry,
+                },
+                h(Icon, { React, name: "retry", size: 15 }),
+                "Thử tải lại"
+              ),
+              h(
+                "button",
+                {
+                  type: "button",
+                  className: "omoda-mp-fault-btn",
+                  "data-testid": "error-next",
+                  onClick: () => stepTrack(1, false),
+                },
+                h(Icon, { React, name: "next", size: 15 }),
+                "Bài tiếp theo"
+              ),
+              h(
+                "a",
+                {
+                  href: watchHref,
+                  target: "_blank",
+                  rel: "noopener noreferrer",
+                  className: "omoda-mp-fault-btn",
+                },
+                h(Icon, { React, name: "ext", size: 14 }),
+                "Mở trên YouTube"
+              )
+            )
+          ),
+
+        /* Track List Drawer (expands cleanly inside right panel when user taps Danh sách) */
+        drawerOpen &&
+          !tvOpen &&
+          h(
+            "div",
+            { className: "omoda-mp-drawer", role: "dialog", "aria-label": "Danh sách bài hát" },
+            h(
+              "div",
+              { className: "omoda-mp-drawer-head" },
+              h("strong", null, activePlaylist.name),
+              h(
+                "button",
+                { type: "button", className: "omoda-mp-drawer-close", onClick: () => setDrawerOpen(false) },
+                "Đóng"
+              )
+            ),
+            activePlaylist.type === "tracks"
+              ? h(
+                  "div",
+                  { className: "omoda-mp-drawer-list" },
+                  activePlaylist.tracks.map((tr, idx) =>
+                    h(
+                      "button",
+                      {
+                        key: tr.id + "-" + idx,
+                        type: "button",
+                        className: "omoda-mp-drawer-item" + (idx === trackIndex ? " is-active" : ""),
+                        onClick: () => handlePickTrack(idx),
+                      },
+                      h("img", { src: thumbUrl(tr.id), alt: "", width: 48, height: 32, loading: "lazy" }),
+                      h(
+                        "div",
+                        { className: "omoda-mp-drawer-meta" },
+                        h("b", null, tr.title),
+                        h("small", null, tr.author)
+                      ),
+                      h("span", { className: "omoda-mp-drawer-idx" }, idx === trackIndex ? "Đang chọn" : `#${idx + 1}`)
+                    )
+                  )
+                )
+              : h(
+                  "p",
+                  { className: "omoda-mp-drawer-note" },
+                  "Đang sử dụng danh sách phát trực tiếp từ YouTube. Dùng nút Bài trước / Bài tiếp hoặc danh sách tích hợp ngay trong trình phát YouTube."
+                )
+          ),
+
+        /* Existing VTV Go Live TV View preserved seamlessly when toggled */
+        TvViewComp &&
+          tvOpen &&
+          h(
+            "div",
+            { className: "omoda-mp-tv-overlay" },
+            h(TvViewComp, {
+              active: tvOpen,
+              url: tvUrl,
+              onSelect: (u) => setTvUrl(u),
+              onTurnOff: () => setTvOpen(false),
+            })
+          )
+      ),
+
+      /* Autoplay Policy Notice (below video — NEVER covers YouTube video/ads/branding!) */
+      autoplayNotice &&
+        h(
+          "div",
+          { className: "omoda-mp-autoplay-bar", role: "status" },
+          h("span", null, "Trình duyệt yêu cầu thao tác chạm để bắt đầu phát âm thanh."),
+          h(
+            "button",
+            { type: "button", className: "omoda-mp-autoplay-btn", onClick: handlePlayPause },
+            "Phát ngay"
+          )
+        ),
+
+      /* ZONE 3: NOW PLAYING METADATA & INTERACTIVE SEEKABLE PROGRESS BAR */
+      h(
+        "div",
+        { className: "omoda-mp-now-bar" },
+        h(
+          "div",
+          { className: "omoda-mp-track-info" },
+          nowMeta.videoId &&
+            h("img", {
+              src: thumbUrl(nowMeta.videoId),
+              alt: "",
+              className: "omoda-mp-thumb",
+              width: 44,
+              height: 32,
+              decoding: "async",
+            }),
+          h(
+            "div",
+            { className: "omoda-mp-track-text" },
+            h("h3", { className: "omoda-mp-track-title", "data-testid": "now-title", title: nowMeta.title }, nowMeta.title),
+            h(
+              "div",
+              { className: "omoda-mp-track-sub" },
+              h("span", { className: "omoda-mp-author" }, nowMeta.author),
+              nowMeta.playlistPos && h("span", { className: "omoda-mp-pos-chip" }, nowMeta.playlistPos)
+            )
+          )
+        ),
+        h(
+          "div",
+          { className: "omoda-mp-progress-row" },
+          h("span", { className: "omoda-mp-time", "data-testid": "mp-elapsed" }, formatTime(progressVal)),
+          h("input", {
+            type: "range",
+            className: "omoda-mp-seek",
+            "data-testid": "mp-seek-slider",
+            min: 0,
+            max: duration > 0 ? Math.floor(duration) : 100,
+            step: 1,
+            value: duration > 0 ? Math.min(Math.floor(duration), Math.floor(progressVal)) : 0,
+            disabled: duration <= 0,
+            style: { "--mp-pct": progressPct.toFixed(2) + "%" },
+            "aria-label": "Thanh tiến trình bài hát",
+            onMouseDown: handleScrubStart,
+            onTouchStart: handleScrubStart,
+            onChange: handleScrubInput,
+            onMouseUp: handleScrubCommit,
+            onTouchEnd: handleScrubCommit,
+            onKeyUp: handleScrubCommit,
+          }),
+          h(
+            "span",
+            { className: "omoda-mp-time", "data-testid": "now-duration" },
+            isLiveStream ? "LIVE" : duration > 0 ? formatTime(duration) : "--:--"
+          )
+        )
+      ),
+
+      /* ZONE 4: AUTOMOTIVE TOUCH CONTROLS (>=44x44px TARGETS — OFFICIAL API WIRED) */
+      h(
+        "div",
+        { className: "omoda-mp-controls", "data-testid": "player-controls" },
+        h(
+          "div",
+          { className: "omoda-mp-transport" },
+          h(
+            "button",
+            {
+              type: "button",
+              className: "omoda-mp-btn",
+              "data-testid": "btn-prev",
+              onClick: () => stepTrack(-1, false),
+              title: "Bài trước",
+              "aria-label": "Bài trước",
+            },
+            h(Icon, { React, name: "prev", size: 18 })
+          ),
+          h(
+            "button",
+            {
+              type: "button",
+              className: "omoda-mp-btn is-primary" + (isPlaying ? " is-playing" : ""),
+              "data-testid": "btn-toggle",
+              onClick: handlePlayPause,
+              title: isPlaying ? "Tạm dừng" : ytState === 2 ? "Tiếp tục phát" : "Phát nhạc",
+              "aria-label": isPlaying ? "Tạm dừng" : ytState === 2 ? "Tiếp tục phát" : "Phát nhạc",
+            },
+            h(Icon, { React, name: isPlaying ? "pause" : "play", size: 22 })
+          ),
+          h(
+            "button",
+            {
+              type: "button",
+              className: "omoda-mp-btn",
+              "data-testid": "btn-next",
+              onClick: () => stepTrack(1, false),
+              title: "Bài tiếp theo",
+              "aria-label": "Bài tiếp theo",
+            },
+            h(Icon, { React, name: "next", size: 18 })
+          ),
+          h(
+            "button",
+            {
+              type: "button",
+              className: "omoda-mp-btn omoda-mp-repeat-btn" + (repeatMeta.active ? " is-active" : ""),
+              "data-testid": "btn-repeat",
+              onClick: handleCycleRepeat,
+              title: "Chế độ lặp: " + repeatMeta.label,
+              "aria-label": "Chế độ lặp: " + repeatMeta.label,
+              "aria-pressed": repeatMeta.active,
+            },
+            h(Icon, { React, name: "repeat", size: 17 }),
+            repeatMeta.short && h("span", { className: "omoda-mp-repeat-tag" }, repeatMeta.short)
+          ),
+          h(
+            "button",
+            {
+              type: "button",
+              className: "omoda-mp-btn" + (drawerOpen ? " is-active" : ""),
+              "data-testid": "btn-choose",
+              onClick: () => setDrawerOpen((v) => !v),
+              title: "Danh sách bài hát",
+              "aria-label": "Danh sách bài hát",
+              "aria-pressed": drawerOpen,
+            },
+            h(Icon, { React, name: "list", size: 18 })
+          )
+        ),
+
+        h(
+          "div",
+          { className: "omoda-mp-volume" },
+          h(
+            "button",
+            {
+              type: "button",
+              className: "omoda-mp-btn omoda-mp-mute-btn" + (muted ? " is-muted" : ""),
+              "data-testid": "btn-mute",
+              onClick: handleToggleMute,
+              title: muted ? "Bật tiếng" : "Tắt tiếng",
+              "aria-label": muted ? "Bật tiếng" : "Tắt tiếng",
+              "aria-pressed": muted,
+            },
+            h(Icon, { React, name: muted ? "mute" : "vol", size: 18 })
+          ),
+          h("input", {
+            type: "range",
+            className: "omoda-mp-vol-slider",
+            "data-testid": "mp-volume-slider",
+            min: 0,
+            max: 100,
+            step: 1,
+            value: muted ? 0 : volume,
+            style: { "--mp-vol": (muted ? 0 : volume) + "%" },
+            "aria-label": "Âm lượng",
+            onChange: handleVolumeChange,
+          }),
+          h("span", { className: "omoda-mp-vol-pct", "data-testid": "mp-volume-value" }, (muted ? 0 : volume) + "%")
+        )
+      ),
+
+      /* ZONE 5: BOTTOM PLAYLIST SWITCHER & SYSTEM STATUS BAR */
+      h(
+        "footer",
+        { className: "omoda-mp-footer" },
+        h(
+          "div",
+          { className: "omoda-mp-playlists", role: "tablist", "aria-label": "Chuyển danh sách phát" },
+          playlists.map((pl) =>
+            h(
+              "button",
+              {
+                key: pl.id,
+                type: "button",
+                role: "tab",
+                "aria-selected": pl.id === activePlaylist.id,
+                className: "omoda-mp-pl-pill" + (pl.id === activePlaylist.id ? " is-active" : ""),
+                "data-testid": "mp-playlist-" + pl.id,
+                onClick: () => handleSelectPlaylist(pl),
+              },
+              pl.name
+            )
+          )
+        ),
+        h(
+          "div",
+          { className: "omoda-mp-sys-row" },
+          h(
+            "span",
+            { className: "omoda-mp-sys-status", "data-testid": "footer-status" },
+            `YouTube IFrame API · ${activePlaylist.name}${nowMeta.playlistPos ? " (" + nowMeta.playlistPos + ")" : ""} · ${repeatMeta.label}`
+          ),
+          h(
+            "a",
+            {
+              href: watchHref,
+              target: "_blank",
+              rel: "noopener noreferrer",
+              className: "omoda-mp-yt-attr",
+              "data-testid": "open-app-link",
+              title: "Xem trực tiếp trên YouTube",
+            },
+            h(Icon, { React, name: "ext", size: 12 }),
+            "YouTube"
+          )
+        )
+      )
+    );
   }
 
-  installYTApiHook();
-  bindMediaSessionHandlers();
-  attachLifecycleAndWatchdog();
-
-  global.OmodaYTParse = parseYouTubeUrl;
-  global.OmodaYTEngineFix = Object.freeze({
-    parseYouTubeUrl,
-    acquireWakeLock,
-    getActivePlayer: () => activePlayer,
-    isReady: () => isPlayerReady,
+  global.OmodaMusicPlayer = Object.freeze({
+    RightPane,
+    parseYouTubeInput,
+    describeYTError,
+    formatTime,
+    loadYouTubeAPI,
+    BUILTIN_PLAYLISTS,
   });
 })(globalThis);
 
@@ -10713,7 +12177,7 @@ S.current=Ji(c,o.OverlayView),C.current=new o.TrafficLayer;let l=()=>F(c.getRend
   ]});
 }
 
-var io=.1;function ao({visible:e=!0}){let{profile:t}=re(),[n,r]=(0,l.useState)(!1),i=(0,l.useRef)(null);(0,l.useEffect)(()=>{n?i.current?.showModal?.():i.current?.close?.()},[n]);let[a,o]=(0,l.useState)(``),[s,c]=(0,l.useState)([]),[u,f]=(0,l.useState)(oa.videos),[p,m]=(0,l.useState)(`H2O Remix · bản lưu `+new Date(oa.at).toLocaleDateString(`vi-VN`));(0,l.useEffect)(()=>{let e=!1,t=!1,n=0;async function r(){if(!(e||t||document.hidden||Date.now()-n<36e5)){n=Date.now(),t=!0;try{let t=await fetch(`/api/yt-search?feed=h2o`);if(!t.ok)throw Error();let n=await t.json();if(e)return;let r=d(n.videos).filter(e=>/^[\w-]{11}$/.test(e.videoId));r.length&&n.source!==`mock`?(f(r),m(n.error?`H2O Remix · bản lưu gần nhất`:`H2O Remix · bài mới nhất`)):m(e=>e.includes(`bản lưu`)?e:`H2O Remix · bản lưu gần nhất`)}catch{e||m(e=>e.includes(`bản lưu`)?e:`H2O Remix · bản lưu gần nhất`)}finally{t=!1}}}r();let i=setInterval(r,36e5);return document.addEventListener(`visibilitychange`,r),()=>{e=!0,clearInterval(i),document.removeEventListener(`visibilitychange`,r)}},[]);let[h,g]=(0,l.useState)(!1),[_,x]=(0,l.useState)(null),[C,w]=(0,l.useState)(!1),[T,O]=(0,l.useState)(!1),[ee]=(0,l.useState)(()=>{const saved=window.OmodaProd.checkpoint.restore();
+var io=.1;function ao({visible:e=!0}){if(window.OmodaMusicPlayer&&window.OmodaMusicPlayer.RightPane)return(0,A.jsx)(window.OmodaMusicPlayer.RightPane,{React:l,visible:e,tvComponent:Xa,tvChannels:Ja});let{profile:t}=re(),[n,r]=(0,l.useState)(!1),i=(0,l.useRef)(null);(0,l.useEffect)(()=>{n?i.current?.showModal?.():i.current?.close?.()},[n]);let[a,o]=(0,l.useState)(``),[s,c]=(0,l.useState)([]),[u,f]=(0,l.useState)(oa.videos),[p,m]=(0,l.useState)(`H2O Remix · bản lưu `+new Date(oa.at).toLocaleDateString(`vi-VN`));(0,l.useEffect)(()=>{let e=!1,t=!1,n=0;async function r(){if(!(e||t||document.hidden||Date.now()-n<36e5)){n=Date.now(),t=!0;try{let t=await fetch(`/api/yt-search?feed=h2o`);if(!t.ok)throw Error();let n=await t.json();if(e)return;let r=d(n.videos).filter(e=>/^[\w-]{11}$/.test(e.videoId));r.length&&n.source!==`mock`?(f(r),m(n.error?`H2O Remix · bản lưu gần nhất`:`H2O Remix · bài mới nhất`)):m(e=>e.includes(`bản lưu`)?e:`H2O Remix · bản lưu gần nhất`)}catch{e||m(e=>e.includes(`bản lưu`)?e:`H2O Remix · bản lưu gần nhất`)}finally{t=!1}}}r();let i=setInterval(r,36e5);return document.addEventListener(`visibilitychange`,r),()=>{e=!0,clearInterval(i),document.removeEventListener(`visibilitychange`,r)}},[]);let[h,g]=(0,l.useState)(!1),[_,x]=(0,l.useState)(null),[C,w]=(0,l.useState)(!1),[T,O]=(0,l.useState)(!1),[ee]=(0,l.useState)(()=>{const saved=window.OmodaProd.checkpoint.restore();
  if(saved){const video={...Or(saved.videoId),...(saved.title?{title:saved.title}:{}),...(saved.channel?{author:saved.channel}:{})};
  return{video,seconds:saved.currentTime,queue:saved.queue.map(q=>({...Or(q.videoId),...(q.title?{title:q.title}:{}),...(q.channel?{author:q.channel}:{})})),paused:saved.isUserPaused,resumeAllowed:saved.resumeAllowed};}
  return window.OmodaPlayback.bootstrap([...v(),...oa.videos],la(v()));}),[k,te]=(0,l.useState)(ee?.video??null),[ne,j]=(0,l.useState)(()=>ee?.queue??[]),[ie,ae]=(0,l.useState)(``),[M,oe]=(0,l.useState)(eo),[se,ce]=(0,l.useState)(!1),le=$n(ie),ue=(0,l.useRef)(null),[N,de]=(0,l.useState)(ee?`player`:`feed`),[fe,pe]=(0,l.useState)(Ya),[me,he]=(0,l.useState)(`suggestions`),[ge,P]=(0,l.useState)(()=>v()),[F,I]=(0,l.useState)(()=>S()),[_e,ve]=(0,l.useState)(null),[ye,be]=(0,l.useState)(null),[L,xe]=(0,l.useState)(``),Se=(0,l.useRef)(null),Ce=(0,l.useRef)(!1),R=(0,l.useRef)(null),z=$n(k),we=$n(ne),Te=$n(s),Ee=$n(u),De=$n(ge),Oe=$n(_e),ke=$n(N),je=(0,l.useRef)(()=>{}),Me=(0,l.useRef)(()=>{}),[B,V]=ya(window.omodaYT.hostRef,{visible:!0,onIntent:()=>We(),onTrackPlaying:(e,t)=>{window.omodaMusicQueue?.trackPlaying(e);let n=z.current;n?.videoId===e&&(Se.current={video:n,seconds:t,ended:!1},ua(e,t,n))},onEnded:()=>{let e=Se.current;e&&e.video.videoId===z.current?.videoId&&(e.ended=!0,e.seconds=0,ua(e.video.videoId,0,e.video));if(!le.current){let t=window.OmodaPlayback.next(window.omodaMusicQueue,z.current?.videoId);t&&queueMicrotask(()=>Ye(t,[t],0,!0))}},onError:(e,t,n)=>{if(!le.current&&n===z.current?.videoId)window.OmodaPlayback.advance(window.omodaMusicQueue,n,e,(v,a)=>Ye(v,[v],0,a));},onVideoData:e=>{let t=z.current;if(!le.current&&t?.videoId!==e.videoId)return;let n=t?.videoId===e.videoId?t:Or(e.videoId),o=omodaExactTrack(e.videoId),r={...n,...o,title:o?.title||e.title||n.title,author:o?.author||e.author||n.author};(t?.videoId!==r.videoId||t.title!==r.title||t.author!==r.author)&&(z.current=r,te(r),Se.current?.video.videoId===e.videoId&&(Se.current.video=r,ua(e.videoId,Se.current.seconds,r),P(y(r))))}});(0,l.useEffect)(()=>{V.setPlaylistOptions(M.shuffle,M.repeat);try{localStorage.setItem(`duo_music_playback`,JSON.stringify(M))}catch{}},[M,V]);(0,l.useEffect)(()=>{window.omodaYT.connect(V);window.OmodaPlayback.connect(V);return window.OmodaProd.onLost(()=>{if(window.OmodaSound.owns("local"))window.OmodaLocalAudio.pause(false);else V.pause("handoff");})},[V]);let Ne=!!k||!!ie,Fe=k?`https://www.youtube.com/watch?v=`+k.videoId+(B.currentTime>=1?`&t=`+Math.floor(B.currentTime)+`s`:``):ie?`https://www.youtube.com/playlist?list=`+encodeURIComponent(ie):void 0,[Ie,Le]=(0,l.useState)(0),[Re,ze]=(0,l.useState)(null),Be=Ne&&!B.offline&&!B.isPlaying&&B.state!==0&&B.state!==2&&!B.error&&!B.apiError&&!B.autoplayBlocked?JSON.stringify([k?.videoId||ie,B.state,Ie]):null,[Ve,He]=(0,l.useState)(Be);Ve!==Be&&(He(Be),ze(null));let Ue=Be!==null&&Re===Be;(0,l.useEffect)(()=>{if(!Be)return;let e=window.setTimeout(()=>ze(Be),15e3);return()=>window.clearTimeout(e)},[Be]),(0,l.useEffect)(()=>{{if(!ee||Ce.current)return;Ce.current=!0;
