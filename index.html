@@ -6,7 +6,14 @@
 <meta name="theme-color" content="#0b0f19">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-K2EOBZb/MItmOaiWekAsCeFRDHdtSr7ZXGJZFmfCbyk=&#x27; https://maps.googleapis.com https://maps.gstatic.com https://www.youtube.com https://s.ytimg.com https://www.youtube-nocookie.com; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://fonts.googleapis.com; font-src &#x27;self&#x27; data: https://fonts.gstatic.com; img-src &#x27;self&#x27; data: blob: https://i.ytimg.com https://i1.ytimg.com https://i2.ytimg.com https://i3.ytimg.com https://i4.ytimg.com https://maps.googleapis.com https://maps.gstatic.com https://tile.openstreetmap.org; connect-src &#x27;self&#x27; https:; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://vtvgo.vn; media-src &#x27;self&#x27; data: blob: https:; manifest-src &#x27;self&#x27;; worker-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-DZ/BNU10LYuSHgl32SPK+BEJF3DDELOoRWlym+Ko1MI=&#x27; https://maps.googleapis.com https://maps.gstatic.com https://www.youtube.com https://s.ytimg.com https://www.youtube-nocookie.com; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://fonts.googleapis.com; font-src &#x27;self&#x27; data: https://fonts.gstatic.com; img-src &#x27;self&#x27; data: blob: https://i.ytimg.com https://i1.ytimg.com https://i2.ytimg.com https://i3.ytimg.com https://i4.ytimg.com https://maps.googleapis.com https://maps.gstatic.com https://tile.openstreetmap.org; connect-src &#x27;self&#x27; https:; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://vtvgo.vn; media-src &#x27;self&#x27; data: blob: https:; manifest-src &#x27;self&#x27;; worker-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
+<!-- Trình phát YouTube: mở sớm kết nối tới máy chủ YouTube để giảm thời gian tải video.
+     Ghi chú về quảng cáo: quảng cáo hiển thị bên trong trình phát YouTube do YouTube quyết định.
+     Trang này không chặn, không ẩn và không bỏ qua các quảng cáo đó. Các tham số nhúng hợp lệ
+     đang áp dụng: rel=0 (hạn chế video gợi ý), iv_load_policy=3 (ẩn chú thích), playsinline. -->
+<link rel="preconnect" href="https://www.youtube.com">
+<link rel="preconnect" href="https://s.ytimg.com">
+<link rel="preconnect" href="https://i.ytimg.com">
 <title>PHAN ĐẠI VƯƠNG • Omoda C5 Luxury</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMxMTE1MWQiLz48cGF0aCBkPSJNMTQgMTUgMzIgNDkgNTAgMTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmNDA1NSIgc3Ryb2tlLXdpZHRoPSI5Ii8+PC9zdmc+">
 <style>/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */
@@ -3213,6 +3220,7 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
   let isUserPaused = false;
   let autoplayNeedsUnlock = false;
   let lastVideoId = readSavedState().videoId;
+  let trackedVideoId = lastVideoId; // bài mà lastValidTime đang thuộc về
   let lastValidTime = readSavedState().time;
   let lastVolume = readSavedState().volume;
   let lastEndedKey = "";
@@ -3680,6 +3688,16 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
       enforcePersistentDockAndNoRedirects();
       if (!activePlayer || !isPlayerReady) return;
       try {
+        // Khi bài đang phát đổi (chuyển bài / playlist), đặt lại mốc tiến trình cho bài MỚI.
+        // Nếu không, watchdog có thể tua bài mới về mốc giây của bài cũ khi buffer hoặc đứng hình.
+        const curVid = String(activePlayer.getVideoData?.()?.video_id || "");
+        if (YT_ID_RE.test(curVid) && curVid !== trackedVideoId) {
+          trackedVideoId = curVid;
+          lastValidTime = 0;
+          lastCheckedTime = -1;
+          stagnantSince = 0;
+          bufferingSince = 0;
+        }
         const st = Number(activePlayer.getPlayerState?.());
         const cur = Number(activePlayer.getCurrentTime?.()) || 0;
 
@@ -3695,7 +3713,7 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
             if (!stagnantSince) stagnantSince = Date.now();
             else if (Date.now() - stagnantSince > 8500 && global.navigator?.onLine !== false) {
               stagnantSince = Date.now();
-              activePlayer.seekTo?.(Math.max(0, lastValidTime), true);
+              if (lastValidTime > 1) activePlayer.seekTo?.(lastValidTime, true);
               activePlayer.playVideo?.();
             }
           }
@@ -3703,7 +3721,7 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
           if (!bufferingSince) bufferingSince = Date.now();
           else if (Date.now() - bufferingSince > 9500 && global.navigator?.onLine !== false) {
             bufferingSince = Date.now();
-            activePlayer.seekTo?.(Math.max(0, lastValidTime), true);
+            if (lastValidTime > 1) activePlayer.seekTo?.(lastValidTime, true);
             activePlayer.playVideo?.();
           }
         } else {
