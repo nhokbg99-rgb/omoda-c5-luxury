@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b0f19">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-4lRDeGvoPDqIYQHEZRpv4qngpeZ/bZj6pYudGY0lbis=&#x27; https://maps.googleapis.com https://maps.gstatic.com https://www.youtube.com https://s.ytimg.com https://www.youtube-nocookie.com; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://fonts.googleapis.com; font-src &#x27;self&#x27; data: https://fonts.gstatic.com; img-src &#x27;self&#x27; data: blob: https://i.ytimg.com https://i1.ytimg.com https://i2.ytimg.com https://i3.ytimg.com https://i4.ytimg.com https://maps.googleapis.com https://maps.gstatic.com https://tile.openstreetmap.org; connect-src &#x27;self&#x27; https:; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://vtvgo.vn; media-src &#x27;self&#x27; data: blob: https:; manifest-src &#x27;self&#x27;; worker-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-422E5Lq3Dkw1ZSjQ6cq4CZe3FQvByowlrTSk+bY75qw=' https://maps.googleapis.com https://maps.gstatic.com https://www.youtube.com https://s.ytimg.com https://www.youtube-nocookie.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com https://i1.ytimg.com https://i2.ytimg.com https://i3.ytimg.com https://i4.ytimg.com https://maps.googleapis.com https://maps.gstatic.com https://tile.openstreetmap.org; connect-src 'self' https:; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://vtvgo.vn; media-src 'self' data: blob: https:; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>PHAN ĐẠI VƯƠNG • Omoda C5 Luxury</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMxMTE1MWQiLz48cGF0aCBkPSJNMTQgMTUgMzIgNDkgNTAgMTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmNDA1NSIgc3Ryb2tlLXdpZHRoPSI5Ii8+PC9zdmc+">
 <style>/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */
@@ -3381,6 +3381,7 @@ html[data-omoda-perf="low"] .duo-shell .cockpit-weather-bar.is-floating-dock {
 }
 
 </style>
+
 </head>
 <body>
 <div id="root"></div>
@@ -6083,7 +6084,7 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
   const STALE_LAG_MS = 14000; // > 14s without a new GPS packet -> "Mất cập nhật GPS" + self-heal
   const WATCH_OPTS = Object.freeze({
     enableHighAccuracy: true,
-    maximumAge: 3000,
+    maximumAge: 0,
     timeout: 15000,
   });
   const VOICE_KEY = "omoda-voice-attempted-v1";
@@ -6210,7 +6211,7 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
 
   /* Enhance GPS controller with Zero-Prompt Auto-Start & Exponential Backoff Self-Healing */
   function wrapAutoGPS(gps, env = global) {
-    // Enforce exact high-accuracy watchPosition options { enableHighAccuracy: true, maximumAge: 3000, timeout: 15000 }
+    // Enforce fresh high-accuracy GPS fixes { enableHighAccuracy: true, maximumAge: 0, timeout: 15000 }
     if (gps.geo && typeof gps.geo.watchPosition === "function") {
       const rawGeo = gps.geo;
       gps.geo = {
@@ -6343,6 +6344,8 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
 
     gps.error = (err) => {
       if (err?.code === 1) {
+        // Clear live-weather state and return to the neutral scene when GPS permission is denied.
+        try { env.dispatchEvent?.(new CustomEvent("omoda-live-gps-denied")); } catch {}
         // Permission denied: DO NOT show any modal/popup; keep inline calm waiting/denied state
         deniedByDevice = true;
         clearHealTimer();
@@ -6371,6 +6374,7 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
         basePatch({ permission: nextState });
       }
       if (nextState === "denied") {
+        try { env.dispatchEvent?.(new CustomEvent("omoda-live-gps-denied")); } catch {}
         deniedByDevice = true;
         clearHealTimer();
         gps.clear();
@@ -6580,10 +6584,6 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
   const REFRESH_INTERVAL_MS = 10 * MINUTE; // Auto-refresh every 10 minutes
   const MOVE_THRESHOLD_M = 1500;           // Auto-refresh when moved >= 1.5 km (Haversine)
   const CACHE_RETAIN_MS = 12 * 60 * MINUTE;
-  const SNAPSHOT_KEY = "omoda.cockpit.wxCache.v2";
-  const COORDS_KEY = "omoda.cockpit.lastCoords.v2";
-  const LEGACY_WX_KEY = "omoda-weather-region-v1";
-  const LEGACY_PLACE_KEY = "omoda-weather-place-v1";
 
   const CURRENT_FIELDS = [
     "temperature_2m",
@@ -6848,9 +6848,8 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
   function createSingletonEngine(env = global) {
     const subs = new Set();
     let liveFix = null;
-    let cachedCoords = null;
-    let ipCoords = null;
-    let ipAttemptedAt = 0;
+    let gpsDenied = false;
+    let requestGeneration = 0;
 
     let wxData = null;
     let wxStatus = "waiting"; // 'live' | 'stale' | 'loading' | 'waiting' | 'error'
@@ -6862,43 +6861,8 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
     let lastPlaceAt = 0;
     let wxInflight = null;
     let placeInflight = null;
-    let ipInflight = null;
 
-    // 1. Synchronous zero-CLS hydration from localStorage (incl. legacy cache compatibility)
-    try {
-      const savedCoords = JSON.parse(env.localStorage?.getItem(COORDS_KEY) || "null");
-      if (validCoords(savedCoords)) cachedCoords = { lat: savedCoords.lat, lng: savedCoords.lng };
-
-      const savedSnap = JSON.parse(env.localStorage?.getItem(SNAPSHOT_KEY) || "null");
-      if (savedSnap && savedSnap.data && finite(savedSnap.data.temp) && Date.now() - (savedSnap.at || 0) < CACHE_RETAIN_MS) {
-        wxData = savedSnap.data;
-        lastWxAt = savedSnap.at || Date.now();
-        lastWxCoords = validCoords(savedSnap.coords) ? savedSnap.coords : cachedCoords;
-        wxStatus = Date.now() - lastWxAt < REFRESH_INTERVAL_MS ? "live" : "stale";
-        if (savedSnap.place?.name) {
-          placeInfo = { ...savedSnap.place, stale: true };
-          lastPlaceCoords = lastWxCoords;
-          lastPlaceAt = savedSnap.place.at || lastWxAt;
-        }
-      } else {
-        // Hydrate from legacy keys if present
-        const legWx = JSON.parse(env.localStorage?.getItem(LEGACY_WX_KEY) || "null");
-        if (legWx && finite(legWx.temp) && Number.isInteger(legWx.code)) {
-          wxData = legWx;
-          lastWxAt = legWx.at || Date.now();
-          if (validCoords(legWx.position)) {
-            cachedCoords = cachedCoords || legWx.position;
-            lastWxCoords = legWx.position;
-          }
-          wxStatus = "stale";
-        }
-        const legPlace = JSON.parse(env.localStorage?.getItem(LEGACY_PLACE_KEY) || "null");
-        if (legPlace?.name) {
-          placeInfo = { name: legPlace.name, at: legPlace.at || Date.now(), stale: true, isReference: true };
-        }
-      }
-    } catch {}
-
+    // Weather remains neutral until a fresh, high-accuracy live GPS fix arrives.
     let snapshot = buildSnapshot();
 
     function buildSnapshot() {
@@ -6919,103 +6883,9 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
       });
     }
 
-    function persist() {
-      try {
-        env.localStorage?.setItem(
-          SNAPSHOT_KEY,
-          JSON.stringify({
-            data: wxData,
-            place: placeInfo,
-            coords: lastWxCoords || cachedCoords || ipCoords,
-            at: lastWxAt,
-          })
-        );
-      } catch {}
-    }
-
-    /* Silent IP Geolocation ONLY for reference weather & locality when GPS hasn't locked yet */
-    async function ensureReferenceCoords() {
-      if (validCoords(liveFix) || validCoords(cachedCoords) || validCoords(ipCoords)) return;
-      if (ipInflight || env.navigator?.onLine === false) return;
-      if (Date.now() - ipAttemptedAt < 60_000) return;
-      ipAttemptedAt = Date.now();
-
-      const ctl = (ipInflight = new AbortController());
-      const timer = env.setTimeout(() => ctl.abort(), 3500);
-      try {
-        const res = await env.fetch(
-          "https://api.bigdatacloud.net/data/reverse-geocode-client?localityLanguage=vi",
-          { signal: ctl.signal, credentials: "omit", referrerPolicy: "no-referrer" }
-        );
-        if (res.ok) {
-          const json = await res.json();
-          const p = { lat: Number(json?.latitude), lng: Number(json?.longitude) };
-          if (validCoords(p)) {
-            ipCoords = p;
-            const name = formatPlaceLabel(json);
-            if (name && !placeInfo.name) {
-              placeInfo = { name, at: Date.now(), stale: false, isReference: true };
-              lastPlaceCoords = p;
-              lastPlaceAt = Date.now();
-              persist();
-              emit();
-            }
-            return;
-          }
-        }
-      } catch {
-        /* Try same-origin /api/weather server proxy fallback below */
-      } finally {
-        env.clearTimeout(timer);
-      }
-
-      try {
-        if (env.location && (env.location.protocol === "http:" || env.location.protocol === "https:") && !env.location.hostname.endsWith(".github.io")) {
-          const ctl2 = new AbortController();
-          const t2 = env.setTimeout(() => ctl2.abort(), 5500);
-          try {
-            const r2 = await env.fetch("/api/weather", { signal: ctl2.signal });
-            if (r2.ok) {
-              const j2 = await r2.json();
-              if (validCoords(j2?.coords)) {
-                ipCoords = { lat: Number(j2.coords.lat), lng: Number(j2.coords.lng) };
-                if (j2.placeName && !placeInfo.name) {
-                  placeInfo = { name: j2.placeName, at: Date.now(), stale: false, isReference: true };
-                  lastPlaceCoords = ipCoords;
-                  lastPlaceAt = Date.now();
-                }
-                if (j2.openMeteo) {
-                  const parsed = parseOpenMeteo(j2.openMeteo);
-                  const stamp = Date.now();
-                  wxData = { ...parsed, at: stamp, position: { lat: +ipCoords.lat.toFixed(2), lng: +ipCoords.lng.toFixed(2) } };
-                  lastWxCoords = ipCoords;
-                  lastWxAt = stamp;
-                  wxStatus = "live";
-                  persist();
-                  emit();
-                }
-              }
-            }
-          } finally {
-            env.clearTimeout(t2);
-          }
-        }
-      } catch {
-        /* Silent fallback */
-      } finally {
-        if (ipInflight === ctl) ipInflight = null;
-      }
-    }
-
     function activeWeatherCoords() {
       if (liveFix && liveFix.source === "live" && validCoords(liveFix)) {
         return { lat: liveFix.lat, lng: liveFix.lng, isLive: true };
-      }
-      if (validCoords(cachedCoords)) {
-        return { lat: cachedCoords.lat, lng: cachedCoords.lng, isLive: false };
-      }
-      if (validCoords(ipCoords)) {
-        return { lat: ipCoords.lat, lng: ipCoords.lng, isLive: false };
       }
       return null;
     }
@@ -7027,6 +6897,7 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
       const expired = !lastPlaceAt || now - lastPlaceAt >= 20 * MINUTE;
       if (placeInfo.name && !moved && !expired) return;
 
+      const generation = requestGeneration;
       const ctl = (placeInflight = new AbortController());
       const timer = env.setTimeout(() => ctl.abort(), 4500);
       try {
@@ -7042,7 +6913,9 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
           referrerPolicy: "no-referrer",
         });
         if (!res.ok) return;
-        const name = formatPlaceLabel(await res.json());
+        const placeJson = await res.json();
+        if (generation !== requestGeneration || !liveFix) return;
+        const name = formatPlaceLabel(placeJson);
         if (name) {
           lastPlaceCoords = { lat: target.lat, lng: target.lng };
           lastPlaceAt = Date.now();
@@ -7052,13 +6925,6 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
             stale: false,
             isReference: !target.isLive,
           };
-          try {
-            env.localStorage?.setItem(
-              LEGACY_PLACE_KEY,
-              JSON.stringify({ name, key: target.lat.toFixed(2) + "," + target.lng.toFixed(2), at: lastPlaceAt })
-            );
-          } catch {}
-          persist();
           emit();
         }
       } catch {
@@ -7071,18 +6937,14 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
 
     async function syncWeather(force = false) {
       if (env.navigator?.onLine === false) {
-        wxStatus = wxData ? "stale" : "waiting";
+        wxStatus = gpsDenied ? "denied" : wxData ? "stale" : "waiting";
         emit();
         return;
       }
 
-      let target = activeWeatherCoords();
+      const target = activeWeatherCoords();
       if (!target) {
-        await ensureReferenceCoords();
-        target = activeWeatherCoords();
-      }
-      if (!target) {
-        wxStatus = wxData ? "stale" : "waiting";
+        wxStatus = gpsDenied ? "denied" : "waiting";
         emit();
         return;
       }
@@ -7107,6 +6969,7 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
         emit();
       }
 
+      const generation = requestGeneration;
       const ctl = (wxInflight = new AbortController());
       const timer = env.setTimeout(() => ctl.abort(), 5000);
       try {
@@ -7128,7 +6991,9 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
           referrerPolicy: "no-referrer",
         });
         if (!res.ok) throw new Error("Open-Meteo HTTP " + res.status);
-        const parsed = parseOpenMeteo(await res.json());
+        const payload = await res.json();
+        if (generation !== requestGeneration || !liveFix) return;
+        const parsed = parseOpenMeteo(payload);
         const stamp = Date.now();
         wxData = {
           ...parsed,
@@ -7138,16 +7003,16 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
         lastWxCoords = { lat: target.lat, lng: target.lng };
         lastWxAt = stamp;
         wxStatus = "live";
-        try { env.localStorage?.setItem(LEGACY_WX_KEY, JSON.stringify(wxData)); } catch {}
-        persist();
         emit();
       } catch {
-        // Fallback to same-origin /api/weather proxy if direct cross-origin was blocked
+        if (generation !== requestGeneration || !liveFix) return;
+        // Fallback to same-origin /api/weather proxy, always using the same live GPS coordinates.
         try {
           if (env.location && (env.location.protocol === "http:" || env.location.protocol === "https:") && !env.location.hostname.endsWith(".github.io")) {
             const r2 = await env.fetch(`/api/weather?lat=${target.lat.toFixed(3)}&lng=${target.lng.toFixed(3)}`);
             if (r2.ok) {
               const j2 = await r2.json();
+              if (generation !== requestGeneration || !liveFix) return;
               if (j2?.openMeteo) {
                 const parsed = parseOpenMeteo(j2.openMeteo);
                 const stamp = Date.now();
@@ -7162,14 +7027,13 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
                 lastWxCoords = { lat: target.lat, lng: target.lng };
                 lastWxAt = stamp;
                 wxStatus = "live";
-                persist();
                 emit();
                 return;
               }
             }
           }
         } catch {}
-        wxStatus = wxData ? "stale" : "error";
+        wxStatus = gpsDenied ? "denied" : wxData ? "stale" : "error";
         emit();
       } finally {
         env.clearTimeout(timer);
@@ -7180,13 +7044,39 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
     function updateLiveFix(fix) {
       if (fix && fix.source === "live" && validCoords(fix)) {
         const prev = liveFix;
+        gpsDenied = false;
         liveFix = { lat: fix.lat, lng: fix.lng, timestamp: fix.timestamp, source: "live" };
-        cachedCoords = { lat: fix.lat, lng: fix.lng };
-        try { env.localStorage?.setItem(COORDS_KEY, JSON.stringify(cachedCoords)); } catch {}
-        if (!prev || haversineMeters(prev, liveFix) >= MOVE_THRESHOLD_M || !wxData) {
+        const moved = !prev || haversineMeters(prev, liveFix) >= MOVE_THRESHOLD_M;
+        if (moved || !wxData) {
+          // Discard any request for an older GPS position before fetching for the new fix.
+          if (prev && moved) {
+            requestGeneration += 1;
+            try { wxInflight?.abort(); } catch {}
+            try { placeInflight?.abort(); } catch {}
+            wxInflight = null;
+            placeInflight = null;
+          }
           void syncWeather(false);
         }
       }
+    }
+
+    function handleGpsDenied() {
+      gpsDenied = true;
+      requestGeneration += 1;
+      try { wxInflight?.abort(); } catch {}
+      try { placeInflight?.abort(); } catch {}
+      wxInflight = null;
+      placeInflight = null;
+      liveFix = null;
+      wxData = null;
+      wxStatus = "denied";
+      placeInfo = { name: null, at: null, stale: false, isReference: false };
+      lastWxCoords = null;
+      lastWxAt = 0;
+      lastPlaceCoords = null;
+      lastPlaceAt = 0;
+      emit();
     }
 
     if (env.document) {
@@ -7195,6 +7085,7 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
       };
       const onOnline = () => void syncWeather(true);
       env.addEventListener?.("omoda-live-gps-fix", (ev) => updateLiveFix(ev?.detail));
+      env.addEventListener?.("omoda-live-gps-denied", handleGpsDenied);
       env.document.addEventListener("visibilitychange", onWake);
       env.addEventListener?.("online", onOnline);
       env.addEventListener?.("focus", onWake);
@@ -7791,7 +7682,8 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
     let brakeLightLevel = 0;
     let lastAtmoInput = null;
     let liveSpeedInput = 0;
-    let consoleTestSpeedKmh = null; // Strictly null by default; set ONLY via DevTools OmodaCockpitInspect
+    let latestRealAtmo = null;
+    let latestRealSpeedKmh = 0;
     let lastBox = null;
 
     const initPal = getSkyPalette("night", 0, 0.5, "cloudy", 0, 0.35, false);
@@ -7898,9 +7790,11 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
     let lightningFlash = 0;
 
     function updateTargets(atmo, speedKmh) {
-      const a = atmo || {};
+      latestRealAtmo = atmo || {};
+      latestRealSpeedKmh = Number.isFinite(speedKmh) && speedKmh > 0.35 ? clamp(speedKmh, 0, 220) : 0;
+      const a = latestRealAtmo;
       lastAtmoInput = a;
-      liveSpeedInput = Number.isFinite(speedKmh) && speedKmh > 0.35 ? clamp(speedKmh, 0, 220) : 0;
+      liveSpeedInput = latestRealSpeedKmh;
 
       const solar = a.solarPhase || "night";
       const solarElev = clamp(a.solarElevation ?? (solar === "day" ? 0.65 : 0), 0, 1);
@@ -7951,7 +7845,7 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
       target.windSpeed = clamp(windSpd, 0, 80);
       target.windGusts = clamp(windGusts, 0, 110);
       target.windDirSign = Math.sin(windRad) >= -0.15 ? 1 : -1;
-      target.speedKmh = consoleTestSpeedKmh !== null ? consoleTestSpeedKmh : liveSpeedInput;
+      target.speedKmh = liveSpeedInput;
 
       ensureLoop();
     }
@@ -8021,7 +7915,10 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
       if (!srcImg) return;
 
       if (!litCanvas || !litCtx) {
+        ctx.save();
+        ctx.filter = "brightness(1.055) saturate(1.035)";
         ctx.drawImage(srcImg, box.x, box.y, box.w, box.h);
+        ctx.restore();
         return;
       }
 
@@ -8036,7 +7933,10 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
       litCtx.setTransform(1, 0, 0, 1, 0, 0);
       litCtx.clearRect(0, 0, bw, bh);
       litCtx.globalCompositeOperation = "source-over";
+      // Very subtle clear-coat lift: preserve Soul Red hue while making the paint read brighter.
+      litCtx.filter = "brightness(1.055) saturate(1.035)";
       litCtx.drawImage(srcImg, 0, 0, bw, bh);
+      litCtx.filter = "none";
 
       // 1. Unified environmental illumination darkening (night / storm / dusk / overcast)
       if (cur.ambientDim > 0.01) {
@@ -8113,7 +8013,7 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
       const atmoBlend = singleStaticFrame ? 1 : 1 - Math.exp(-dt / 0.65);
       // Natural coast-to-stop deceleration smoothing (0.34s time constant)
       const spdBlend = singleStaticFrame ? 1 : 1 - Math.exp(-dt / 0.34);
-      target.speedKmh = consoleTestSpeedKmh !== null ? consoleTestSpeedKmh : liveSpeedInput;
+      target.speedKmh = liveSpeedInput;
 
       for (const k of Object.keys(target)) {
         const b = k === "speedKmh" ? spdBlend : atmoBlend;
@@ -8911,27 +8811,9 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
 
     // Silent Zero-UI DevTools Console Inspection & Verification Hook (NEVER creates any DOM/UI!)
     const inspectApi = Object.freeze({
-      setTestSpeed(kmh) {
-        if (kmh === null || kmh === undefined) {
-          consoleTestSpeedKmh = null;
-          target.speedKmh = liveSpeedInput;
-        } else {
-          const v = Number(kmh);
-          if (Number.isFinite(v) && v >= 0) {
-            consoleTestSpeedKmh = clamp(v, 0, 220);
-            target.speedKmh = consoleTestSpeedKmh;
-          }
-        }
-        ensureLoop();
-        return {
-          mode: consoleTestSpeedKmh === null ? "LIVE_GPS" : "CONSOLE_VERIFY",
-          targetSpeedKmh: target.speedKmh,
-          currentSpeedKmh: Number(cur.speedKmh.toFixed(1)),
-        };
-      },
       getState() {
         return {
-          speedSource: consoleTestSpeedKmh === null ? "LIVE_GPS" : "CONSOLE_VERIFY",
+          speedSource: "LIVE_GPS",
           liveSpeedKmh: liveSpeedInput,
           currentSpeedKmh: Number(cur.speedKmh.toFixed(2)),
           wheelAngleRad: Number(wheelAngle.toFixed(3)),
@@ -12613,7 +12495,7 @@ var io=.1;function ao({visible:e=!0}){if(window.OmodaMusicPlayer&&window.OmodaMu
   };
   window.OmodaSound.youtubeChanged({track,controls:{...V,applyVolume,next:()=>je.current(),previous:()=>Me.current()},playing:B.isPlaying,duration:B.duration,position:B.currentTime,rate:1});
 },[k,V,B.ready,B.isPlaying,B.duration,B.currentTime]);let dt=ur(e=>{o(e),Ze(e)},()=>{ct.current=!0,window.dispatchEvent(new Event(`duo-media-volume`))},()=>{ct.current=!1,window.dispatchEvent(new Event(`duo-media-volume`))}),ft=e=>{e.preventDefault(),dt.stop();let t=Er(a);if(t?.kind===`video`){let e=Or(t.videoId);Ye(e)}else if(t?.kind===`playlist`){let e=t.videoId?Or(t.videoId):null;Je(),We(),z.current=e,we.current=[],le.current=t.playlistId,ue.current=null,(0,Wa.flushSync)(()=>{ae(t.playlistId),te(e),j([]),de(`player`)}),V.loadPlaylist(t.playlistId,t.index,t.videoId)}else Ze(a)},pt=()=>{window.confirm(`Bạn có chắc muốn xóa toàn bộ lịch sử nghe nhạc?`)&&(b(),P([]))},mt=e=>{if(window.confirm(`Bạn có muốn xóa danh sách phát này không?`)){let t=D(e);I(t),_e?.id===e&&ve(null)}},ht=(e,t)=>{let n=E(e,t);I(n),_e?.id===e&&ve(n.find(t=>t.id===e)||null)},gt=B.duration>0?Ar(B.duration):k?.duration||``,_t=B.isPlaying,vt=B.ready&&!_t&&!!ee&&ee.video.videoId===k?.videoId&&B.state!==0&&B.state!==2,yt=B.isPlaying||B.state===3,xt=(0,l.useRef)(null),[St,Ct]=(0,l.useState)(!1);(0,l.useEffect)(()=>{let e=()=>Ct(document.fullscreenElement===xt.current),t=e=>{e.key===`Escape`&&Ct(!1)};return document.addEventListener(`fullscreenchange`,e),window.addEventListener(`keydown`,t),()=>{document.removeEventListener(`fullscreenchange`,e),window.removeEventListener(`keydown`,t)}},[]),N!==`player`&&St&&Ct(!1),(0,l.useEffect)(()=>{N!==`player`&&document.fullscreenElement&&document.fullscreenElement===xt.current&&document.exitFullscreen().catch(()=>{})},[N]);async function wt(){if(St)Ct(!1),document.fullscreenElement===xt.current&&await document.exitFullscreen();else{Ct(!0);try{await xt.current?.requestFullscreen?.()}catch{}}}let Tt=N===`player`,Et=!(N===`feed`&&me===`suggestions`&&L)&&(Ne||u.length>0),Dt=()=>{Je(),de(`local`),r(!1)},kt=e=>oe(t=>({...t,[e]:!t[e]})),jt=(0,A.jsxs)(`div`,{className:`duo-play-options`,"aria-label":`Chế độ phát`,role:`group`,children:[(0,A.jsx)(`button`,{type:`button`,onClick:()=>kt(`shuffle`),"aria-pressed":M.shuffle,"aria-label":`Phát ngẫu nhiên`,title:`Phát ngẫu nhiên`,children:(0,A.jsx)(gn,{size:16})}),(0,A.jsx)(`button`,{type:`button`,onClick:()=>kt(`repeat`),"aria-pressed":M.repeat,"aria-label":`Lặp lại`,title:`Lặp lại`,children:(0,A.jsx)(Zt,{size:16})})]});return(0,A.jsxs)(`div`,{className:`relative w-full h-full flex flex-col bg-[#0f0f13] text-white rounded-2xl overflow-hidden shadow-xl border border-neutral-800/90`,"data-testid":`media-player`,"data-view-mode":N,"data-playing":N===`local`?se:_t,"data-yt-selection":k?.videoId||(ie?`list:`+ie:``),"data-yt-pane":e,"data-yt-playing":B.isPlaying,"data-yt-blocked":B.autoplayBlocked,"data-yt-stalled":Ue,"data-yt-provider-error":B.error?.code||null,"data-yt-error":B.error?.message||B.apiError||(Ue?`YouTube chưa bắt đầu. Bấm Phát hoặc mở trên YouTube.`:``),"data-yt-time":B.currentTime,"data-yt-duration":B.duration,"data-yt-ready":B.ready,children:[(0,A.jsxs)(`div`,{className:`duo-media-compact-bar`,children:[(0,A.jsx)(`b`,{children:`MEDIA`}),(0,A.jsx)(`button`,{onClick:()=>r(!0),"aria-label":`Mở chức năng Media`,children:`Tìm / Thêm`})]}),(0,A.jsxs)(`div`,{className:`duo-media-main-toolbar h-12 sm:h-13 px-3 bg-neutral-900/95 flex items-center justify-between border-b border-neutral-800 shrink-0 gap-2 z-10`,children:[(0,A.jsxs)(`div`,{className:`flex items-center gap-2 shrink-0`,children:[(0,A.jsxs)(`button`,{type:`button`,onClick:()=>{Je(),de(`feed`),he(`suggestions`),c([]),xe(``),x(null),w(!1)},"aria-pressed":N===`feed`,className:`px-3.5 py-2 rounded-xl transition flex items-center gap-2 text-xs sm:text-sm font-bold active:scale-95 ${N===`feed`?`bg-red-600 text-white shadow-md shadow-red-600/30`:`bg-neutral-800 hover:bg-neutral-700 text-neutral-300`}`,title:`Trang chủ video`,"data-testid":`btn-feed`,children:[(0,A.jsx)(ut,{className:`w-4 h-4 sm:w-5 sm:h-5`}),(0,A.jsx)(`span`,{children:`Kho bài`})]}),(0,A.jsx)(`button`,{type:`button`,"aria-label":`Lịch sử và playlist`,title:`Lịch sử và playlist`,onClick:()=>r(!0),children:(0,A.jsx)(bt,{size:18})}),(0,A.jsx)(`button`,{type:`button`,title:`Nhạc thiết bị`,"aria-label":`Nhạc thiết bị`,"aria-pressed":N===`local`,className:`omoda-file-music`,onClick:Dt,children:(0,A.jsx)(Xe,{size:17})}),Et&&(0,A.jsxs)(`button`,{type:`button`,onClick:Qe,"aria-pressed":N===`player`,className:`px-3.5 py-2 rounded-xl transition flex items-center gap-2 text-xs sm:text-sm font-bold active:scale-95 ${N===`player`?`bg-red-600 text-white shadow-md shadow-red-600/30`:`bg-neutral-800 hover:bg-neutral-700 text-neutral-300`}`,title:`Đang phát`,"data-testid":`btn-player`,children:[(0,A.jsx)(Ht,{className:`w-4 h-4 sm:w-5 sm:h-5 fill-current`}),(0,A.jsx)(`span`,{children:`Phát`})]}),(0,A.jsxs)(`button`,{type:`button`,onClick:st,"aria-pressed":N===`tv`,className:`px-3.5 py-2 rounded-xl transition flex items-center gap-2 text-xs sm:text-sm font-bold active:scale-95 ${N===`tv`?`bg-blue-600 text-white shadow-md shadow-blue-600/30`:`bg-neutral-800 hover:bg-neutral-700 text-neutral-300`}`,title:`Xem truyền hình trực tuyến VTV Go (Nhấn để bật / tắt TV)`,"data-testid":`btn-tv`,children:[(0,A.jsx)(In,{className:`w-4 h-4 sm:w-5 sm:h-5 text-cyan-400`}),(0,A.jsx)(`span`,{children:`Xem TV`})]})]}),(0,A.jsxs)(`form`,{onSubmit:ft,className:`flex-1 min-w-[140px] max-w-md flex items-center gap-1.5 sm:gap-2`,role:`search`,children:[(0,A.jsxs)(`div`,{className:`relative flex-1 min-w-[90px]`,children:[(0,A.jsx)(`input`,{type:`text`,placeholder:dt.listening?`Đang lắng nghe...`:`Bài hát, video hoặc playlist YouTube`,value:a,onChange:e=>o(e.target.value),name:`search_query`,required:!0,"aria-label":`Tìm bài hát, ca sĩ, link`,"data-testid":`search-input`,className:`w-full bg-neutral-800/95 hover:bg-neutral-800 focus:bg-neutral-950 text-xs sm:text-sm text-white placeholder:text-neutral-400 pl-8 pr-8 py-2 rounded-xl border transition-all leading-none ${dt.listening?`border-red-500 ring-2 ring-red-500/50 placeholder:text-red-400 font-bold`:`border-neutral-700 focus:border-red-500 focus:outline-none`}`}),(0,A.jsx)(cn,{className:`w-4 h-4 text-neutral-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none`}),a&&(0,A.jsx)(`button`,{type:`button`,onClick:()=>{Je(),o(``),xe(``),c([]),Te.current=[],x(null),w(!1),O(!1)},className:`absolute right-2 top-1/2 -translate-y-1/2 p-1 text-neutral-400 hover:text-white transition`,title:`Xóa nội dung`,"aria-label":`Xóa nội dung`,children:(0,A.jsx)(Qn,{className:`w-3.5 h-3.5`})})]}),(0,A.jsxs)(`button`,{type:`button`,onClick:dt.toggle,className:`h-9 sm:h-10 px-2.5 sm:px-3.5 rounded-xl flex items-center justify-center gap-1.5 font-bold transition-all shrink-0 active:scale-95 border ${dt.listening?`bg-red-600 text-white animate-pulse border-red-400 ring-2 ring-red-400 shadow-lg shadow-red-600/50`:`bg-red-500/15 hover:bg-red-500/25 border-red-500/40 hover:border-red-500 text-red-400 hover:text-white shadow-sm`}`,"aria-label":dt.listening?`Dừng tìm bằng giọng nói`:`Tìm kiếm bằng giọng nói`,"aria-pressed":dt.listening,title:dt.listening?`Đang nghe... Nhấn để dừng`:`Tìm kiếm bằng giọng nói`,"data-testid":`voice-button`,children:[dt.listening?(0,A.jsx)(At,{className:`w-5 h-5 text-white animate-bounce`}):(0,A.jsx)(Mt,{className:`w-5 h-5 text-red-400`}),dt.listening&&(0,A.jsx)(`span`,{className:`hidden sm:inline text-xs sm:text-sm font-bold`,children:`Đang nghe...`})]}),(0,A.jsx)(`button`,{type:`submit`,"aria-busy":h,className:`h-9 sm:h-10 px-3 sm:px-4 bg-red-600 hover:bg-red-700 disabled:opacity-70 text-xs sm:text-sm font-bold rounded-xl shrink-0 transition active:scale-95 shadow-md shadow-red-600/20`,"data-testid":`search-submit`,children:h?`Đang tìm`:Er(a)?`Phát`:`Tìm`})]})]}),Tt&&(dt.listening||dt.error)&&(0,A.jsxs)(`div`,{className:`duo-player-notice`,role:`status`,children:[(0,A.jsx)(`span`,{children:dt.listening?dt.transcript||`Đang lắng nghe…`:dt.error}),dt.listening&&(0,A.jsx)(`button`,{type:`button`,onClick:dt.stop,children:`Dừng nghe`})]}),(0,A.jsxs)(`div`,{className:`flex-1 w-full relative min-h-0 overflow-hidden bg-black`,children:[(0,A.jsxs)(`div`,{ref:xt,"data-playing":_t,className:`${St?`chill-stage`:``} w-full h-full flex flex-col justify-between ${Tt?`relative z-10`:`absolute inset-0 pointer-events-none opacity-0`}`,"aria-hidden":!Tt,"data-testid":`player-view`,children:[(0,A.jsx)(`div`,{className:`duo-yt-surface flex-1 w-full bg-black relative`,children:(0,A.jsx)(`div`,{ref:R,className:`absolute inset-0 w-full h-full [&>div]:w-full [&>div]:h-full [&_iframe]:w-full [&_iframe]:h-full`,"data-testid":`yt-host`})}),Ne&&Tt&&(B.offline?(0,A.jsx)(`div`,{className:`duo-player-notice`,role:`status`,children:`Mất kết nối. Đang chờ mạng trở lại.`}):B.apiError?(0,A.jsxs)(`div`,{className:`duo-player-notice`,role:`alert`,children:[(0,A.jsx)(`span`,{children:B.apiError}),(0,A.jsx)(`button`,{onClick:()=>V.retry(!0),children:`Kết nối lại`})]}):B.error?(0,A.jsxs)(`div`,{className:`duo-player-notice`,role:`alert`,"data-testid":`player-error`,children:[(0,A.jsx)(Pn,{size:17,"aria-hidden":`true`}),(0,A.jsx)(`span`,{children:B.error.message}),(0,A.jsx)(`button`,{type:`button`,onClick:()=>nt(),"data-testid":`error-next`,children:`Chuyển bài`})]}):B.autoplayBlocked||vt?(0,A.jsx)(`div`,{className:`duo-player-notice`,children:(0,A.jsxs)(`button`,{type:`button`,onClick:V.play,"aria-label":`Bật âm thanh và tiếp tục phát`,title:`Bật âm thanh và tiếp tục phát`,"data-testid":`autoplay-overlay`,children:[(0,A.jsx)(Ht,{size:16}),` Tiếp tục phát`]})}):Ue?(0,A.jsxs)(`div`,{className:`duo-player-notice`,role:`status`,children:[(0,A.jsx)(`span`,{children:`YouTube đang chờ phát.`}),(0,A.jsx)(`button`,{onClick:()=>{Le(e=>e+1),V.play()},children:`Tiếp tục phát`})]}):null),Ne&&B.duration>0&&(0,A.jsx)(`progress`,{className:`duo-track-progress`,"aria-label":`Tiến trình bài hát`,value:Math.min(B.duration,B.currentTime),max:B.duration}),Ne&&(0,A.jsxs)(`div`,{className:`px-3 sm:px-3.5 py-2 sm:py-2.5 bg-neutral-950/98 border-t border-neutral-800 flex items-center justify-between gap-2 shrink-0 flex-wrap`,"data-testid":`player-controls`,children:[(0,A.jsxs)(`div`,{className:`flex items-center gap-1.5 sm:gap-2 shrink-0`,children:[(0,A.jsx)(`button`,{type:`button`,onClick:rt,className:`w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-neutral-800/90 hover:bg-neutral-700 text-neutral-200 hover:text-white flex items-center justify-center transition-all active:scale-90 border border-neutral-700/80 shadow-md`,title:`Lùi bài (Nút vô lăng ⏪)`,"data-testid":`btn-prev`,children:(0,A.jsx)(vn,{className:`w-5 h-5 fill-current`})}),(0,A.jsx)(`button`,{type:`button`,onClick:()=>{Je(),V.toggle()},className:`w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center transition-all duration-200 active:scale-90 shadow-lg ${_t?`bg-red-600 hover:bg-red-700 text-white shadow-red-600/40 ring-1 ring-red-400/50`:`bg-emerald-600 hover:bg-emerald-700 text-white shadow-emerald-600/40 ring-2 ring-emerald-400/50`}`,title:yt?`Tạm dừng`:`Phát tiếp`,"aria-label":yt?`Tạm dừng`:`Phát tiếp`,"data-testid":`btn-toggle`,children:yt?(0,A.jsx)(Bt,{className:`w-5 h-5 sm:w-6 sm:h-6 fill-white`}):(0,A.jsx)(Ht,{className:`w-5 h-5 sm:w-6 sm:h-6 fill-white ml-0.5`})}),(0,A.jsx)(`button`,{type:`button`,onClick:()=>nt(),className:`w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-neutral-800/90 hover:bg-neutral-700 text-neutral-200 hover:text-white flex items-center justify-center transition-all active:scale-90 border border-neutral-700/80 shadow-md`,title:`Next bài (Nút vô lăng ⏩)`,"data-testid":`btn-next`,children:(0,A.jsx)(bn,{className:`w-5 h-5 fill-current`})}),(0,A.jsx)(`button`,{type:`button`,onClick:()=>V.restart(),className:`w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-neutral-800/80 hover:bg-neutral-700 text-neutral-300 hover:text-white flex items-center justify-center transition active:scale-95 border border-neutral-700/80 shadow-sm`,title:`Phát lại từ đầu`,"data-testid":`btn-restart`,children:(0,A.jsx)(tn,{className:`w-4 h-4`})}),(0,A.jsx)(`button`,{type:`button`,onClick:()=>V.setMuted(!B.isMuted),className:`w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-neutral-800/80 hover:bg-neutral-700 text-neutral-300 hover:text-white flex items-center justify-center transition active:scale-95 border border-neutral-700/80 shadow-sm`,title:B.isMuted?`Bật tiếng`:`Tắt tiếng`,"aria-pressed":B.isMuted,"data-testid":`btn-mute`,children:B.isMuted?(0,A.jsx)(Kn,{className:`w-4 h-4 text-red-400`}):(0,A.jsx)(Wn,{className:`w-4 h-4 text-neutral-300`})})]}),(0,A.jsx)(`div`,{className:`min-w-0 flex-1 px-1 basis-40`,children:(0,A.jsxs)(`div`,{className:`duo-track-label`,children:[k&&(0,A.jsx)(`img`,{src:k.thumbnail,alt:``,width:`32`,height:`32`}),(0,A.jsxs)(`div`,{className:`min-w-0`,children:[(0,A.jsx)(`h3`,{className:`text-xs font-bold text-white truncate leading-tight`,"data-testid":`now-title`,children:k?.title||`Playlist YouTube`}),(0,A.jsxs)(`div`,{className:`flex items-center gap-2 text-[10px] text-neutral-400 mt-0.5`,children:[(0,A.jsxs)(`span`,{className:`truncate text-neutral-300 font-semibold flex items-center gap-0.5`,children:[(0,A.jsx)(Bn,{className:`w-3 h-3 text-red-500`}),` `,k?.author||`YouTube`,B.playlist&&(0,A.jsxs)(`small`,{children:[B.playlist.index+1,`/`,B.playlist.size]})]}),gt&&(0,A.jsxs)(`span`,{className:`flex items-center gap-0.5 shrink-0`,"data-testid":`now-duration`,children:[(0,A.jsx)(Pe,{className:`w-3 h-3`}),` `,B.currentTime>0?`${Ar(B.currentTime)} / `:``,gt]})]})]})]})}),(0,A.jsxs)(`div`,{className:`duo-track-actions flex items-center gap-1.5 shrink-0`,children:[jt,(0,A.jsx)(`button`,{type:`button`,onClick:()=>void wt(),"aria-label":St?`Thu nhỏ`:`Toàn màn hình Chill`,"aria-pressed":St,children:St?(0,A.jsx)(Pt,{size:16}):(0,A.jsx)(Ot,{size:16})}),k&&(0,A.jsxs)(`button`,{type:`button`,onClick:()=>be(k),className:`px-3 py-2 bg-neutral-800 hover:bg-neutral-700 text-neutral-200 text-xs font-bold rounded-xl border border-neutral-700 shrink-0 transition flex items-center gap-1.5 active:scale-95`,title:`Thêm bài này vào danh sách phát`,"data-testid":`btn-save`,children:[(0,A.jsx)(Ae,{className:`w-4 h-4 text-amber-400`}),(0,A.jsx)(`span`,{className:`hidden sm:inline`,children:`Lưu bài`})]}),(0,A.jsxs)(`button`,{type:`button`,onClick:()=>{Je(),de(`feed`),he(`suggestions`),c([]),xe(``),x(null),w(!1)},className:`px-3 py-2 bg-neutral-800 hover:bg-neutral-700 text-neutral-200 text-xs font-bold rounded-xl border border-neutral-700 shrink-0 transition flex items-center gap-1.5 active:scale-95 shadow-sm`,"data-testid":`btn-choose`,children:[(0,A.jsx)(bt,{className:`w-4 h-4 text-red-400`}),(0,A.jsx)(`span`,{children:`Chọn bài`})]})]})]})]}),N===`feed`&&(0,A.jsx)(`div`,{className:`absolute inset-0 z-20`,children:(0,A.jsx)(Ka,{pauseMedia:()=>V.pause(),tab:me,shelfLabel:p,profileName:t?.name??null,query:L,results:s,homeFeed:u,loading:h,loadError:_,onRetry:()=>Ze(L||`TikTok remix`),isMock:T,emptyResult:C,history:ge,playlists:F,selectedPlaylist:_e,onSelectPlaylist:ve,current:k,onPlay:Ye,onSave:be,onClearHistory:pt,onDeletePlaylist:mt,onRemoveFromPlaylist:ht})}),(0,A.jsxs)(`div`,{hidden:N!==`local`,className:N===`local`?`absolute inset-0 overflow-y-auto`:`hidden`,children:[jt,(0,A.jsx)(ro,{options:M,onPlaying:ce})]}),(0,A.jsx)(`div`,{className:N===`tv`?`absolute inset-0 z-20`:`hidden`,children:(0,A.jsx)(Xa,{active:N===`tv`,url:fe,onSelect:e=>pe(e),onTurnOff:ot})})]}),(0,A.jsxs)(`div`,{className:`px-3 py-1 bg-neutral-950 border-t border-neutral-800 flex items-center justify-between text-[11px] text-neutral-400 shrink-0 leading-none`,children:[(0,A.jsxs)(`div`,{className:`flex items-center gap-1.5 truncate`,children:[(0,A.jsx)(fn,{className:`w-3.5 h-3.5 text-emerald-400 shrink-0`}),(0,A.jsx)(`span`,{className:`text-neutral-300 truncate font-medium`,"data-testid":`footer-status`,children:N===`local`?`Nhạc thiết bị`:k?_t?`Đang phát: ${k.title}`:B.state===2?`Tạm dừng: ${k.title}`:`Đã chọn: ${k.title}`:ie?`Đã chọn playlist YouTube`:t?`Chào mừng ${t.name}!`:`Sẵn sàng phát nhạc`})]}),Fe&&N!==`local`&&(0,A.jsxs)(`a`,{href:Fe,target:`_blank`,rel:`noreferrer`,className:`text-neutral-400 hover:text-white transition flex items-center gap-1 shrink-0 ml-2`,"data-testid":`open-app-link`,children:[(0,A.jsx)(et,{className:`w-3 h-3 text-red-500`}),` Mở trên YouTube`]})]}),(0,A.jsxs)(`dialog`,{ref:i,className:`duo-settings duo-media-dialog`,onCancel:()=>r(!1),onClick:e=>{e.target===i.current&&r(!1)},children:[(0,A.jsxs)(`div`,{className:`duo-settings-title`,children:[(0,A.jsx)(`h2`,{children:`Chức năng Media`}),(0,A.jsx)(`button`,{"aria-label":`Đóng chức năng Media`,onClick:()=>r(!1),children:(0,A.jsx)(Qn,{})})]}),(0,A.jsxs)(`div`,{className:`duo-settings-body`,children:[(0,A.jsxs)(`section`,{children:[(0,A.jsxs)(`form`,{className:`duo-media-search`,onSubmit:e=>{ft(e),r(!1)},children:[(0,A.jsx)(`input`,{name:`search_query`,required:!0,"aria-label":`Tìm trong Media mở rộng`,placeholder:`Bài hát, video hoặc playlist YouTube`,value:a,onChange:e=>o(e.target.value)}),(0,A.jsx)(`button`,{"aria-busy":h,children:Er(a)?`Phát`:`Tìm`})]}),(0,A.jsxs)(`div`,{className:`duo-actions`,children:[[`history`,`playlists`].map(e=>(0,A.jsx)(`button`,{onClick:()=>{he(e),ve(null),de(`feed`),r(!1)},children:e===`history`?`Đã nghe`:`Playlist`},e)),(0,A.jsx)(`button`,{onClick:()=>{he(`suggestions`),de(`feed`),r(!1)},children:`Kho bài / Danh sách`}),(0,A.jsx)(`button`,{onClick:()=>{st(),r(!1)},children:`Bật / Tắt TV`}),(0,A.jsx)(`button`,{disabled:!Ne,onClick:()=>{de(`player`),r(!1)},children:`Về trình phát`}),(0,A.jsxs)(`button`,{onClick:Dt,children:[(0,A.jsx)(Xe,{size:16}),` Nhạc thiết bị`]}),(0,A.jsx)(`button`,{onClick:()=>{dt.toggle(),r(!1)},children:`Tìm bằng giọng nói`})]})]}),(0,A.jsxs)(`section`,{children:[(0,A.jsx)(`h3`,{children:`Chế độ phát`}),jt,Et&&(0,A.jsx)(`button`,{onClick:()=>{r(!1),Qe()},children:`Phát`})]}),k&&(0,A.jsxs)(`section`,{children:[(0,A.jsx)(`h3`,{children:k.title}),(0,A.jsxs)(`p`,{children:[k.author,` · `,gt]}),(0,A.jsxs)(`div`,{className:`duo-actions`,children:[(0,A.jsx)(`button`,{onClick:()=>{de(`player`),r(!1),V.restart()},children:`Phát lại`}),(0,A.jsx)(`button`,{onClick:()=>V.setMuted(!B.isMuted),children:B.isMuted?`Bật tiếng`:`Tắt tiếng`}),(0,A.jsx)(`button`,{onClick:()=>{r(!1),be(k)},children:`Lưu bài`}),(0,A.jsxs)(`a`,{href:`https://www.youtube.com/watch?v=${k.videoId}`,target:`_blank`,rel:`noreferrer`,children:[`Mở YouTube `,(0,A.jsx)(et,{size:16})]})]})]})]})]}),dt.listening&&!Tt&&(0,A.jsx)(Za,{transcript:dt.transcript,onCancel:dt.stop}),dt.error&&!dt.listening&&!Tt&&(0,A.jsxs)(`div`,{className:`absolute top-14 left-1/2 -translate-x-1/2 z-40 bg-neutral-900/98 border border-red-500/80 text-red-400 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-2xl shadow-2xl backdrop-blur-md flex items-center gap-2 animate-fadeIn whitespace-nowrap`,role:`alert`,children:[(0,A.jsx)(At,{className:`w-4 h-4 text-red-400 shrink-0`}),(0,A.jsx)(`span`,{children:dt.error})]}),(0,A.jsx)($a,{isOpen:!!ye,video:ye,onClose:()=>be(null),playlists:F,onPlaylistsUpdated:e=>I(e)})]})}function oo(e,t){return{stacked:t>e||e<560,compact:t<380||e<650}}/* Render actual measurements, with at most two glass planes during a crossfade. */
-function OmodaWeatherHud({model,place,wanted}){
+/* Render actual measurements, with at most two glass planes during a crossfade. */ function OmodaWeatherHud({model,place,wanted}){
   const data=model.data;
   const condition=window.OmodaWeather.condition(data);
   const daylight=window.OmodaWeather.daylight(data);
@@ -12645,7 +12527,7 @@ function OmodaWeatherHud({model,place,wanted}){
   },previous?"past:"+v.key:"now:"+v.key);
   const hours=finite(data?.at)?new Intl.DateTimeFormat("vi-VN",{hour:"2-digit",minute:"2-digit"}).format(data.at):null;
   const stale=model.status==="stale";
-  const status=model.offline?"Mất mạng · bản lưu":stale?"Bản lưu · đang chờ cập nhật":model.status==="error"?"Chưa kết nối nguồn thời tiết":"Đang cập nhật";
+  const status=model.status==="denied"?"Chưa cấp quyền GPS":model.offline?"Mất mạng · đang chờ GPS":stale?"Dữ liệu cũ · đang chờ cập nhật":model.status==="error"?"Chưa kết nối nguồn thời tiết":"Đang cập nhật";
   const metric=(name,value)=>finite(value)?A.jsxs("span",{children:[A.jsx("span",{className:"omoda-wx-metric-label",children:name+" "}),A.jsx("strong",{children:Math.round(value)+(name==="Cảm giác"?"°":name==="Độ ẩm"?"%":" km/h")})]},name):null;
   const hint=place?.name?(place.stale?"Khu vực gần nhất: ":"")+place.name:null;
   return A.jsxs("section",{
@@ -12661,11 +12543,11 @@ function OmodaWeatherHud({model,place,wanted}){
         ]}),
         A.jsxs("div",{className:"omoda-wx-reading",children:[
           A.jsx("strong",{className:"omoda-wx-temp",children:finite(data?.temp)?Math.round(data.temp)+"°":"—"}),
-          A.jsx("span",{children:data?li(data.code):wanted?"Đang chờ GPS":"Chưa bật GPS"})
+          A.jsx("span",{children:data?li(data.code):model.status==="denied"?"Chưa cấp quyền vị trí":wanted?"Đang chờ GPS":"Chưa bật GPS"})
         ]}),
         data&&A.jsx("div",{className:"omoda-wx-metrics",children:[metric("Cảm giác",data.apparent),metric("Độ ẩm",data.humidity),metric("Gió",data.wind)]}),
         A.jsx("small",{className:"omoda-wx-source",children:[
-          data?"Open-Meteo":wanted?"Open-Meteo · "+status:"Cho phép GPS để lấy thời tiết theo vùng",
+          data?"Open-Meteo · GPS trực tiếp":model.status==="denied"?"Cấp quyền vị trí để bật thời tiết thực tế":wanted?"Đang chờ GPS · "+status:"Cho phép GPS để lấy thời tiết theo vị trí",
           data&&hours?" · "+hours:null,
           data&&stale?" · "+status:null
         ]})
