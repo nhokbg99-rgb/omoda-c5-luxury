@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b0f19">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-Cuo6ia/zGXRM1U/cOM4Qe67BwuphClok6cwUEvdWHmY=&#x27; https://maps.googleapis.com https://maps.gstatic.com https://www.youtube.com https://s.ytimg.com https://www.youtube-nocookie.com; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://fonts.googleapis.com; font-src &#x27;self&#x27; data: https://fonts.gstatic.com; img-src &#x27;self&#x27; data: blob: https://i.ytimg.com https://i1.ytimg.com https://i2.ytimg.com https://i3.ytimg.com https://i4.ytimg.com https://maps.googleapis.com https://maps.gstatic.com https://tile.openstreetmap.org; connect-src &#x27;self&#x27; https:; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://vtvgo.vn; media-src &#x27;self&#x27; data: blob: https:; manifest-src &#x27;self&#x27;; worker-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-WWa/GNZj1roCMJ+PI+dDBAjk8uX2GR9jEkLJakKlkoM=&#x27; https://maps.googleapis.com https://maps.gstatic.com https://www.youtube.com https://s.ytimg.com https://www.youtube-nocookie.com; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://fonts.googleapis.com; font-src &#x27;self&#x27; data: https://fonts.gstatic.com; img-src &#x27;self&#x27; data: blob: https://i.ytimg.com https://i1.ytimg.com https://i2.ytimg.com https://i3.ytimg.com https://i4.ytimg.com https://maps.googleapis.com https://maps.gstatic.com https://tile.openstreetmap.org; connect-src &#x27;self&#x27; https:; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://vtvgo.vn; media-src &#x27;self&#x27; data: blob: https:; manifest-src &#x27;self&#x27;; worker-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
 <title>PHAN ĐẠI VƯƠNG • Omoda C5 Luxury</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMxMTE1MWQiLz48cGF0aCBkPSJNMTQgMTUgMzIgNDkgNTAgMTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmNDA1NSIgc3Ryb2tlLXdpZHRoPSI5Ii8+PC9zdmc+">
 <style>/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */
@@ -2724,71 +2724,42 @@ html[data-omoda-perf="low"] .duo-shell .cockpit-weather-bar.is-floating-dock {
 
 
 /* ==========================================================================
-   OMODA C5 LUXURY — RIGHT-PANE PREMIUM AUTOMOTIVE YOUTUBE MUSIC PLAYER (v20)
+   OMODA C5 LUXURY — RIGHT-PANE STREAMLINED YOUTUBE MUSIC PLAYER (v21)
    Scoped STRICTLY to .duo-shell .duo-media .omoda-mp-shell
-   - Zero impact on Left HUB vehicle, Weather, GPS, Map, Header or Footer.
-   - Smooth 60fps GPU-friendly transitions (transform / opacity).
+   - Cinema-sized official YouTube IFrame Player (@H2ORemix88 default autoplay)
+   - Full-width expandable search bar + TV + Mic
+   - Slim bottom quick-pick cards strip (removed redundant custom control bars)
    ========================================================================== */
 
 @keyframes omodaMpStripIn {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes omodaMpPanelIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes omodaMpWave {
-  0%, 100% {
-    transform: scaleY(0.32);
-  }
-  50% {
-    transform: scaleY(1);
-  }
+  0%, 100% { transform: scaleY(0.32); }
+  50% { transform: scaleY(1); }
 }
 
 @keyframes omodaMpPulseRing {
-  0% {
-    box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.55);
-  }
-  70% {
-    box-shadow: 0 0 0 8px rgba(244, 63, 94, 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(244, 63, 94, 0);
-  }
+  0% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.55); }
+  70% { box-shadow: 0 0 0 8px rgba(244, 63, 94, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0); }
 }
 
 @keyframes omodaMpSpin {
-  to {
-    transform: rotate(360deg);
-  }
+  to { transform: rotate(360deg); }
 }
 
 @keyframes omodaMpShimmer {
-  0% {
-    opacity: 0.45;
-  }
-  50% {
-    opacity: 0.85;
-  }
-  100% {
-    opacity: 0.45;
-  }
+  0% { opacity: 0.45; }
+  50% { opacity: 0.85; }
+  100% { opacity: 0.45; }
 }
 
 .duo-shell .duo-media .omoda-mp-shell {
@@ -2832,7 +2803,6 @@ html[data-omoda-perf="low"] .duo-shell .cockpit-weather-bar.is-floating-dock {
   flex-shrink: 0;
 }
 
-/* Uniform, aligned, crisp touch buttons for TV, Magnifying Glass & Mic */
 .duo-shell .duo-media .omoda-mp-shell button.omoda-mp-tool-btn {
   height: 36px;
   min-height: 36px;
@@ -2869,9 +2839,7 @@ html[data-omoda-perf="low"] .duo-shell .cockpit-weather-bar.is-floating-dock {
   color: #7dd3fc;
 }
 
-.duo-shell .duo-media .omoda-mp-shell button.omoda-mp-tv-btn span {
-  display: inline;
-}
+.duo-shell .duo-media .omoda-mp-shell button.omoda-mp-tv-btn span { display: inline; }
 
 .duo-shell .duo-media .omoda-mp-shell button.omoda-mp-tv-btn.is-active {
   background: linear-gradient(180deg, rgba(14, 116, 144, 0.94), rgba(2, 132, 199, 0.90));
@@ -2880,7 +2848,8 @@ html[data-omoda-perf="low"] .duo-shell .cockpit-weather-bar.is-floating-dock {
   box-shadow: 0 0 14px -2px rgba(56, 189, 248, 0.55);
 }
 
-.duo-shell .duo-media .omoda-mp-shell button.omoda-mp-search-btn {
+.duo-shell .duo-media .omoda-mp-shell button.omoda-mp-search-btn,
+.duo-shell .duo-media .omoda-mp-shell button.omoda-mp-mic-btn {
   width: 36px;
   padding: 0;
 }
@@ -2890,11 +2859,6 @@ html[data-omoda-perf="low"] .duo-shell .cockpit-weather-bar.is-floating-dock {
   border-color: rgba(56, 189, 248, 0.68);
   color: #e0f2fe;
   box-shadow: 0 0 14px -2px rgba(56, 189, 248, 0.50);
-}
-
-.duo-shell .duo-media .omoda-mp-shell button.omoda-mp-mic-btn {
-  width: 36px;
-  padding: 0;
 }
 
 .duo-shell .duo-media .omoda-mp-shell button.omoda-mp-mic-btn.is-listening {
@@ -2910,7 +2874,6 @@ html[data-omoda-perf="low"] .duo-shell .cockpit-weather-bar.is-floating-dock {
   color: #a7f3d0;
 }
 
-/* Sound-Wave Equalizer Animation while Microphone Listens */
 .duo-shell .duo-media .omoda-mp-shell .omoda-mp-voice-waves {
   display: inline-flex;
   align-items: center;
@@ -2928,7 +2891,6 @@ html[data-omoda-perf="low"] .duo-shell .cockpit-weather-bar.is-floating-dock {
   transform-origin: center;
   animation: omodaMpWave 0.72s ease-in-out infinite;
 }
-
 .duo-shell .duo-media .omoda-mp-shell .omoda-mp-voice-waves i:nth-child(2) { animation-delay: 0.12s; }
 .duo-shell .duo-media .omoda-mp-shell .omoda-mp-voice-waves i:nth-child(3) { animation-delay: 0.24s; }
 .duo-shell .duo-media .omoda-mp-shell .omoda-mp-voice-waves i:nth-child(4) { animation-delay: 0.36s; }
@@ -2939,7 +2901,6 @@ html[data-omoda-perf="low"] .duo-shell .cockpit-weather-bar.is-floating-dock {
   min-width: 0;
   display: flex;
   align-items: center;
-  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .duo-shell .duo-media .omoda-mp-shell button.omoda-mp-search-pill {
@@ -2975,7 +2936,6 @@ html[data-omoda-perf="low"] .duo-shell .cockpit-weather-bar.is-floating-dock {
   min-width: 0;
 }
 
-/* Status Pill inside Collapsed Search Trigger */
 .duo-shell .duo-media .omoda-mp-shell .omoda-mp-status-pill {
   display: inline-flex;
   align-items: center;
@@ -2999,36 +2959,14 @@ html[data-omoda-perf="low"] .duo-shell .cockpit-weather-bar.is-floating-dock {
   flex-shrink: 0;
 }
 
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-status-pill.is-ready {
-  background: rgba(14, 116, 144, 0.22);
-  border-color: rgba(56, 189, 248, 0.38);
-  color: #bae6fd;
-}
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-status-pill.is-ready { background: rgba(14, 116, 144, 0.22); border-color: rgba(56, 189, 248, 0.38); color: #bae6fd; }
 .duo-shell .duo-media .omoda-mp-shell .omoda-mp-status-pill.is-ready .omoda-mp-dot { background: #38bdf8; }
-
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-status-pill.is-playing {
-  background: rgba(5, 150, 105, 0.24);
-  border-color: rgba(52, 211, 153, 0.48);
-  color: #a7f3d0;
-}
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-status-pill.is-playing .omoda-mp-dot {
-  background: #34d399;
-  box-shadow: 0 0 8px rgba(52, 211, 153, 0.8);
-}
-
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-status-pill.is-loading {
-  background: rgba(217, 119, 6, 0.20);
-  border-color: rgba(251, 191, 36, 0.42);
-  color: #fde68a;
-}
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-status-pill.is-playing { background: rgba(5, 150, 105, 0.24); border-color: rgba(52, 211, 153, 0.48); color: #a7f3d0; }
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-status-pill.is-playing .omoda-mp-dot { background: #34d399; box-shadow: 0 0 8px rgba(52, 211, 153, 0.8); }
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-status-pill.is-loading { background: rgba(217, 119, 6, 0.20); border-color: rgba(251, 191, 36, 0.42); color: #fde68a; }
 .duo-shell .duo-media .omoda-mp-shell .omoda-mp-status-pill.is-loading .omoda-mp-dot { background: #fbbf24; }
-
 .duo-shell .duo-media .omoda-mp-shell .omoda-mp-status-pill.is-error,
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-status-pill.is-offline {
-  background: rgba(190, 18, 60, 0.26);
-  border-color: rgba(251, 113, 133, 0.52);
-  color: #fecdd3;
-}
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-status-pill.is-offline { background: rgba(190, 18, 60, 0.26); border-color: rgba(251, 113, 133, 0.52); color: #fecdd3; }
 .duo-shell .duo-media .omoda-mp-shell .omoda-mp-status-pill.is-error .omoda-mp-dot,
 .duo-shell .duo-media .omoda-mp-shell .omoda-mp-status-pill.is-offline .omoda-mp-dot { background: #fb7185; }
 
@@ -3061,13 +2999,9 @@ html[data-omoda-perf="low"] .duo-shell .cockpit-weather-bar.is-floating-dock {
   line-height: 1.2;
   outline: none;
   box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.14);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.duo-shell .duo-media .omoda-mp-shell input.omoda-mp-search-input::placeholder {
-  color: #64748b;
-}
-
+.duo-shell .duo-media .omoda-mp-shell input.omoda-mp-search-input::placeholder { color: #64748b; }
 .duo-shell .duo-media .omoda-mp-shell input.omoda-mp-search-input:focus {
   border-color: rgba(56, 189, 248, 0.78);
   box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
@@ -3090,11 +3024,6 @@ html[data-omoda-perf="low"] .duo-shell .cockpit-weather-bar.is-floating-dock {
   flex-shrink: 0;
 }
 
-.duo-shell .duo-media .omoda-mp-shell button.omoda-mp-search-clear:hover {
-  color: #ffffff;
-  background: rgba(34, 48, 76, 0.94);
-}
-
 .duo-shell .duo-media .omoda-mp-shell button.omoda-mp-search-submit {
   height: 36px;
   min-height: 36px;
@@ -3112,15 +3041,6 @@ html[data-omoda-perf="low"] .duo-shell .cockpit-weather-bar.is-floating-dock {
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
-  transition: transform 0.14s ease, filter 0.18s ease;
-}
-
-.duo-shell .duo-media .omoda-mp-shell button.omoda-mp-search-submit:hover {
-  background: linear-gradient(180deg, #f43f5e, #e11d48);
-}
-
-.duo-shell .duo-media .omoda-mp-shell button.omoda-mp-search-submit:active {
-  transform: scale(0.95);
 }
 
 .duo-shell .duo-media .omoda-mp-shell .omoda-mp-spin-sm,
@@ -3134,7 +3054,7 @@ html[data-omoda-perf="low"] .duo-shell .cockpit-weather-bar.is-floating-dock {
 .duo-shell .duo-media .omoda-mp-shell .omoda-mp-spin-sm { width: 14px; height: 14px; }
 .duo-shell .duo-media .omoda-mp-shell .omoda-mp-spin-md { width: 18px; height: 18px; border-top-color: #38bdf8; }
 
-/* Inline Voice Status / Transcript Review Strip */
+/* Inline Voice Status Bar */
 .duo-shell .duo-media .omoda-mp-shell .omoda-mp-voice-bar {
   display: flex;
   align-items: center;
@@ -3147,70 +3067,27 @@ html[data-omoda-perf="low"] .duo-shell .cockpit-weather-bar.is-floating-dock {
   flex-shrink: 0;
   animation: omodaMpStripIn 0.2s ease;
 }
-
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-voice-bar.is-listening {
-  background: rgba(190, 18, 60, 0.22);
-  border-bottom-color: rgba(251, 113, 133, 0.45);
-  color: #ffe4e6;
-}
-
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-voice-bar.is-captured {
-  background: rgba(5, 150, 105, 0.18);
-  border-bottom-color: rgba(52, 211, 153, 0.40);
-  color: #d1fae5;
-}
-
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-voice-bar.is-listening { background: rgba(190, 18, 60, 0.22); border-bottom-color: rgba(251, 113, 133, 0.45); color: #ffe4e6; }
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-voice-bar.is-captured { background: rgba(5, 150, 105, 0.18); border-bottom-color: rgba(52, 211, 153, 0.40); color: #d1fae5; }
 .duo-shell .duo-media .omoda-mp-shell .omoda-mp-voice-bar.is-error,
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-voice-bar.is-unsupported {
-  background: rgba(217, 119, 6, 0.18);
-  border-bottom-color: rgba(251, 191, 36, 0.40);
-  color: #fef3c7;
-}
-
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-voice-msg {
-  flex: 1 1 auto;
-  min-width: 0;
-  line-height: 1.3;
-}
-
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-voice-bar.is-unsupported { background: rgba(217, 119, 6, 0.18); border-bottom-color: rgba(251, 191, 36, 0.40); color: #fef3c7; }
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-voice-msg { flex: 1 1 auto; min-width: 0; line-height: 1.3; }
 .duo-shell .duo-media .omoda-mp-shell button.omoda-mp-voice-go,
 .duo-shell .duo-media .omoda-mp-shell button.omoda-mp-voice-stop {
-  height: 28px;
-  min-height: 28px;
-  padding: 0 10px;
-  border-radius: 8px;
-  border: 0;
-  background: #e11d48;
-  color: #ffffff;
-  font-size: 11px;
-  font-weight: 700;
-  cursor: pointer;
-  white-space: nowrap;
-  flex-shrink: 0;
+  height: 28px; min-height: 28px; padding: 0 10px; border-radius: 8px; border: 0;
+  background: #e11d48; color: #ffffff; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0;
 }
-
 .duo-shell .duo-media .omoda-mp-shell button.omoda-mp-voice-dismiss {
-  width: 26px;
-  min-width: 26px;
-  height: 26px;
-  min-height: 26px;
-  padding: 0;
-  border-radius: 7px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(15, 23, 42, 0.6);
-  color: inherit;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  flex-shrink: 0;
+  width: 26px; min-width: 26px; height: 26px; min-height: 26px; padding: 0; border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(15, 23, 42, 0.6); color: inherit;
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
 }
 
-/* --- ZONE 2: CENTER OFFICIAL YOUTUBE VIDEO STAGE (100% VISIBLE & UNOBSTRUCTED) --- */
+/* --- ZONE 2: EXPANDED CINEMA YOUTUBE VIDEO STAGE (100% VISIBLE & UNOBSTRUCTED) --- */
 .duo-shell .duo-media .omoda-mp-shell .omoda-mp-stage {
   position: relative;
   flex: 1 1 0;
-  min-height: 196px;
+  min-height: 220px;
   width: 100%;
   background: #03060d;
   overflow: hidden;
@@ -3260,746 +3137,82 @@ html[data-omoda-perf="low"] .duo-shell .cockpit-weather-bar.is-floating-dock {
 }
 
 .duo-shell .duo-media .omoda-mp-shell .omoda-mp-sp-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 8px 12px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 8px 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); flex-shrink: 0;
 }
-
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-sp-title-wrap {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-  flex: 1;
-}
-
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-sp-title {
-  font-size: 12.5px;
-  color: #f8fafc;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-sp-title-wrap { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-sp-title { font-size: 12.5px; color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .duo-shell .duo-media .omoda-mp-shell .omoda-mp-sp-badge {
-  font-size: 10px;
-  padding: 2px 7px;
-  border-radius: 999px;
-  background: rgba(56, 189, 248, 0.14);
-  border: 1px solid rgba(56, 189, 248, 0.30);
-  color: #7dd3fc;
-  white-space: nowrap;
-  flex-shrink: 0;
+  font-size: 10px; padding: 2px 7px; border-radius: 999px;
+  background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.30); color: #7dd3fc; white-space: nowrap; flex-shrink: 0;
 }
-
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-sp-actions {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-shrink: 0;
-}
-
-.duo-shell .duo-media .omoda-mp-shell button.omoda-mp-sp-switch,
 .duo-shell .duo-media .omoda-mp-shell button.omoda-mp-sp-close {
-  height: 30px;
-  min-height: 30px;
-  padding: 0 10px;
-  border-radius: 9px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(24, 36, 58, 0.90);
-  color: #e2e8f0;
-  font-size: 11px;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
+  height: 30px; min-height: 30px; padding: 0 10px; border-radius: 9px;
+  border: 1px solid rgba(56, 189, 248, 0.40); background: rgba(24, 36, 58, 0.90);
+  color: #bae6fd; font-size: 11px; font-weight: 600; cursor: pointer; white-space: nowrap;
 }
-
-.duo-shell .duo-media .omoda-mp-shell button.omoda-mp-sp-close {
-  border-color: rgba(56, 189, 248, 0.40);
-  color: #bae6fd;
-}
-
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-sp-loading {
-  flex: 1;
-  padding: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-sp-loading-head {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  color: #bae6fd;
-}
-
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-sp-loading { flex: 1; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-sp-loading-head { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #bae6fd; }
 .duo-shell .duo-media .omoda-mp-shell .omoda-mp-skeleton-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 6px 8px;
-  border-radius: 10px;
-  background: rgba(15, 23, 42, 0.65);
-  animation: omodaMpShimmer 1.2s ease-in-out infinite;
+  display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 10px;
+  background: rgba(15, 23, 42, 0.65); animation: omodaMpShimmer 1.2s ease-in-out infinite;
 }
-
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-sk-thumb {
-  width: 78px;
-  height: 44px;
-  border-radius: 7px;
-  background: rgba(51, 65, 85, 0.6);
-  flex-shrink: 0;
-}
-
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-sk-lines {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-sk-line {
-  height: 10px;
-  border-radius: 999px;
-  background: rgba(71, 85, 105, 0.55);
-}
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-sk-thumb { width: 78px; height: 44px; border-radius: 7px; background: rgba(51, 65, 85, 0.6); flex-shrink: 0; }
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-sk-lines { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-sk-line { height: 10px; border-radius: 999px; background: rgba(71, 85, 105, 0.55); }
 .duo-shell .duo-media .omoda-mp-shell .omoda-mp-sk-line.is-long { width: 78%; }
 .duo-shell .duo-media .omoda-mp-shell .omoda-mp-sk-line.is-short { width: 42%; }
-
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-sp-empty {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  gap: 10px;
-  padding: 18px;
-  font-size: 12.5px;
-  color: #cbd5e1;
-}
-
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-sp-list {
-  flex: 1 1 auto;
-  overflow-y: auto;
-  padding: 8px 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-sp-empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; padding: 18px; font-size: 12.5px; color: #cbd5e1; }
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-sp-list { flex: 1 1 auto; overflow-y: auto; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; }
 .duo-shell .duo-media .omoda-mp-shell .omoda-mp-sr-card {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 6px 8px;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  background: rgba(15, 23, 42, 0.72);
-  cursor: pointer;
+  display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.07); background: rgba(15, 23, 42, 0.72); cursor: pointer;
   transition: transform 0.16s ease, background-color 0.18s ease, border-color 0.18s ease;
 }
-
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-sr-card:hover {
-  transform: translateY(-1px);
-  background: rgba(30, 41, 59, 0.90);
-  border-color: rgba(56, 189, 248, 0.36);
-}
-
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-sr-card.is-active {
-  background: rgba(225, 29, 72, 0.18);
-  border-color: rgba(251, 113, 133, 0.58);
-}
-
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-sr-thumb-wrap {
-  position: relative;
-  width: 84px;
-  height: 48px;
-  border-radius: 7px;
-  overflow: hidden;
-  flex-shrink: 0;
-  background: #020617;
-}
-
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-sr-thumb {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-sr-card:hover { transform: translateY(-1px); background: rgba(30, 41, 59, 0.90); border-color: rgba(56, 189, 248, 0.36); }
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-sr-card.is-active { background: rgba(225, 29, 72, 0.18); border-color: rgba(251, 113, 133, 0.58); }
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-sr-thumb-wrap { position: relative; width: 84px; height: 48px; border-radius: 7px; overflow: hidden; flex-shrink: 0; background: #020617; }
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-sr-thumb { width: 100%; height: 100%; object-fit: cover; display: block; }
 .duo-shell .duo-media .omoda-mp-shell .omoda-mp-sr-dur {
-  position: absolute;
-  right: 3px;
-  bottom: 3px;
-  padding: 1px 4px;
-  border-radius: 4px;
-  background: rgba(2, 6, 23, 0.86);
-  color: #f8fafc;
-  font-family: var(--cockpit-font-mono, monospace);
-  font-size: 9.5px;
-  font-weight: 700;
-  line-height: 1.2;
+  position: absolute; right: 3px; bottom: 3px; padding: 1px 4px; border-radius: 4px;
+  background: rgba(2, 6, 23, 0.86); color: #f8fafc; font-family: var(--cockpit-font-mono, monospace); font-size: 9.5px; font-weight: 700; line-height: 1.2;
 }
-
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-sr-meta {
-  flex: 1 1 auto;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-sr-title {
-  font-size: 12.5px;
-  font-weight: 600;
-  color: #f8fafc;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-sr-author {
-  font-size: 11px;
-  color: #94a3b8;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-sr-meta { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-sr-title { font-size: 12.5px; font-weight: 600; color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-sr-author { font-size: 11px; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .duo-shell .duo-media .omoda-mp-shell button.omoda-mp-sr-play {
-  height: 32px;
-  min-height: 32px;
-  padding: 0 10px;
-  border-radius: 9px;
-  border: 1px solid rgba(52, 211, 153, 0.45);
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.88), rgba(5, 150, 105, 0.88));
-  color: #ffffff;
-  font-size: 11px;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  cursor: pointer;
-  white-space: nowrap;
-  flex-shrink: 0;
+  height: 32px; min-height: 32px; padding: 0 10px; border-radius: 9px;
+  border: 1px solid rgba(52, 211, 153, 0.45); background: linear-gradient(135deg, rgba(16, 185, 129, 0.88), rgba(5, 150, 105, 0.88));
+  color: #ffffff; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; cursor: pointer; white-space: nowrap; flex-shrink: 0;
 }
+.duo-shell .duo-media .omoda-mp-shell button.omoda-mp-sr-play.is-playing { background: linear-gradient(135deg, #e11d48, #be123c); border-color: rgba(251, 113, 133, 0.65); }
 
-.duo-shell .duo-media .omoda-mp-shell button.omoda-mp-sr-play.is-playing {
-  background: linear-gradient(135deg, #e11d48, #be123c);
-  border-color: rgba(251, 113, 133, 0.65);
-}
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-tv-overlay { position: absolute; inset: 0; z-index: 8; background: #000000; }
 
-/* Non-Obscuring Error / Offline Recovery Bar (strictly BELOW video stage) */
+/* Minimal Non-Obscuring Fault Bar (below video stage) */
 .duo-shell .duo-media .omoda-mp-shell .omoda-mp-fault-bar {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 5px 10px;
-  background: rgba(127, 29, 29, 0.34);
-  border-top: 1px solid rgba(251, 113, 133, 0.42);
-  font-size: 11px;
-  color: #ffe4e6;
-  flex-shrink: 0;
-  animation: omodaMpStripIn 0.2s ease;
+  display: flex; align-items: center; gap: 8px; padding: 5px 10px;
+  background: rgba(127, 29, 29, 0.34); border-top: 1px solid rgba(251, 113, 133, 0.42);
+  font-size: 11px; color: #ffe4e6; flex-shrink: 0; animation: omodaMpStripIn 0.2s ease;
 }
-
 .duo-shell .duo-media .omoda-mp-shell .omoda-mp-fault-icon { color: #fbbf24; display: flex; flex-shrink: 0; }
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-fault-msg {
-  flex: 1 1 auto;
-  min-width: 0;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  color: #fecdd3;
-}
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-fault-actions {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  flex-shrink: 0;
-}
-
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-fault-msg { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #fecdd3; }
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-fault-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
 .duo-shell .duo-media .omoda-mp-shell .omoda-mp-fault-btn {
-  height: 28px;
-  min-height: 28px;
-  padding: 0 9px;
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(30, 41, 59, 0.90);
-  color: #f8fafc;
-  font-size: 11px;
-  font-weight: 600;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  cursor: pointer;
-  white-space: nowrap;
+  height: 28px; min-height: 28px; padding: 0 9px; border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(30, 41, 59, 0.90);
+  color: #f8fafc; font-size: 11px; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; cursor: pointer; white-space: nowrap;
 }
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-fault-btn.is-primary { background: linear-gradient(180deg, #e11d48, #be123c); border-color: rgba(251, 113, 133, 0.58); }
 
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-fault-btn.is-primary {
-  background: linear-gradient(180deg, #e11d48, #be123c);
-  border-color: rgba(251, 113, 133, 0.58);
-}
-
-/* In-Pane Track List Drawer */
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-drawer {
-  position: absolute;
-  inset: 0;
-  z-index: 6;
-  display: flex;
-  flex-direction: column;
-  background: rgba(7, 12, 24, 0.96);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  animation: omodaMpPanelIn 0.2s ease;
-}
-
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-drawer-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 9px 14px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  font-size: 13px;
-}
-
-.duo-shell .duo-media .omoda-mp-shell button.omoda-mp-drawer-close {
-  height: 30px;
-  min-height: 30px;
-  padding: 0 12px;
-  border-radius: 9px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(30, 41, 59, 0.85);
-  color: #f8fafc;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-drawer-list {
-  flex: 1 1 auto;
-  overflow-y: auto;
-  padding: 8px 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.duo-shell .duo-media .omoda-mp-shell button.omoda-mp-drawer-item {
-  width: 100%;
-  min-height: 46px;
-  height: auto;
-  padding: 6px 10px;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  background: rgba(15, 23, 42, 0.72);
-  color: #e2e8f0;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 10px;
-  text-align: left;
-  cursor: pointer;
-}
-
-.duo-shell .duo-media .omoda-mp-shell button.omoda-mp-drawer-item:hover { background: rgba(30, 41, 59, 0.88); }
-.duo-shell .duo-media .omoda-mp-shell button.omoda-mp-drawer-item.is-active { background: rgba(225, 29, 72, 0.20); border-color: rgba(251, 113, 133, 0.55); color: #ffffff; }
-.duo-shell .duo-media .omoda-mp-shell button.omoda-mp-drawer-item img { width: 48px; height: 32px; border-radius: 6px; object-fit: cover; flex-shrink: 0; }
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-drawer-meta { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 2px; }
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-drawer-meta b { font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-drawer-meta small { font-size: 11px; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-drawer-idx { font-family: var(--cockpit-font-mono, monospace); font-size: 11px; color: #7dd3fc; flex-shrink: 0; }
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-drawer-note { padding: 16px; font-size: 12.5px; color: #cbd5e1; line-height: 1.5; }
-
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-tv-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 8;
-  background: #000000;
-}
-
-/* Autoplay Policy Bar */
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-autoplay-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 5px 12px;
-  background: rgba(190, 18, 60, 0.22);
-  border-top: 1px solid rgba(251, 113, 133, 0.36);
-  font-size: 11.5px;
-  color: #ffe4e6;
-  flex-shrink: 0;
-}
-
-.duo-shell .duo-media .omoda-mp-shell button.omoda-mp-autoplay-btn {
-  height: 28px;
-  min-height: 28px;
-  padding: 0 11px;
-  border-radius: 8px;
-  border: 0;
-  background: #e11d48;
-  color: #ffffff;
-  font-size: 11px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-/* --- ZONE 3: NOW PLAYING + INTERACTIVE SEEK BAR + AUTOMOTIVE TOUCH CONTROLS --- */
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-now-bar {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 6px 12px 4px;
-  background: rgba(10, 16, 30, 0.96);
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  flex-shrink: 0;
-}
-
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-track-info {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  min-width: 0;
-}
-
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-thumb {
-  width: 38px;
-  height: 26px;
-  border-radius: 5px;
-  object-fit: cover;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  flex-shrink: 0;
-}
-
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-track-text {
-  min-width: 0;
-  flex: 1;
-}
-
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-track-title {
-  margin: 0;
-  font-size: 12px;
-  font-weight: 700;
-  color: #f8fafc;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  line-height: 1.2;
-}
-
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-track-sub {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  margin-top: 1px;
-  font-size: 10.5px;
-  color: #94a3b8;
-}
-
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-author {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-pos-chip {
-  font-family: var(--cockpit-font-mono, monospace);
-  font-size: 9.5px;
-  padding: 1px 6px;
-  border-radius: 6px;
-  background: rgba(56, 189, 248, 0.14);
-  border: 1px solid rgba(56, 189, 248, 0.28);
-  color: #7dd3fc;
-  flex-shrink: 0;
-}
-
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-progress-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  height: 18px;
-}
-
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-time {
-  font-family: var(--cockpit-font-mono, monospace);
-  font-variant-numeric: tabular-nums;
-  font-size: 10.5px;
-  color: #94a3b8;
-  min-width: 34px;
-  text-align: center;
-  flex-shrink: 0;
-}
-
-.duo-shell .duo-media .omoda-mp-shell input[type="range"].omoda-mp-seek,
-.duo-shell .duo-media .omoda-mp-shell input[type="range"].omoda-mp-vol-slider {
-  -webkit-appearance: none;
-  appearance: none;
-  height: 5px;
-  min-height: 5px;
-  max-height: 5px;
-  padding: 0;
-  margin: 0;
-  border: 0;
-  border-radius: 999px;
-  outline: none;
-  cursor: pointer;
-  box-shadow: none;
-}
-
-.duo-shell .duo-media .omoda-mp-shell input[type="range"].omoda-mp-seek {
-  flex: 1 1 auto;
-  min-width: 0;
-  width: 100%;
-  background: linear-gradient(
-    90deg,
-    #e11d48 0%,
-    #fb7185 var(--mp-pct, 0%),
-    rgba(148, 163, 184, 0.24) var(--mp-pct, 0%),
-    rgba(148, 163, 184, 0.24) 100%
-  );
-}
-
-.duo-shell .duo-media .omoda-mp-shell input[type="range"].omoda-mp-seek:disabled {
-  opacity: 0.48;
-  cursor: default;
-}
-
-.duo-shell .duo-media .omoda-mp-shell input[type="range"].omoda-mp-seek::-webkit-slider-thumb,
-.duo-shell .duo-media .omoda-mp-shell input[type="range"].omoda-mp-vol-slider::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 13px;
-  height: 13px;
-  border-radius: 50%;
-  background: #f8fafc;
-  border: 2px solid #e11d48;
-  box-shadow: 0 0 8px rgba(225, 29, 72, 0.60);
-  margin-top: 0;
-}
-
-.duo-shell .duo-media .omoda-mp-shell input[type="range"].omoda-mp-vol-slider::-webkit-slider-thumb {
-  border-color: #38bdf8;
-  box-shadow: 0 0 8px rgba(56, 189, 248, 0.60);
-}
-
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-controls {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  gap: 8px !important;
-  padding: 5px 12px 6px !important;
-  height: auto !important;
-  min-height: 52px !important;
-  max-height: none !important;
-  overflow: visible !important;
-  margin: 0 !important;
-  background: rgba(8, 13, 25, 0.96);
-  flex-shrink: 0;
-  flex-wrap: nowrap !important;
-}
-
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-controls > .omoda-mp-transport {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: flex-start !important;
-  width: auto !important;
-  gap: 6px !important;
-  flex-shrink: 0;
-}
-
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-controls > .omoda-mp-volume {
-  display: flex !important;
-  align-items: center !important;
-  width: auto !important;
-  gap: 7px !important;
-  flex: 1 1 110px;
-  min-width: 0;
-  max-width: 205px;
-  justify-content: flex-end !important;
-}
-
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-controls button.omoda-mp-btn {
-  position: relative;
-  width: 42px;
-  min-width: 42px;
-  height: 40px;
-  min-height: 40px;
-  padding: 0;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.10);
-  background: rgba(24, 34, 54, 0.88);
-  color: #e2e8f0;
-  display: inline-flex !important;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  flex-shrink: 0;
-  transition: transform 0.14s ease, background-color 0.18s ease, border-color 0.18s ease;
-}
-
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-controls button.omoda-mp-btn:hover {
-  background: rgba(36, 49, 74, 0.96);
-  border-color: rgba(148, 163, 184, 0.34);
-  color: #ffffff;
-}
-
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-controls button.omoda-mp-btn:active {
-  transform: scale(0.93);
-}
-
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-controls button.omoda-mp-btn.is-primary {
-  width: 50px;
-  min-width: 50px;
-  height: 42px;
-  min-height: 42px;
-  border-radius: 13px;
-  background: linear-gradient(135deg, #10b981, #059669);
-  border-color: rgba(110, 231, 183, 0.55);
-  color: #ffffff;
-  box-shadow: 0 5px 16px -4px rgba(16, 185, 129, 0.55);
-}
-
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-controls button.omoda-mp-btn.is-primary.is-playing {
-  background: linear-gradient(135deg, #e11d48, #be123c);
-  border-color: rgba(251, 113, 133, 0.65);
-  box-shadow: 0 5px 16px -4px rgba(225, 29, 72, 0.60);
-}
-
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-controls button.omoda-mp-btn.is-active {
-  background: rgba(14, 116, 144, 0.34);
-  border-color: rgba(56, 189, 248, 0.62);
-  color: #e0f2fe;
-}
-
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-controls button.omoda-mp-btn.is-muted {
-  background: rgba(190, 18, 60, 0.26);
-  border-color: rgba(251, 113, 133, 0.50);
-  color: #fda4af;
-}
-
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-repeat-tag {
-  position: absolute;
-  right: 4px;
-  bottom: 2px;
-  font-family: var(--cockpit-font-mono, monospace);
-  font-size: 8.5px;
-  font-weight: 800;
-  color: #7dd3fc;
-  line-height: 1;
-}
-
-.duo-shell .duo-media .omoda-mp-shell input[type="range"].omoda-mp-vol-slider {
-  flex: 1 1 64px;
-  min-width: 50px;
-  width: 100%;
-  background: linear-gradient(
-    90deg,
-    #38bdf8 0%,
-    #7dd3fc var(--mp-vol, 80%),
-    rgba(148, 163, 184, 0.24) var(--mp-vol, 80%),
-    rgba(148, 163, 184, 0.24) 100%
-  );
-}
-
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-vol-pct {
-  font-family: var(--cockpit-font-mono, monospace);
-  font-variant-numeric: tabular-nums;
-  font-size: 10.5px;
-  color: #94a3b8;
-  min-width: 32px;
-  text-align: right;
-  flex-shrink: 0;
-}
-
-/* --- ZONE 4: RECOMMENDED SONGS STRIP & PLAYLIST SWITCHER --- */
+/* --- ZONE 3: SLIM BOTTOM QUICK-PICK CARDS STRIP --- */
 .duo-shell .duo-media .omoda-mp-shell .omoda-mp-footer {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 6px 12px 7px;
+  padding: 6px 10px 7px;
   background: rgba(5, 9, 18, 0.98);
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   flex-shrink: 0;
 }
 
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-footer-tabs {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-playlists {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  min-width: 0;
-  flex: 1 1 auto;
-}
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-playlists::-webkit-scrollbar {
-  display: none;
-}
-
-.duo-shell .duo-media .omoda-mp-shell button.omoda-mp-pl-pill {
-  height: 26px;
-  min-height: 26px;
-  min-width: 0;
-  padding: 0 10px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.10);
-  background: rgba(15, 23, 42, 0.82);
-  color: #cbd5e1;
-  font-size: 10.5px;
-  font-weight: 600;
-  white-space: nowrap;
-  flex-shrink: 0;
-  cursor: pointer;
-  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
-}
-
-.duo-shell .duo-media .omoda-mp-shell button.omoda-mp-pl-pill:hover {
-  background: rgba(30, 41, 59, 0.92);
-  border-color: rgba(148, 163, 184, 0.36);
-  color: #ffffff;
-}
-
-.duo-shell .duo-media .omoda-mp-shell button.omoda-mp-pl-pill.is-active {
-  background: linear-gradient(180deg, rgba(225, 29, 72, 0.34), rgba(159, 18, 57, 0.24));
-  border-color: rgba(251, 113, 133, 0.62);
-  color: #fff1f2;
-}
-
-.duo-shell .duo-media .omoda-mp-shell button.omoda-mp-pl-pill.is-search-tab.is-active {
-  background: linear-gradient(180deg, rgba(14, 116, 144, 0.42), rgba(2, 132, 199, 0.28));
-  border-color: rgba(56, 189, 248, 0.66);
-  color: #e0f2fe;
-}
-
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-yt-attr {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 10.5px;
-  color: #94a3b8;
-  text-decoration: none;
-  font-weight: 600;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-yt-attr:hover { color: #f8fafc; }
-
-/* Horizontal Recommended Songs Cards Strip (Thumb + Title + Direct Play) */
 .duo-shell .duo-media .omoda-mp-shell .omoda-mp-rec-strip {
   display: flex;
   align-items: stretch;
@@ -4009,28 +3222,21 @@ html[data-omoda-perf="low"] .duo-shell .cockpit-weather-bar.is-floating-dock {
   padding-bottom: 2px;
   scrollbar-width: thin;
   scrollbar-color: rgba(148, 163, 184, 0.28) transparent;
-  animation: omodaMpStripIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
-
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-rec-strip::-webkit-scrollbar {
-  height: 4px;
-}
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-rec-strip::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.28);
-  border-radius: 999px;
-}
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-rec-strip::-webkit-scrollbar { height: 4px; }
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-rec-strip::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.28); border-radius: 999px; }
 
 .duo-shell .duo-media .omoda-mp-shell .omoda-mp-rec-card {
   display: flex;
   align-items: center;
   gap: 8px;
   min-width: 196px;
-  max-width: 230px;
+  max-width: 232px;
   height: 50px;
   padding: 5px 7px;
   border-radius: 11px;
   border: 1px solid rgba(255, 255, 255, 0.09);
-  background: rgba(15, 23, 42, 0.80);
+  background: rgba(15, 23, 42, 0.82);
   flex-shrink: 0;
   cursor: pointer;
   transition: transform 0.16s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.2s ease;
@@ -4038,14 +3244,26 @@ html[data-omoda-perf="low"] .duo-shell .cockpit-weather-bar.is-floating-dock {
 
 .duo-shell .duo-media .omoda-mp-shell .omoda-mp-rec-card:hover {
   transform: translateY(-1px);
-  background: rgba(26, 38, 62, 0.94);
-  border-color: rgba(56, 189, 248, 0.42);
+  background: rgba(26, 38, 62, 0.95);
+  border-color: rgba(56, 189, 248, 0.44);
   box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.7);
 }
 
 .duo-shell .duo-media .omoda-mp-shell .omoda-mp-rec-card.is-active {
-  background: linear-gradient(135deg, rgba(225, 29, 72, 0.22), rgba(15, 23, 42, 0.90));
-  border-color: rgba(251, 113, 133, 0.62);
+  background: linear-gradient(135deg, rgba(225, 29, 72, 0.24), rgba(15, 23, 42, 0.92));
+  border-color: rgba(251, 113, 133, 0.65);
+}
+
+.duo-shell .duo-media .omoda-mp-shell .omoda-mp-h2o-badge-icon {
+  width: 44px;
+  height: 38px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, rgba(225, 29, 72, 0.34), rgba(14, 116, 144, 0.32));
+  border: 1px solid rgba(251, 113, 133, 0.45);
+  color: #ffe4e6;
+  flex-shrink: 0;
 }
 
 .duo-shell .duo-media .omoda-mp-shell .omoda-mp-rec-thumb {
@@ -4099,7 +3317,6 @@ html[data-omoda-perf="low"] .duo-shell .cockpit-weather-bar.is-floating-dock {
   justify-content: center;
   cursor: pointer;
   flex-shrink: 0;
-  transition: transform 0.14s ease, filter 0.18s ease;
 }
 
 .duo-shell .duo-media .omoda-mp-shell .omoda-mp-rec-card.is-active button.omoda-mp-rec-play {
@@ -4107,83 +3324,12 @@ html[data-omoda-perf="low"] .duo-shell .cockpit-weather-bar.is-floating-dock {
   border-color: rgba(251, 113, 133, 0.72);
 }
 
-.duo-shell .duo-media .omoda-mp-shell button.omoda-mp-rec-play:hover {
-  transform: scale(1.08);
-  filter: brightness(1.08);
-}
-
-.duo-shell .duo-media .omoda-mp-shell .omoda-mp-rec-ytpl-note {
-  width: 100%;
-  height: 50px;
-  padding: 0 12px;
-  border-radius: 10px;
-  background: rgba(15, 23, 42, 0.76);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  font-size: 11.5px;
-  color: #cbd5e1;
-}
-
-.duo-shell .duo-media .omoda-mp-shell button.omoda-mp-rec-ytpl-next {
-  height: 30px;
-  min-height: 30px;
-  padding: 0 11px;
-  border-radius: 8px;
-  border: 1px solid rgba(56, 189, 248, 0.42);
-  background: rgba(14, 116, 144, 0.35);
-  color: #e0f2fe;
-  font-size: 11px;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-/* Compact split (70:30 where right panel is ~420px wide) */
+/* Compact split (70:30) */
 @container pane (width <= 500px) {
-  .duo-shell .duo-media .omoda-mp-shell .omoda-mp-header {
-    padding: 5px 8px;
-    gap: 5px;
-  }
-  .duo-shell .duo-media .omoda-mp-shell .omoda-mp-tv-label {
-    display: none;
-  }
-  .duo-shell .duo-media .omoda-mp-shell button.omoda-mp-tv-btn {
-    width: 36px;
-    padding: 0;
-  }
-  .duo-shell .duo-media .omoda-mp-shell .omoda-mp-controls {
-    gap: 5px !important;
-    padding: 4px 8px 5px !important;
-  }
-  .duo-shell .duo-media .omoda-mp-shell .omoda-mp-controls > .omoda-mp-transport {
-    gap: 4px !important;
-  }
-  .duo-shell .duo-media .omoda-mp-shell .omoda-mp-controls button.omoda-mp-btn {
-    width: 36px;
-    min-width: 36px;
-    height: 36px;
-    min-height: 36px;
-  }
-  .duo-shell .duo-media .omoda-mp-shell .omoda-mp-controls button.omoda-mp-btn.is-primary {
-    width: 44px;
-    min-width: 44px;
-    height: 38px;
-    min-height: 38px;
-  }
-  .duo-shell .duo-media .omoda-mp-shell .omoda-mp-controls > .omoda-mp-volume {
-    max-width: 145px;
-    gap: 5px !important;
-  }
-  .duo-shell .duo-media .omoda-mp-shell input[type="range"].omoda-mp-vol-slider {
-    min-width: 42px;
-  }
-  .duo-shell .duo-media .omoda-mp-shell .omoda-mp-rec-card {
-    min-width: 174px;
-    height: 46px;
-  }
+  .duo-shell .duo-media .omoda-mp-shell .omoda-mp-header { padding: 5px 8px; gap: 5px; }
+  .duo-shell .duo-media .omoda-mp-shell .omoda-mp-tv-label { display: none; }
+  .duo-shell .duo-media .omoda-mp-shell button.omoda-mp-tv-btn { width: 36px; padding: 0; }
+  .duo-shell .duo-media .omoda-mp-shell .omoda-mp-rec-card { min-width: 174px; height: 46px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -4355,79 +3501,51 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
 ;
 /* === MODULE: cockpit/music-player-engine.js === */
 /* ==========================================================================
-   OMODA C5 LUXURY — PREMIUM AUTOMOTIVE YOUTUBE MUSIC PLAYER (RIGHT PANE v20)
-   - 100% Official YouTube IFrame Player API (single script load, single player).
-   - Full-width expandable YouTube search right in the header next to TV & Mic.
-   - Real in-player YouTube Search (/api/yt-search -> server-side YouTube Data
-     API v3 with quota guard & same-origin fallback; ZERO new tabs/redirects).
-   - Vietnamese Voice Search via Web Speech API (explicit user click only,
-     animated sound waves, editable transcript review + 1-tap trigger).
-   - Updated Recommended Songs strip right below controls:
-     1) Người Yêu Bỏ Lỡ (DK23U3sJrYg, t=1s)
-     2) Khế Ước (e8Pe6ppHzyQ)
-     + remaining curated tracks preserved intact.
-   - Zero unrelated left-side header chrome; all 14 official controls preserved.
+   OMODA C5 LUXURY — PREMIUM AUTOMOTIVE YOUTUBE MUSIC PLAYER (RIGHT PANE v21)
+   - Default playback: Official @H2ORemix88 channel uploads playlist
+     (Channel UCGO3xOdjuKhULFkwwPoE3Mg -> Playlist UUGO3xOdjuKhULFkwwPoE3Mg).
+   - Instant Autoplay on page load (autoplay: 1, zero prompts / zero banners).
+     If a strict browser blocks unmuted autoplay, silently starts muted and
+     auto-unmutes seamlessly on the very first touch/click/key anywhere.
+   - Removed redundant Now-Playing/Seek bar, custom transport/volume deck,
+     and playlist switcher tabs — maximizing YouTube Player cinema viewport.
+   - Preserves full-width expandable direct YouTube search (/api/music-search),
+     Vietnamese Web Speech API voice search, VTV Go TV mode, and sleek bottom
+     quick-pick cards (List H2O Remix + Người Yêu Bỏ Lỡ + Khế Ước + live H2O).
    ========================================================================== */
 (function (global) {
   "use strict";
 
-  const STORAGE_KEY = "omoda.musicPlayer.prefs.v2";
-  const LEGACY_STORAGE_KEY = "omoda.musicPlayer.prefs.v1";
+  const H2O_CHANNEL_ID = "UCGO3xOdjuKhULFkwwPoE3Mg";
+  const H2O_PLAYLIST_ID = "UUGO3xOdjuKhULFkwwPoE3Mg";
+  const H2O_CHANNEL_URL = "https://www.youtube.com/@H2ORemix88";
   const YT_ID_RE = /^[A-Za-z0-9_-]{11}$/;
   const YT_LIST_RE = /^[A-Za-z0-9_-]{10,64}$/;
   const API_TIMEOUT_MS = 12000;
   const SEARCH_TIMEOUT_MS = 10000;
 
-  /* Updated Recommended Driving Playlists:
-     - Removed previous first 3 tracks (Nơi Này Có Anh, Muộn Rồi Mà Sao Còn, Đi Về Nhà)
-     - Replaced with: 1) Người Yêu Bỏ Lỡ (DK23U3sJrYg, t=1s), 2) Khế Ước (e8Pe6ppHzyQ)
-     - Preserved remaining tracks & curated playlists cleanly */
+  /* Quick-pick featured tracks kept cleanly in the slim bottom strip alongside live @H2ORemix88 list */
+  const FEATURED_TRACKS = [
+    { id: "DK23U3sJrYg", title: "Người Yêu Bỏ Lỡ", author: "Accusefive · Mùa hoa nở", startSeconds: 1 },
+    { id: "e8Pe6ppHzyQ", title: "Khế Ước", author: "The Flob ft. Hà Lê & CHIN", startSeconds: 0 },
+    { id: "bAFOKdU2Bpw", title: "Thương Nhau Đến Thế Remix", author: "H2O Remix", startSeconds: 0 },
+    { id: "k-oBXEiTm8I", title: "Lá Rơi Theo Gió Remix", author: "Nguyễn Thạc Bảo Ngọc x H2O", startSeconds: 0 },
+    { id: "YHRwhV-h5m8", title: "Thành Đô Remix (Hot TikTok)", author: "GUrbane x H2O", startSeconds: 0 },
+  ];
+
   const BUILTIN_PLAYLISTS = [
     {
-      id: "vpop-drive",
-      name: "Đề xuất",
-      type: "tracks",
-      tracks: [
-        { id: "DK23U3sJrYg", title: "Người Yêu Bỏ Lỡ", author: "Accusefive · Mùa hoa nở", startSeconds: 1 },
-        { id: "e8Pe6ppHzyQ", title: "Khế Ước", author: "The Flob ft. Hà Lê & CHIN", startSeconds: 0 },
-        { id: "knW7-x7Y7RE", title: "Hãy Trao Cho Anh ft. Snoop Dogg", author: "Sơn Tùng M-TP Official", startSeconds: 0 },
-        { id: "Llw9Q6akRo4", title: "Lạc Trôi", author: "Sơn Tùng M-TP Official", startSeconds: 0 },
-        { id: "JxBnLmCOEJ8", title: "Ai Muốn Nghe Không", author: "Đen Vâu Official", startSeconds: 0 },
-      ],
-    },
-    {
-      id: "lofi-night",
-      name: "Lofi & Chill",
-      type: "tracks",
-      tracks: [
-        { id: "lTRiuFIWV54", title: "1 A.M Study Session [lofi hip hop]", author: "Lofi Girl", startSeconds: 0 },
-        { id: "4xDzrJKXOOY", title: "Synthwave Radio — beats to chill", author: "Lofi Girl", startSeconds: 0 },
-        { id: "5yx6BWlEVcY", title: "Chillhop Radio — jazzy & lofi beats", author: "Chillhop Music", startSeconds: 0 },
-        { id: "7NOSDKb0HlU", title: "Lofi Hip Hop Radio — beats to relax", author: "Chillhop Music", startSeconds: 0 },
-      ],
-    },
-    {
-      id: "edm-highway",
-      name: "EDM Cao Tốc",
-      type: "tracks",
-      tracks: [
-        { id: "K4DyBUG242c", title: "Cartoon, Jéja — On & On", author: "NoCopyrightSounds", startSeconds: 0 },
-        { id: "3nQNiWdeH2Q", title: "Janji — Heroes Tonight", author: "NoCopyrightSounds", startSeconds: 0 },
-        { id: "TW9d8vYrVFQ", title: "Elektronomia — Sky High", author: "NoCopyrightSounds", startSeconds: 0 },
-        { id: "yJg-Y5byMMw", title: "Warriyo — Mortals", author: "NoCopyrightSounds", startSeconds: 0 },
-        { id: "n8X9_MgEdCg", title: "TheFatRat — Unity", author: "TheFatRat", startSeconds: 0 },
-        { id: "B7xai5u_tnk", title: "TheFatRat — Monody", author: "TheFatRat", startSeconds: 0 },
-        { id: "p7ZsBPK656s", title: "Disfigure — Blank", author: "NoCopyrightSounds", startSeconds: 0 },
-      ],
-    },
-    {
-      id: "yt-h2o-playlist",
-      name: "H2O Remix",
+      id: "h2o-channel-default",
+      name: "H2O Remix (@H2ORemix88)",
       type: "yt_playlist",
-      playlistId: "UUGO3xOdjuKhULFkwwPoE3Mg",
-      tracks: [],
+      playlistId: H2O_PLAYLIST_ID,
+      channelId: H2O_CHANNEL_ID,
+      channelUrl: H2O_CHANNEL_URL,
+      tracks: FEATURED_TRACKS,
     },
   ];
+
+  const NATIVE_FETCH = typeof global.fetch === "function" ? global.fetch.bind(global) : null;
 
   function normalizeVietnamese(str) {
     return String(str || "")
@@ -4439,50 +3557,7 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
       .trim();
   }
 
-  /* 1. Safe LocalStorage Preferences (UI & volume only — ZERO sensitive user data) */
-  function readPrefs() {
-    const fallback = {
-      volume: 80,
-      muted: false,
-      repeat: "all", // "off" | "all" | "one"
-      playlistId: BUILTIN_PLAYLISTS[0].id,
-      trackIndex: 0,
-    };
-    try {
-      const rawV2 = JSON.parse(global.localStorage?.getItem(STORAGE_KEY) || "null");
-      if (rawV2 && typeof rawV2 === "object") {
-        const pl = BUILTIN_PLAYLISTS.find((p) => p.id === rawV2.playlistId) || BUILTIN_PLAYLISTS[0];
-        const maxIdx = pl.type === "tracks" && pl.tracks.length > 0 ? pl.tracks.length - 1 : 0;
-        return {
-          volume: Number.isFinite(rawV2.volume) ? Math.max(0, Math.min(100, Math.round(rawV2.volume))) : fallback.volume,
-          muted: Boolean(rawV2.muted),
-          repeat: ["off", "all", "one"].includes(rawV2.repeat) ? rawV2.repeat : fallback.repeat,
-          playlistId: pl.id,
-          trackIndex: Number.isInteger(rawV2.trackIndex) && rawV2.trackIndex >= 0 ? Math.min(rawV2.trackIndex, maxIdx) : 0,
-        };
-      }
-      // Migrate only volume/muted/repeat from v1 so updated recommendations appear immediately
-      const rawV1 = JSON.parse(global.localStorage?.getItem(LEGACY_STORAGE_KEY) || "null");
-      if (rawV1 && typeof rawV1 === "object") {
-        return {
-          ...fallback,
-          volume: Number.isFinite(rawV1.volume) ? Math.max(0, Math.min(100, Math.round(rawV1.volume))) : fallback.volume,
-          muted: Boolean(rawV1.muted),
-          repeat: ["off", "all", "one"].includes(rawV1.repeat) ? rawV1.repeat : fallback.repeat,
-        };
-      }
-    } catch {}
-    return fallback;
-  }
-
-  function savePrefs(patch) {
-    try {
-      const next = { ...readPrefs(), ...(patch || {}) };
-      global.localStorage?.setItem(STORAGE_KEY, JSON.stringify(next));
-    } catch {}
-  }
-
-  /* 2. Universal YouTube Video / Playlist URL & ID Parser */
+  /* Universal YouTube Video / Playlist URL & ID Parser */
   function parseYouTubeInput(raw) {
     const s = String(raw || "").trim();
     if (!s) return { kind: "empty", videoId: "", playlistId: "", startSeconds: 0 };
@@ -4538,37 +3613,40 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
     return { kind: "query", query: s, videoId: "", playlistId: "", startSeconds: 0 };
   }
 
-  /* Local Catalog Fallback Search (used only if backend /api/yt-search is unreachable on static hosting) */
-  function searchLocalCatalog(query) {
+  function thumbUrl(videoId) {
+    return videoId && YT_ID_RE.test(videoId)
+      ? `https://i.ytimg.com/vi/${videoId}/mqdefault.jpg`
+      : "";
+  }
+
+  function searchLocalCatalog(query, liveFeed = []) {
     const qNorm = normalizeVietnamese(query);
     if (!qNorm) return [];
     const tokens = qNorm.split(/\s+/).filter(Boolean);
     const seen = new Set();
     const matches = [];
-    for (const pl of BUILTIN_PLAYLISTS) {
-      for (const tr of pl.tracks || []) {
-        if (seen.has(tr.id)) continue;
-        const hay = normalizeVietnamese(tr.title + " " + tr.author + " " + pl.name);
-        if (tokens.every((tk) => hay.includes(tk)) || hay.includes(qNorm)) {
-          seen.add(tr.id);
-          matches.push({
-            videoId: tr.id,
-            title: tr.title,
-            author: tr.author,
-            duration: "",
-            thumbnail: thumbUrl(tr.id),
-            startSeconds: tr.startSeconds || 0,
-          });
-        }
+    const pool = [...FEATURED_TRACKS, ...liveFeed];
+    for (const tr of pool) {
+      const vid = tr.videoId || tr.id;
+      if (!vid || seen.has(vid)) continue;
+      const hay = normalizeVietnamese((tr.title || "") + " " + (tr.author || ""));
+      if (tokens.every((tk) => hay.includes(tk)) || hay.includes(qNorm)) {
+        seen.add(vid);
+        matches.push({
+          videoId: vid,
+          title: tr.title || "H2O Remix",
+          author: tr.author || "H2O Remix",
+          duration: tr.duration || "",
+          thumbnail: tr.thumbnail || thumbUrl(vid),
+          startSeconds: tr.startSeconds || 0,
+        });
       }
     }
     return matches;
   }
 
-  const NATIVE_FETCH = typeof global.fetch === "function" ? global.fetch.bind(global) : null;
-
-  /* Official Same-Origin YouTube Search Client (server-side YouTube Data API v3 + fallback, zero redirects) */
-  async function searchYouTubeDirect(query, signal) {
+  /* Same-origin Direct YouTube Search (server-side YouTube Data API v3 + fallback, zero redirects) */
+  async function searchYouTubeDirect(query, signal, liveFeed = []) {
     const cleanQ = String(query || "").trim();
     if (!cleanQ) return { videos: [], source: "empty", error: "" };
 
@@ -4638,18 +3716,14 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
         if (signal && signal.aborted) throw err;
         return { videos: [], source: "timeout", error: "Tìm kiếm quá thời gian phản hồi. Nhấn Thử lại." };
       }
-      const localMatches = searchLocalCatalog(cleanQ);
+      const localMatches = searchLocalCatalog(cleanQ, liveFeed);
       if (localMatches.length > 0) {
-        return {
-          videos: localMatches,
-          source: "local-catalog",
-          error: "",
-        };
+        return { videos: localMatches, source: "local-catalog", error: "" };
       }
       return {
         videos: [],
         source: "offline-static",
-        error: "Không thể kết nối máy chủ tìm kiếm YouTube (/api/yt-search). Bạn có thể dán trực tiếp link YouTube vào thanh tìm kiếm.",
+        error: "Không thể kết nối máy chủ tìm kiếm YouTube. Bạn có thể dán trực tiếp link YouTube vào thanh tìm kiếm.",
       };
     } finally {
       global.clearTimeout(timer);
@@ -4657,7 +3731,7 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
     }
   }
 
-  /* 3. Singleton Official YouTube IFrame Player API Loader (loads script STRICTLY ONCE) */
+  /* Singleton Official YouTube IFrame Player API Loader (loads script STRICTLY ONCE) */
   let ytApiPromise = null;
 
   function loadYouTubeAPI(forceRetry = false) {
@@ -4700,7 +3774,7 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
       };
 
       const timeoutId = global.setTimeout(() => {
-        finishErr("Tải YouTube IFrame API quá thời gian. Nhấn Thử tải lại.", timeoutId, pollId);
+        finishErr("Tải YouTube IFrame API quá thời gian. Nhấn Thử lại.", timeoutId, pollId);
       }, API_TIMEOUT_MS);
 
       const pollId = global.setInterval(() => {
@@ -4738,7 +3812,6 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
     return ytApiPromise;
   }
 
-  /* 4. Official YouTube Error Code Translator (Vietnamese Driver-Friendly) */
   function describeYTError(code) {
     switch (Number(code)) {
       case 2:
@@ -4749,11 +3822,11 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
         return "Video không tồn tại, đã bị xóa hoặc đang ở chế độ riêng tư (Lỗi 100).";
       case 101:
       case 150:
-        return "Chủ sở hữu video không cho phép phát trong trình phát nhúng (Lỗi " + code + ").";
+        return "Chủ sở hữu video không cho phép phát nhúng (Lỗi " + code + ").";
       case 153:
-        return "YouTube yêu cầu thông tin nguồn trang hợp lệ để nhúng video này (Lỗi 153).";
+        return "YouTube yêu cầu thông tin nguồn trang hợp lệ (Lỗi 153).";
       default:
-        return "Trình phát YouTube gặp lỗi không xác định (Mã " + code + ").";
+        return "Trình phát YouTube gặp lỗi (Mã " + code + ").";
     }
   }
 
@@ -4777,17 +3850,11 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
     return null;
   }
 
-  function thumbUrl(videoId) {
-    return videoId && YT_ID_RE.test(videoId)
-      ? `https://i.ytimg.com/vi/${videoId}/mqdefault.jpg`
-      : "";
-  }
-
   function getSpeechRecognitionCtor() {
     return global.SpeechRecognition || global.webkitSpeechRecognition || null;
   }
 
-  /* 5. Crisp Inline SVG Automotive Icons */
+  /* Crisp Inline SVG Automotive Icons */
   function Icon({ React, name, size = 18 }) {
     const h = React.createElement;
     const base = {
@@ -4817,82 +3884,37 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
         return h("svg", base, h("line", { x1: 18, y1: 6, x2: 6, y2: 18 }), h("line", { x1: 6, y1: 6, x2: 18, y2: 18 }));
       case "play":
         return h("svg", { ...base, fill: "currentColor", stroke: "none" }, h("path", { d: "M6.5 4.8a1 1 0 0 1 1.5-.86l11.6 7.2a1 1 0 0 1 0 1.72l-11.6 7.2A1 1 0 0 1 6.5 19.2V4.8Z" }));
-      case "pause":
-        return h("svg", { ...base, fill: "currentColor", stroke: "none" }, h("rect", { x: 6, y: 4.5, width: 4.2, height: 15, rx: 1.2 }), h("rect", { x: 13.8, y: 4.5, width: 4.2, height: 15, rx: 1.2 }));
-      case "prev":
-        return h("svg", { ...base, fill: "currentColor", stroke: "none" }, h("rect", { x: 4, y: 5, width: 2.6, height: 14, rx: 1 }), h("path", { d: "M19 5.5v13a.8.8 0 0 1-1.25.66l-9.6-6.5a.8.8 0 0 1 0-1.32l9.6-6.5A.8.8 0 0 1 19 5.5Z" }));
       case "next":
         return h("svg", { ...base, fill: "currentColor", stroke: "none" }, h("rect", { x: 17.4, y: 5, width: 2.6, height: 14, rx: 1 }), h("path", { d: "M5 5.5v13a.8.8 0 0 0 1.25.66l9.6-6.5a.8.8 0 0 0 0-1.32l-9.6-6.5A.8.8 0 0 0 5 5.5Z" }));
-      case "vol":
-        return h("svg", base, h("polygon", { points: "11 5 6 9 2 9 2 15 6 15 11 19 11 5" }), h("path", { d: "M15.5 8.5a5 5 0 0 1 0 7" }), h("path", { d: "M19 5a9 9 0 0 1 0 14" }));
-      case "mute":
-        return h("svg", base, h("polygon", { points: "11 5 6 9 2 9 2 15 6 15 11 19 11 5" }), h("line", { x1: 22, y1: 9, x2: 16, y2: 15 }), h("line", { x1: 16, y1: 9, x2: 22, y2: 15 }));
-      case "repeat":
-        return h("svg", base, h("path", { d: "m17 2 4 4-4 4" }), h("path", { d: "M3 11v-1a4 4 0 0 1 4-4h14" }), h("path", { d: "m7 22-4-4 4-4" }), h("path", { d: "M21 13v1a4 4 0 0 1-4 4H3" }));
-      case "list":
-        return h("svg", base, h("line", { x1: 8, y1: 6, x2: 21, y2: 6 }), h("line", { x1: 8, y1: 12, x2: 21, y2: 12 }), h("line", { x1: 8, y1: 18, x2: 21, y2: 18 }), h("circle", { cx: 4, cy: 6, r: 1 }), h("circle", { cx: 4, cy: 12, r: 1 }), h("circle", { cx: 4, cy: 18, r: 1 }));
       case "retry":
         return h("svg", base, h("path", { d: "M21 12a9 9 0 1 1-2.64-6.36" }), h("path", { d: "M21 3v6h-6" }));
       case "tv":
         return h("svg", base, h("rect", { x: 2, y: 7, width: 20, height: 14, rx: 2 }), h("polyline", { points: "17 2 12 7 7 2" }));
+      case "music":
+        return h("svg", base, h("path", { d: "M9 18V5l12-2v13" }), h("circle", { cx: 6, cy: 18, r: 3 }), h("circle", { cx: 18, cy: 16, r: 3 }));
       case "alert":
         return h("svg", base, h("path", { d: "M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" }), h("line", { x1: 12, y1: 9, x2: 12, y2: 13 }), h("line", { x1: 12, y1: 17, x2: 12.01, y2: 17 }));
-      case "ext":
-        return h("svg", base, h("path", { d: "M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" }), h("polyline", { points: "15 3 21 3 21 9" }), h("line", { x1: 10, y1: 14, x2: 21, y2: 3 }));
       default:
         return null;
     }
   }
 
-  /* 6. Main Right-Pane Music Player Component */
+  /* Main Right-Pane Music Player Component (v21: Streamlined Cinema YouTube Player + Autoplay @H2ORemix88) */
   function RightPane({ React, visible = true, tvComponent, tvChannels }) {
     const h = React.createElement;
     const { useState, useEffect, useRef, useCallback, useMemo } = React;
 
-    const initialPrefs = useMemo(() => readPrefs(), []);
-
-    // Playlists (curated + optional pasted YT playlist)
-    const [customYtPlaylist, setCustomYtPlaylist] = useState(null);
-    const playlists = useMemo(() => {
-      const list = [...BUILTIN_PLAYLISTS];
-      if (customYtPlaylist) list.push(customYtPlaylist);
-      return list;
-    }, [customYtPlaylist]);
-
-    const [activePlaylistId, setActivePlaylistId] = useState(() => {
-      const exists = BUILTIN_PLAYLISTS.some((p) => p.id === initialPrefs.playlistId);
-      return exists ? initialPrefs.playlistId : BUILTIN_PLAYLISTS[0].id;
-    });
-    const activePlaylist = useMemo(
-      () => playlists.find((p) => p.id === activePlaylistId) || playlists[0],
-      [playlists, activePlaylistId]
-    );
-
-    const [trackIndex, setTrackIndex] = useState(() => {
-      const pl = BUILTIN_PLAYLISTS.find((p) => p.id === initialPrefs.playlistId) || BUILTIN_PLAYLISTS[0];
-      if (pl.type === "tracks" && pl.tracks.length > 0) {
-        return Math.min(initialPrefs.trackIndex, pl.tracks.length - 1);
-      }
-      return 0;
-    });
-
-    // Official Player API & UI state (STRICTLY synced from real YT.Player events)
+    // Official Player API & playback status
     const [apiStatus, setApiStatus] = useState("loading"); // "loading" | "ready" | "error"
     const [ytState, setYtState] = useState(-1);            // -1 unstarted, 0 ended, 1 playing, 2 paused, 3 buffering, 5 cued
     const [isOnline, setIsOnline] = useState(() => global.navigator?.onLine !== false);
     const [errorInfo, setErrorInfo] = useState(null);
-    const [autoplayNotice, setAutoplayNotice] = useState(false);
+    const [activeSource, setActiveSource] = useState({ mode: "h2o_channel", videoId: "", title: "H2O Remix (@H2ORemix88)" });
 
-    const [volume, setVolume] = useState(initialPrefs.volume);
-    const [muted, setMuted] = useState(initialPrefs.muted);
-    const [repeat, setRepeat] = useState(initialPrefs.repeat);
+    // Live @H2ORemix88 uploads feed (optional enrichment for bottom quick-pick cards)
+    const [h2oLiveFeed, setH2oLiveFeed] = useState([]);
 
-    const [currentTime, setCurrentTime] = useState(0);
-    const [duration, setDuration] = useState(0);
-    const [isScrubbing, setIsScrubbing] = useState(false);
-    const [scrubValue, setScrubValue] = useState(0);
-
-    // Search & Direct Results state (in-player, zero external navigation)
+    // Full-width expandable Search & Results state (zero redirects / zero new tabs)
     const [searchExpanded, setSearchExpanded] = useState(false);
     const [searchInput, setSearchInput] = useState("");
     const [searchLoading, setSearchLoading] = useState(false);
@@ -4900,28 +3922,16 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
     const [searchResults, setSearchResults] = useState([]);
     const [searchSource, setSearchSource] = useState("");
     const [searchError, setSearchError] = useState("");
-    const [searchPanelOpen, setSearchPanelOpen] = useState(false); // Stage overlay view for browsing results
-    const [bottomMode, setBottomMode] = useState("recommended");   // "recommended" | "search"
+    const [searchPanelOpen, setSearchPanelOpen] = useState(false);
 
-    // Voice Search state (Web Speech API vi-VN, explicit user trigger only)
+    // Voice Search state (Web Speech API vi-VN, explicit click only)
     const [voiceState, setVoiceState] = useState("idle"); // "idle" | "listening" | "captured" | "error" | "unsupported"
     const [voiceMessage, setVoiceMessage] = useState("");
     const voiceRecRef = useRef(null);
     const searchAbortRef = useRef(null);
     const searchInputRef = useRef(null);
 
-    const [nowMeta, setNowMeta] = useState(() => {
-      const t = activePlaylist.type === "tracks" ? activePlaylist.tracks[trackIndex] : null;
-      return {
-        videoId: t?.id || "",
-        title: t?.title || activePlaylist.name,
-        author: t?.author || "YouTube",
-        playlistPos: activePlaylist.type === "tracks" ? `${trackIndex + 1}/${activePlaylist.tracks.length}` : "",
-        fromSearch: false,
-      };
-    });
-
-    const [drawerOpen, setDrawerOpen] = useState(false);
+    // Existing VTV Go Live TV toggle
     const [tvOpen, setTvOpen] = useState(false);
     const [tvUrl, setTvUrl] = useState(() => (Array.isArray(tvChannels) && tvChannels[0]?.url) || "https://vtvgo.vn/xem-truc-tuyen-kenh-vtv1-1.html");
 
@@ -4929,241 +3939,144 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
     const playerRef = useRef(null);
     const readyRef = useRef(false);
     const mountedRef = useRef(true);
-    const actionLockRef = useRef(0);
-    const lastEndedStampRef = useRef(0);
-    const playingSearchTrackRef = useRef(null); // { videoId, title, author, index } when playing from search results
+    const autoMutedFallbackRef = useRef(false);
+    const autoplayTimerRef = useRef(null);
+    const stateRef = useRef({ visible, tvOpen, h2oLiveFeed, activeSource });
+    stateRef.current = { visible, tvOpen, h2oLiveFeed, activeSource };
 
-    const stateRef = useRef({
-      activePlaylist,
-      trackIndex,
-      repeat,
-      volume,
-      muted,
-      visible,
-      tvOpen,
-      isScrubbing,
-      searchResults,
-      userHasInteracted: false,
-    });
-    stateRef.current = {
-      ...stateRef.current,
-      activePlaylist,
-      trackIndex,
-      repeat,
-      volume,
-      muted,
-      visible,
-      tvOpen,
-      isScrubbing,
-      searchResults,
-    };
-
-    // Sync real metadata directly from official YouTube Player API
-    const syncMetadataFromPlayer = useCallback((p) => {
-      if (!p || !mountedRef.current) return;
-      try {
-        const vd = typeof p.getVideoData === "function" ? p.getVideoData() : null;
-        const st = stateRef.current;
-        const pl = st.activePlaylist;
-        const srTrack = playingSearchTrackRef.current;
-        const fallbackTrack = pl.type === "tracks" ? pl.tracks[st.trackIndex] : null;
-
-        const apiVid = vd?.video_id && YT_ID_RE.test(vd.video_id) ? vd.video_id : "";
-        const vid = apiVid || srTrack?.videoId || fallbackTrack?.id || "";
-
-        // Keep exact clean Vietnamese titles for curated recommended songs (Người Yêu Bỏ Lỡ, Khế Ước, etc.)
-        const matchedCurated = pl.type === "tracks" ? pl.tracks.find((t) => t.id === vid) : null;
-        let title = (vd?.title && vd.title.trim()) || "";
-        let author = (vd?.author && vd.author.trim()) || "";
-        if (matchedCurated && !srTrack) {
-          title = matchedCurated.title;
-          author = author || matchedCurated.author;
-        } else if (srTrack && srTrack.videoId === vid) {
-          title = title || srTrack.title;
-          author = author || srTrack.author || "YouTube";
-        } else {
-          title = title || fallbackTrack?.title || pl.name;
-          author = author || fallbackTrack?.author || "YouTube";
-        }
-
-        let playlistPos = "";
-        if (srTrack && srTrack.videoId === vid && st.searchResults.length > 0) {
-          playlistPos = `KQ ${srTrack.index + 1}/${st.searchResults.length}`;
-        } else if (pl.type === "tracks" && pl.tracks.length > 0) {
-          playlistPos = `${st.trackIndex + 1}/${pl.tracks.length}`;
-        } else if (pl.type === "yt_playlist" && typeof p.getPlaylist === "function") {
-          const arr = p.getPlaylist();
-          const idx = typeof p.getPlaylistIndex === "function" ? p.getPlaylistIndex() : 0;
-          if (Array.isArray(arr) && arr.length > 0 && idx >= 0) {
-            playlistPos = `${idx + 1}/${arr.length}`;
-          }
-        }
-
-        const isFromSearch = Boolean(srTrack && srTrack.videoId === vid);
-        setNowMeta((prev) =>
-          prev.videoId === vid &&
-          prev.title === title &&
-          prev.author === author &&
-          prev.playlistPos === playlistPos &&
-          prev.fromSearch === isFromSearch
-            ? prev
-            : { videoId: vid, title, author, playlistPos, fromSearch: isFromSearch }
-        );
-
-        const d = Number(p.getDuration?.()) || 0;
-        const t = Number(p.getCurrentTime?.()) || 0;
-        if (Number.isFinite(d) && d >= 0) setDuration(d);
-        if (!st.isScrubbing && Number.isFinite(t) && t >= 0) setCurrentTime(t);
-
-        const pMuted = typeof p.isMuted === "function" ? Boolean(p.isMuted()) : st.muted;
-        const pVol = typeof p.getVolume === "function" ? Number(p.getVolume()) : st.volume;
-        if (pMuted !== st.muted) setMuted(pMuted);
-        if (Number.isFinite(pVol) && Math.round(pVol) !== st.volume) setVolume(Math.round(pVol));
-      } catch {}
+    // Fetch latest @H2ORemix88 videos cleanly in background so bottom quick-picks stay fresh
+    useEffect(() => {
+      let alive = true;
+      const fetchFn = NATIVE_FETCH || global.fetch?.bind(global);
+      if (!fetchFn) return;
+      (async () => {
+        try {
+          const r = await fetchFn("/api/music-feed", { headers: { Accept: "application/json" } });
+          if (!r.ok) return;
+          const d = await r.json();
+          if (!alive || !Array.isArray(d?.videos)) return;
+          const clean = d.videos
+            .filter((v) => v && typeof v.videoId === "string" && YT_ID_RE.test(v.videoId))
+            .slice(0, 10)
+            .map((v) => ({
+              id: v.videoId,
+              title: String(v.title || "H2O Remix").trim(),
+              author: String(v.author || "H2O Remix").trim(),
+              startSeconds: 0,
+            }));
+          if (clean.length) setH2oLiveFeed(clean);
+        } catch {}
+      })();
+      return () => { alive = false; };
     }, []);
 
-    // Load or Cue media on the SINGLE existing YT.Player instance (never destroys/recreates iframe!)
-    const loadSourceIntoPlayer = useCallback((pl, idx, shouldPlay, overrideStartSeconds = null) => {
-      const p = playerRef.current;
-      if (!p || !readyRef.current) return;
-      playingSearchTrackRef.current = null;
-      setErrorInfo(null);
-      setAutoplayNotice(false);
-
-      try {
-        if (pl.type === "yt_playlist" && pl.playlistId) {
-          const startSec = Math.max(0, Number(overrideStartSeconds || 0));
-          setCurrentTime(startSec);
-          setDuration(0);
-          const opts = {
-            list: pl.playlistId,
-            listType: "playlist",
-            index: Math.max(0, idx),
-            startSeconds: startSec,
-          };
-          if (shouldPlay) p.loadPlaylist(opts);
-          else p.cuePlaylist(opts);
-          try { p.setLoop(stateRef.current.repeat === "all"); } catch {}
-        } else {
-          const tr = pl.tracks[idx] || pl.tracks[0];
-          if (!tr || !YT_ID_RE.test(tr.id)) return;
-          const startSec = overrideStartSeconds !== null ? Math.max(0, Number(overrideStartSeconds) || 0) : Math.max(0, Number(tr.startSeconds || 0));
-          setCurrentTime(startSec);
-          setDuration(0);
-          setNowMeta({
-            videoId: tr.id,
-            title: tr.title,
-            author: tr.author || "YouTube",
-            playlistPos: `${idx + 1}/${pl.tracks.length}`,
-            fromSearch: false,
-          });
-          const opts = { videoId: tr.id, startSeconds: startSec };
-          if (shouldPlay) p.loadVideoById(opts);
-          else p.cueVideoById(opts);
-        }
-      } catch {
-        setErrorInfo({ code: -1, message: "Không thể tải nội dung lên trình phát YouTube." });
+    // Combine featured cards (Người Yêu Bỏ Lỡ, Khế Ước) + latest @H2ORemix88 uploads cleanly
+    const quickPickCards = useMemo(() => {
+      const seen = new Set();
+      const out = [];
+      const base = [FEATURED_TRACKS[0], FEATURED_TRACKS[1], ...(h2oLiveFeed.length ? h2oLiveFeed : FEATURED_TRACKS.slice(2))];
+      for (const tr of base) {
+        if (!tr || !tr.id || seen.has(tr.id)) continue;
+        seen.add(tr.id);
+        out.push(tr);
+        if (out.length >= 10) break;
       }
+      return out;
+    }, [h2oLiveFeed]);
+
+    // Seamless silent unmute on first user gesture if strict browser forced muted autoplay
+    const armSilentFirstGestureUnmute = useCallback(() => {
+      if (!global.document) return;
+      const unlockSound = () => {
+        autoMutedFallbackRef.current = false;
+        const p = playerRef.current;
+        if (p && readyRef.current) {
+          try {
+            p.unMute();
+            p.setVolume(80);
+            const st = Number(p.getPlayerState?.());
+            if (st !== 1 && stateRef.current.visible && !stateRef.current.tvOpen) {
+              p.playVideo();
+            }
+          } catch {}
+        }
+        global.removeEventListener("pointerdown", unlockSound, true);
+        global.removeEventListener("touchstart", unlockSound, true);
+        global.removeEventListener("keydown", unlockSound, true);
+      };
+      global.addEventListener("pointerdown", unlockSound, { capture: true, passive: true, once: true });
+      global.addEventListener("touchstart", unlockSound, { capture: true, passive: true, once: true });
+      global.addEventListener("keydown", unlockSound, { capture: true, passive: true, once: true });
     }, []);
 
-    // Play a specific YouTube video from Search Results directly inside the SINGLE existing YT.Player
-    const playDirectVideo = useCallback((item, resultIdx = -1) => {
-      if (!item || !YT_ID_RE.test(item.videoId)) return;
-      stateRef.current.userHasInteracted = true;
+    // Trigger instant muted fallback ONLY when browser policy blocks unmuted autoplay (ZERO banners/prompts!)
+    const startAutoplayWithSilentFallback = useCallback((p) => {
+      if (!p || !readyRef.current || !stateRef.current.visible || stateRef.current.tvOpen) return;
+      try {
+        p.setVolume(80);
+        p.unMute();
+        p.playVideo();
+      } catch {}
+
+      if (autoplayTimerRef.current) global.clearTimeout(autoplayTimerRef.current);
+      autoplayTimerRef.current = global.setTimeout(() => {
+        if (!mountedRef.current || !playerRef.current || !readyRef.current) return;
+        if (!stateRef.current.visible || stateRef.current.tvOpen) return;
+        try {
+          const st = Number(playerRef.current.getPlayerState?.());
+          // Still unstarted/cued after 1.1s -> browser blocked unmuted autoplay -> start muted silently & unmute on first gesture
+          if (st === -1 || st === 5) {
+            autoMutedFallbackRef.current = true;
+            playerRef.current.mute();
+            playerRef.current.playVideo();
+            armSilentFirstGestureUnmute();
+          }
+        } catch {}
+      }, 1100);
+    }, [armSilentFirstGestureUnmute]);
+
+    // Load default @H2ORemix88 channel playlist into the single YT.Player and start playing immediately
+    const playH2OChannelPlaylist = useCallback(() => {
       setTvOpen(false);
-      setDrawerOpen(false);
       setSearchPanelOpen(false);
       setErrorInfo(null);
-      setAutoplayNotice(false);
-
-      const listLen = stateRef.current.searchResults.length;
-      const idx = resultIdx >= 0 ? resultIdx : stateRef.current.searchResults.findIndex((r) => r.videoId === item.videoId);
-      playingSearchTrackRef.current = {
-        videoId: item.videoId,
-        title: item.title || "Video YouTube",
-        author: item.author || "YouTube",
-        index: idx >= 0 ? idx : 0,
-      };
-
-      const startSec = Math.max(0, Number(item.startSeconds || 0));
-      setCurrentTime(startSec);
-      setDuration(0);
-      setNowMeta({
-        videoId: item.videoId,
-        title: item.title || "Video YouTube",
-        author: item.author || "YouTube",
-        playlistPos: idx >= 0 && listLen > 0 ? `KQ ${idx + 1}/${listLen}` : "YouTube",
-        fromSearch: true,
-      });
-
+      setActiveSource({ mode: "h2o_channel", videoId: "", title: "H2O Remix (@H2ORemix88)" });
       const p = playerRef.current;
       if (p && readyRef.current) {
         try {
-          p.loadVideoById({ videoId: item.videoId, startSeconds: startSec });
+          p.loadPlaylist({ list: H2O_PLAYLIST_ID, listType: "playlist", index: 0, startSeconds: 0 });
+          p.setLoop(true);
+          p.unMute();
+          p.setVolume(80);
+          p.playVideo();
+        } catch {
+          setErrorInfo({ code: -1, message: "Không thể tải danh sách phát kênh H2O Remix." });
+        }
+      }
+    }, []);
+
+    // Play any specific video directly inside the single existing YT.Player
+    const playDirectVideo = useCallback((item) => {
+      const vid = item?.videoId || item?.id || "";
+      if (!YT_ID_RE.test(vid)) return;
+      setTvOpen(false);
+      setSearchPanelOpen(false);
+      setErrorInfo(null);
+      const startSec = Math.max(0, Number(item.startSeconds || 0));
+      setActiveSource({ mode: "video", videoId: vid, title: item.title || "Video YouTube" });
+      const p = playerRef.current;
+      if (p && readyRef.current) {
+        try {
+          p.unMute();
+          p.setVolume(80);
+          p.loadVideoById({ videoId: vid, startSeconds: startSec });
         } catch {
           setErrorInfo({ code: -1, message: "Không thể phát video đã chọn trên trình phát YouTube." });
         }
       }
     }, []);
 
-    // Step track forward/backward (supports search results queue, curated lists, & native YT playlists)
-    const stepTrack = useCallback((delta, fromAutoEnd = false) => {
-      const now = Date.now();
-      if (!fromAutoEnd && now - actionLockRef.current < 240) return;
-      actionLockRef.current = now;
-
-      const st = stateRef.current;
-      const p = playerRef.current;
-      const wantPlay = fromAutoEnd || st.userHasInteracted;
-
-      // If currently playing from search results, step smoothly through search results!
-      if (playingSearchTrackRef.current && st.searchResults.length > 0) {
-        const len = st.searchResults.length;
-        let nextSr = playingSearchTrackRef.current.index + delta;
-        if (nextSr >= len) {
-          if (fromAutoEnd && st.repeat === "off") {
-            setYtState(0);
-            return;
-          }
-          nextSr = 0;
-        } else if (nextSr < 0) {
-          nextSr = len - 1;
-        }
-        playDirectVideo(st.searchResults[nextSr], nextSr);
-        return;
-      }
-
-      const pl = st.activePlaylist;
-      if (pl.type === "yt_playlist" && p && readyRef.current) {
-        setErrorInfo(null);
-        setAutoplayNotice(false);
-        try {
-          if (delta > 0) p.nextVideo();
-          else p.previousVideo();
-          if (wantPlay) p.playVideo();
-        } catch {}
-        return;
-      }
-
-      const len = pl.tracks.length;
-      if (!len) return;
-      let nextIdx = st.trackIndex + delta;
-      if (nextIdx >= len) {
-        if (fromAutoEnd && st.repeat === "off") {
-          setYtState(0);
-          return;
-        }
-        nextIdx = 0;
-      } else if (nextIdx < 0) {
-        nextIdx = len - 1;
-      }
-
-      setTrackIndex(nextIdx);
-      savePrefs({ playlistId: pl.id, trackIndex: nextIdx });
-      loadSourceIntoPlayer(pl, nextIdx, wantPlay, null);
-    }, [loadSourceIntoPlayer, playDirectVideo]);
-
-    // Initialize the SINGLE official YT.Player inside #omoda-mp-yt-slot
+    // Boot the SINGLE official YT.Player defaulting directly to @H2ORemix88 channel uploads playlist with autoplay: 1
     const bootPlayer = useCallback(async (forceRetryApi = false) => {
       if (!mountedRef.current || !mountSlotRef.current) return;
       setApiStatus("loading");
@@ -5184,29 +4097,20 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
         hostDiv.className = "omoda-mp-yt-inner";
         mountSlotRef.current.appendChild(hostDiv);
 
-        const st = stateRef.current;
-        const pl = st.activePlaylist;
-        const firstTrack = pl.type === "tracks" ? pl.tracks[st.trackIndex] || pl.tracks[0] : null;
         const validOrigin = getValidOrigin();
-
-        // STRICT OFFICIAL YOUTUBE PARAMETERS ONLY
         const playerVars = {
-          autoplay: 0,
-          controls: 1,
+          autoplay: 1,                  // Open webpage -> play @H2ORemix88 immediately, no prompt!
+          controls: 1,                  // Official YouTube player controls intact
           rel: 0,
           playsinline: 1,
           enablejsapi: 1,
+          loop: 1,
+          listType: "playlist",
+          list: H2O_PLAYLIST_ID,        // Official uploads playlist of https://www.youtube.com/@H2ORemix88
         };
         if (validOrigin) playerVars.origin = validOrigin;
-        if (firstTrack && Number(firstTrack.startSeconds) > 0) {
-          playerVars.start = Math.floor(firstTrack.startSeconds);
-        }
-        if (pl.type === "yt_playlist" && pl.playlistId) {
-          playerVars.listType = "playlist";
-          playerVars.list = pl.playlistId;
-        }
 
-        const config = {
+        playerRef.current = new YT.Player(hostDiv, {
           width: "100%",
           height: "100%",
           host: "https://www.youtube.com",
@@ -5228,16 +4132,8 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
                 }
               } catch {}
 
-              try {
-                p.setVolume(stateRef.current.volume);
-                if (stateRef.current.muted) p.mute();
-                else p.unMute();
-                if (stateRef.current.activePlaylist.type === "yt_playlist") {
-                  p.setLoop(stateRef.current.repeat === "all");
-                }
-              } catch {}
-
-              syncMetadataFromPlayer(p);
+              try { p.setLoop(true); } catch {}
+              startAutoplayWithSilentFallback(p);
             },
             onStateChange: (ev) => {
               if (!mountedRef.current) return;
@@ -5246,35 +4142,41 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
               setYtState(code);
 
               if (code === 1) {
-                stateRef.current.userHasInteracted = true;
                 setErrorInfo(null);
-                setAutoplayNotice(false);
-                syncMetadataFromPlayer(p);
-              } else if (code === 2 || code === 5) {
-                syncMetadataFromPlayer(p);
+                try {
+                  const vd = p.getVideoData?.();
+                  if (vd?.video_id && YT_ID_RE.test(vd.video_id)) {
+                    setActiveSource((prev) => ({
+                      ...prev,
+                      videoId: vd.video_id,
+                      title: (vd.title && vd.title.trim()) || prev.title,
+                    }));
+                  }
+                } catch {}
               } else if (code === 0) {
-                const now = Date.now();
-                if (now - lastEndedStampRef.current < 1400) return;
-                lastEndedStampRef.current = now;
-
-                const curSt = stateRef.current;
-                if (curSt.repeat === "one") {
-                  try {
-                    p.seekTo(0, true);
-                    p.playVideo();
-                  } catch {}
-                  return;
-                }
-                if (playingSearchTrackRef.current || curSt.activePlaylist.type === "tracks") {
-                  stepTrack(1, true);
-                } else if (curSt.activePlaylist.type === "yt_playlist" && curSt.repeat === "all") {
-                  try { p.playVideoAt?.(0); } catch {}
-                }
+                // Playlist/video ended -> keep @H2ORemix88 flowing continuously
+                try {
+                  if (stateRef.current.activeSource.mode === "h2o_channel") {
+                    p.playVideoAt?.(0);
+                  } else {
+                    p.loadPlaylist({ list: H2O_PLAYLIST_ID, listType: "playlist", index: 0, startSeconds: 0 });
+                    setActiveSource({ mode: "h2o_channel", videoId: "", title: "H2O Remix (@H2ORemix88)" });
+                  }
+                } catch {}
               }
             },
-            onAutoplayBlocked: () => {
+            onAutoplayBlocked: (ev) => {
               if (!mountedRef.current) return;
-              setAutoplayNotice(true);
+              // Silently start muted so playback begins immediately with ZERO popup/prompt, and unmute on first touch
+              const p = ev?.target || playerRef.current;
+              if (p) {
+                try {
+                  autoMutedFallbackRef.current = true;
+                  p.mute();
+                  p.playVideo();
+                  armSilentFirstGestureUnmute();
+                } catch {}
+              }
             },
             onError: (ev) => {
               if (!mountedRef.current) return;
@@ -5283,30 +4185,22 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
               setYtState(-1);
             },
           },
-        };
-
-        if (firstTrack && YT_ID_RE.test(firstTrack.id)) {
-          config.videoId = firstTrack.id;
-        }
-
-        playerRef.current = new YT.Player(hostDiv, config);
+        });
       } catch (err) {
         if (!mountedRef.current) return;
         setApiStatus("error");
-        setErrorInfo({
-          code: -1,
-          message: err?.message || "Không thể khởi tạo trình phát YouTube IFrame API.",
-        });
+        setErrorInfo({ code: -1, message: err?.message || "Không thể khởi tạo trình phát YouTube." });
       }
-    }, [stepTrack, syncMetadataFromPlayer]);
+    }, [armSilentFirstGestureUnmute, startAutoplayWithSilentFallback]);
 
-    // Mount once & tear down cleanly on unmount
+    // Mount once & clean up cleanly on unmount
     useEffect(() => {
       mountedRef.current = true;
       void bootPlayer(false);
       return () => {
         mountedRef.current = false;
         readyRef.current = false;
+        if (autoplayTimerRef.current) global.clearTimeout(autoplayTimerRef.current);
         try { searchAbortRef.current?.abort(); } catch {}
         try { voiceRecRef.current?.abort(); } catch {}
         if (playerRef.current) {
@@ -5316,31 +4210,13 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
       };
     }, [bootPlayer]);
 
-    // Lightweight 500ms progress sync ONLY when actively PLAYING and visible
-    useEffect(() => {
-      if (ytState !== 1 || !visible || tvOpen || !readyRef.current) return;
-      const id = global.setInterval(() => {
-        const p = playerRef.current;
-        if (!p || !readyRef.current || stateRef.current.isScrubbing) return;
-        try {
-          const t = Number(p.getCurrentTime?.()) || 0;
-          const d = Number(p.getDuration?.()) || 0;
-          if (Number.isFinite(t) && t >= 0) setCurrentTime(t);
-          if (Number.isFinite(d) && d >= 0) setDuration(d);
-        } catch {}
-      }, 500);
-      return () => global.clearInterval(id);
-    }, [ytState, visible, tvOpen]);
-
-    // Policy-compliant visibility pause when hidden or TV opens
+    // Pause cleanly when pane/tab is hidden or TV view opens
     useEffect(() => {
       const pauseIfPlaying = () => {
         const p = playerRef.current;
         if (!p || !readyRef.current) return;
         try {
-          if (Number(p.getPlayerState?.()) === 1) {
-            p.pauseVideo();
-          }
+          if (Number(p.getPlayerState?.()) === 1) p.pauseVideo();
         } catch {}
       };
       if (!visible || tvOpen) pauseIfPlaying();
@@ -5351,21 +4227,12 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
       return () => global.document?.removeEventListener?.("visibilitychange", onVisChange);
     }, [visible, tvOpen]);
 
-    // Online / Offline Resilience
+    // Online / Offline resilience
     useEffect(() => {
-      const onOff = () => {
-        setIsOnline(false);
-        try {
-          if (playerRef.current && readyRef.current && Number(playerRef.current.getPlayerState?.()) === 1) {
-            playerRef.current.pauseVideo();
-          }
-        } catch {}
-      };
+      const onOff = () => setIsOnline(false);
       const onOn = () => {
         setIsOnline(true);
-        if (!readyRef.current && apiStatus === "error") {
-          void bootPlayer(true);
-        }
+        if (!readyRef.current && apiStatus === "error") void bootPlayer(true);
       };
       global.addEventListener?.("offline", onOff);
       global.addEventListener?.("online", onOn);
@@ -5375,12 +4242,11 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
       };
     }, [apiStatus, bootPlayer]);
 
-    /* --- Direct In-Player YouTube Search Execution --- */
+    /* --- Direct In-Player YouTube Search --- */
     const runSearch = useCallback(async (rawText) => {
       const text = String(rawText ?? searchInput).trim();
       if (!text) return;
 
-      // Clear any voice review prompt once user triggers search
       if (voiceState === "captured") {
         setVoiceState("idle");
         setVoiceMessage("");
@@ -5388,42 +4254,32 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
 
       const parsed = parseYouTubeInput(text);
 
-      // Direct YouTube Playlist URL -> load directly into single YT.Player
       if (parsed.kind === "playlist") {
-        stateRef.current.userHasInteracted = true;
         setTvOpen(false);
         setSearchPanelOpen(false);
-        const dynamicPl = {
-          id: "yt-custom-list",
-          name: "Playlist đã dán",
-          type: "yt_playlist",
-          playlistId: parsed.playlistId,
-          tracks: [],
-        };
-        setCustomYtPlaylist(dynamicPl);
-        setActivePlaylistId(dynamicPl.id);
-        setTrackIndex(0);
-        setBottomMode("recommended");
-        loadSourceIntoPlayer(dynamicPl, 0, true, 0);
-        setNowMeta({ videoId: "", title: "Playlist YouTube", author: parsed.playlistId, playlistPos: "", fromSearch: false });
+        setErrorInfo(null);
+        setActiveSource({ mode: "playlist", videoId: "", title: "Playlist YouTube" });
+        const p = playerRef.current;
+        if (p && readyRef.current) {
+          try {
+            p.unMute();
+            p.setVolume(80);
+            p.loadPlaylist({ list: parsed.playlistId, listType: "playlist", index: 0, startSeconds: 0 });
+            p.setLoop(true);
+          } catch {}
+        }
         return;
       }
 
-      // Direct YouTube Video URL / ID -> play immediately in single YT.Player
       if (parsed.kind === "video" || parsed.kind === "video_in_playlist") {
-        playDirectVideo(
-          {
-            videoId: parsed.videoId,
-            title: "Video YouTube · " + parsed.videoId,
-            author: "YouTube",
-            startSeconds: parsed.startSeconds || 0,
-          },
-          -1
-        );
+        playDirectVideo({
+          videoId: parsed.videoId,
+          title: "Video YouTube · " + parsed.videoId,
+          startSeconds: parsed.startSeconds || 0,
+        });
         return;
       }
 
-      // Keyword Search -> query YouTube directly & render inside right Music Player (NEVER opens new tab!)
       if (searchAbortRef.current) {
         try { searchAbortRef.current.abort(); } catch {}
       }
@@ -5431,7 +4287,6 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
       searchAbortRef.current = ac;
 
       setTvOpen(false);
-      setDrawerOpen(false);
       setSearchExpanded(true);
       setSearchQuery(text);
       setSearchLoading(true);
@@ -5439,23 +4294,18 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
       setSearchPanelOpen(true);
 
       try {
-        const res = await searchYouTubeDirect(text, ac.signal);
+        const res = await searchYouTubeDirect(text, ac.signal, stateRef.current.h2oLiveFeed);
         if (!mountedRef.current || ac.signal.aborted) return;
         setSearchResults(res.videos);
         setSearchSource(res.source);
         setSearchError(res.error);
-        if (res.videos.length > 0) {
-          setBottomMode("search");
-        }
       } catch (err) {
         if (!mountedRef.current || (err && err.name === "AbortError")) return;
         setSearchError("Không thể thực hiện tìm kiếm lúc này. Vui lòng thử lại.");
       } finally {
-        if (mountedRef.current && !ac.signal.aborted) {
-          setSearchLoading(false);
-        }
+        if (mountedRef.current && !ac.signal.aborted) setSearchLoading(false);
       }
-    }, [loadSourceIntoPlayer, playDirectVideo, searchInput, voiceState]);
+    }, [playDirectVideo, searchInput, voiceState]);
 
     const handleSearchFormSubmit = useCallback((ev) => {
       ev.preventDefault();
@@ -5497,19 +4347,17 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
     }, []);
 
     const handleVoiceButtonClick = useCallback(() => {
-      // Stop if currently listening
       if (voiceState === "listening") {
         stopVoiceRecognition();
         return;
       }
-
       setSearchExpanded(true);
       setTvOpen(false);
 
       const SpeechCtor = getSpeechRecognitionCtor();
       if (!SpeechCtor) {
         setVoiceState("unsupported");
-        setVoiceMessage("Trình duyệt hiện tại chưa hỗ trợ nhận diện giọng nói (Web Speech API). Bạn hãy nhập tên bài hát trực tiếp vào thanh tìm kiếm.");
+        setVoiceMessage("Trình duyệt hiện tại chưa hỗ trợ nhận diện giọng nói (Web Speech API). Bạn hãy nhập tên bài hát trực tiếp.");
         global.setTimeout(() => searchInputRef.current?.focus?.(), 40);
         return;
       }
@@ -5559,7 +4407,7 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
             setVoiceMessage("Không tìm thấy micro khả dụng trên thiết bị này.");
           } else if (errCode !== "aborted") {
             setVoiceState("error");
-            setVoiceMessage("Nhận diện giọng nói bị gián đoạn (" + (errCode || "lỗi kết nối") + "). Bạn có thể nhập trực tiếp.");
+            setVoiceMessage("Nhận diện giọng nói bị gián đoạn (" + (errCode || "lỗi kết nối") + ").");
           } else {
             setVoiceState("idle");
             setVoiceMessage("");
@@ -5581,143 +4429,23 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
         rec.start();
       } catch {
         setVoiceState("error");
-        setVoiceMessage("Không thể khởi động nhận diện giọng nói trên thiết bị này. Vui lòng nhập từ khóa tìm kiếm.");
+        setVoiceMessage("Không thể khởi động nhận diện giọng nói trên thiết bị này.");
       }
     }, [stopVoiceRecognition, voiceState]);
 
-    /* --- Official Player Control Actions --- */
-    const handlePlayPause = useCallback(() => {
-      const now = Date.now();
-      if (now - actionLockRef.current < 220) return;
-      actionLockRef.current = now;
-      stateRef.current.userHasInteracted = true;
-      setAutoplayNotice(false);
-
-      if (!isOnline) {
-        setErrorInfo({ code: -1, message: "Đang mất kết nối Internet. Vui lòng kiểm tra mạng." });
-        return;
-      }
-      const p = playerRef.current;
-      if (!p || !readyRef.current) {
-        void bootPlayer(true);
-        return;
-      }
-      try {
-        const st = Number(p.getPlayerState?.());
-        if (st === 1) {
-          p.pauseVideo();
-        } else {
-          setErrorInfo(null);
-          p.playVideo();
-        }
-      } catch {}
-    }, [bootPlayer, isOnline]);
-
-    const handleVolumeChange = useCallback((ev) => {
-      const val = Math.max(0, Math.min(100, Math.round(Number(ev.target.value) || 0)));
-      setVolume(val);
-      const nextMuted = val === 0;
-      setMuted(nextMuted);
-      savePrefs({ volume: val, muted: nextMuted });
-      const p = playerRef.current;
-      if (p && readyRef.current) {
-        try {
-          p.setVolume(val);
-          if (nextMuted) p.mute();
-          else p.unMute();
-        } catch {}
-      }
-    }, []);
-
-    const handleToggleMute = useCallback(() => {
-      const nextMuted = !muted;
-      setMuted(nextMuted);
-      savePrefs({ muted: nextMuted });
-      const p = playerRef.current;
-      if (p && readyRef.current) {
-        try {
-          if (nextMuted) p.mute();
-          else {
-            p.unMute();
-            if (volume === 0) {
-              setVolume(50);
-              p.setVolume(50);
-              savePrefs({ volume: 50, muted: false });
-            }
-          }
-        } catch {}
-      }
-    }, [muted, volume]);
-
-    const handleCycleRepeat = useCallback(() => {
-      const order = ["off", "all", "one"];
-      const next = order[(order.indexOf(repeat) + 1) % order.length];
-      setRepeat(next);
-      savePrefs({ repeat: next });
-      if (activePlaylist.type === "yt_playlist" && playerRef.current && readyRef.current) {
-        try { playerRef.current.setLoop(next === "all"); } catch {}
-      }
-    }, [repeat, activePlaylist]);
-
-    const handleScrubStart = () => {
-      setIsScrubbing(true);
-      setScrubValue(currentTime);
-    };
-
-    const handleScrubInput = (ev) => {
-      const v = Number(ev.target.value) || 0;
-      setScrubValue(v);
-      setCurrentTime(v);
-    };
-
-    const handleScrubCommit = (ev) => {
-      const v = Number(ev.target.value) || 0;
-      setIsScrubbing(false);
-      setCurrentTime(v);
-      if (playerRef.current && readyRef.current && duration > 0) {
-        try { playerRef.current.seekTo(v, true); } catch {}
-      }
-    };
-
-    const handleSelectPlaylist = useCallback((pl) => {
-      stateRef.current.userHasInteracted = true;
-      setActivePlaylistId(pl.id);
-      setTrackIndex(0);
-      setBottomMode("recommended");
-      setSearchPanelOpen(false);
-      setTvOpen(false);
-      savePrefs({ playlistId: pl.id, trackIndex: 0 });
-      loadSourceIntoPlayer(pl, 0, true, null);
-    }, [loadSourceIntoPlayer]);
-
-    const handlePickRecommendedTrack = useCallback((idx) => {
-      stateRef.current.userHasInteracted = true;
-      setTrackIndex(idx);
-      setDrawerOpen(false);
-      setSearchPanelOpen(false);
-      setTvOpen(false);
-      savePrefs({ playlistId: activePlaylist.id, trackIndex: idx });
-      loadSourceIntoPlayer(activePlaylist, idx, true, null);
-    }, [activePlaylist, loadSourceIntoPlayer]);
-
     const handleRetry = useCallback(() => {
-      stateRef.current.userHasInteracted = true;
       setErrorInfo(null);
-      setAutoplayNotice(false);
       if (!readyRef.current || apiStatus === "error") {
         void bootPlayer(true);
-      } else if (playingSearchTrackRef.current) {
-        playDirectVideo(playingSearchTrackRef.current, playingSearchTrackRef.current.index);
+      } else if (activeSource.mode === "video" && activeSource.videoId) {
+        playDirectVideo(activeSource);
       } else {
-        loadSourceIntoPlayer(activePlaylist, trackIndex, true, currentTime > 2 ? Math.floor(currentTime) : null);
+        playH2OChannelPlaylist();
       }
-    }, [activePlaylist, apiStatus, bootPlayer, currentTime, loadSourceIntoPlayer, playDirectVideo, trackIndex]);
+    }, [activeSource, apiStatus, bootPlayer, playDirectVideo, playH2OChannelPlaylist]);
 
-    /* --- Derived Display Labels --- */
     const isPlaying = ytState === 1;
     const isBuffering = ytState === 3;
-    const isLiveStream = duration === 0 && isPlaying;
-
     const statusBadge = !isOnline
       ? { cls: "is-offline", label: "Mất mạng" }
       : errorInfo
@@ -5727,29 +4455,11 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
           : isBuffering
             ? { cls: "is-loading", label: "Đang đệm…" }
             : isPlaying
-              ? { cls: "is-playing", label: "Đang phát" }
-              : ytState === 2
-                ? { cls: "is-paused", label: "Tạm dừng" }
-                : { cls: "is-ready", label: "Đã kết nối" };
-
-    const repeatMeta =
-      repeat === "one"
-        ? { label: "Lặp 1 bài", short: "1", active: true }
-        : repeat === "all"
-          ? { label: "Lặp danh sách", short: "∞", active: true }
-          : { label: "Không lặp", short: "", active: false };
-
-    const progressVal = isScrubbing ? scrubValue : currentTime;
-    const progressPct = duration > 0 ? Math.min(100, Math.max(0, (progressVal / duration) * 100)) : 0;
-    const watchHref = nowMeta.videoId
-      ? `https://www.youtube.com/watch?v=${nowMeta.videoId}`
-      : activePlaylist.type === "yt_playlist" && activePlaylist.playlistId
-        ? `https://www.youtube.com/playlist?list=${encodeURIComponent(activePlaylist.playlistId)}`
-        : "https://www.youtube.com/";
+              ? { cls: "is-playing", label: "H2O Remix" }
+              : { cls: "is-ready", label: "H2O Remix" };
 
     const TvViewComp = tvComponent;
     const showVoiceBanner = voiceState !== "idle" && Boolean(voiceMessage);
-    const hasSearchResults = searchResults.length > 0;
     const sourceTag =
       searchSource === "youtube-data-api-v3" || searchSource === "youtube-data-api-v3-cache"
         ? "YouTube Data API v3"
@@ -5763,10 +4473,10 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
         className: "omoda-mp-shell",
         "data-testid": "media-player",
         "data-mp-state": statusBadge.cls,
-        "aria-label": "Trình phát nhạc YouTube",
+        "aria-label": "Trình phát nhạc YouTube H2O Remix",
       },
 
-      /* ZONE 1: CLEAN AUTOMOTIVE SEARCH HEADER (TV + MAGNIFYING GLASS + MIC + FULL-WIDTH EXPANDING SEARCH) */
+      /* ZONE 1: CLEAN TOP BAR (TV + MAGNIFYING GLASS + MIC + FULL-WIDTH EXPANDING SEARCH) */
       h(
         "header",
         { className: "omoda-mp-header" + (searchExpanded ? " is-search-open" : "") },
@@ -5827,7 +4537,6 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
           )
         ),
 
-        /* Expandable Full-Width Search Slot */
         h(
           "div",
           { className: "omoda-mp-search-slot" + (searchExpanded ? " is-expanded" : "") },
@@ -5909,47 +4618,23 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
         )
       ),
 
-      /* Voice Status / Review Bar (shows while listening, after capture for editing, or if unsupported) */
+      /* Voice Status / Review Bar (shows ONLY while listening, reviewing speech, or unsupported) */
       showVoiceBanner &&
         h(
           "div",
-          {
-            className: "omoda-mp-voice-bar is-" + voiceState,
-            "data-testid": "mp-voice-status",
-            role: "status",
-          },
+          { className: "omoda-mp-voice-bar is-" + voiceState, "data-testid": "mp-voice-status", role: "status" },
           voiceState === "listening" &&
-            h(
-              "span",
-              { className: "omoda-mp-voice-waves is-inline", "aria-hidden": "true" },
-              h("i", null),
-              h("i", null),
-              h("i", null),
-              h("i", null)
-            ),
+            h("span", { className: "omoda-mp-voice-waves is-inline", "aria-hidden": "true" }, h("i", null), h("i", null), h("i", null), h("i", null)),
           h("span", { className: "omoda-mp-voice-msg" }, voiceMessage),
           voiceState === "captured" &&
             searchInput.trim() &&
             h(
               "button",
-              {
-                type: "button",
-                className: "omoda-mp-voice-go",
-                "data-testid": "mp-voice-search-now",
-                onClick: () => void runSearch(searchInput),
-              },
+              { type: "button", className: "omoda-mp-voice-go", "data-testid": "mp-voice-search-now", onClick: () => void runSearch(searchInput) },
               "Tìm ngay"
             ),
           voiceState === "listening" &&
-            h(
-              "button",
-              {
-                type: "button",
-                className: "omoda-mp-voice-stop",
-                onClick: stopVoiceRecognition,
-              },
-              "Dừng"
-            ),
+            h("button", { type: "button", className: "omoda-mp-voice-stop", onClick: stopVoiceRecognition }, "Dừng"),
           h(
             "button",
             {
@@ -5966,7 +4651,7 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
           )
         ),
 
-      /* ZONE 2: CENTER OFFICIAL YOUTUBE VIDEO STAGE + INTEGRATED SEARCH RESULTS VIEW */
+      /* ZONE 2: EXPANDED CINEMA YOUTUBE PLAYER STAGE (DEFAULT @H2ORemix88 AUTOPLAY) */
       h(
         "div",
         { className: "omoda-mp-stage" },
@@ -5977,17 +4662,12 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
           "data-testid": "yt-host",
         }),
 
-        /* Integrated In-Player Search Results Panel (Zero External Redirects!) */
+        /* Integrated In-Player Search Results Panel */
         searchPanelOpen &&
           !tvOpen &&
           h(
             "div",
-            {
-              className: "omoda-mp-search-panel",
-              "data-testid": "mp-search-results-panel",
-              role: "region",
-              "aria-label": "Kết quả tìm kiếm YouTube",
-            },
+            { className: "omoda-mp-search-panel", "data-testid": "mp-search-results-panel", role: "region", "aria-label": "Kết quả tìm kiếm YouTube" },
             h(
               "div",
               { className: "omoda-mp-sp-head" },
@@ -5995,33 +4675,14 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
                 "div",
                 { className: "omoda-mp-sp-title-wrap" },
                 h("strong", { className: "omoda-mp-sp-title" }, searchQuery ? `Kết quả: “${searchQuery}”` : "Kết quả tìm kiếm"),
-                !searchLoading &&
-                  searchResults.length > 0 &&
-                  h("span", { className: "omoda-mp-sp-badge" }, `${searchResults.length} video · ${sourceTag}`)
+                !searchLoading && searchResults.length > 0 && h("span", { className: "omoda-mp-sp-badge" }, `${searchResults.length} video · ${sourceTag}`)
               ),
               h(
                 "div",
                 { className: "omoda-mp-sp-actions" },
                 h(
                   "button",
-                  {
-                    type: "button",
-                    className: "omoda-mp-sp-switch",
-                    onClick: () => {
-                      setBottomMode("recommended");
-                      setSearchPanelOpen(false);
-                    },
-                  },
-                  "Đề xuất"
-                ),
-                h(
-                  "button",
-                  {
-                    type: "button",
-                    className: "omoda-mp-sp-close",
-                    "data-testid": "mp-search-panel-close",
-                    onClick: () => setSearchPanelOpen(false),
-                  },
+                  { type: "button", className: "omoda-mp-sp-close", "data-testid": "mp-search-panel-close", onClick: () => setSearchPanelOpen(false) },
                   "Quay lại Video"
                 )
               )
@@ -6030,23 +4691,13 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
               ? h(
                   "div",
                   { className: "omoda-mp-sp-loading", "data-testid": "mp-search-loading" },
-                  h(
-                    "div",
-                    { className: "omoda-mp-sp-loading-head" },
-                    h("span", { className: "omoda-mp-spin-md", "aria-hidden": "true" }),
-                    h("span", null, `Đang tìm kiếm “${searchQuery}” trên YouTube…`)
-                  ),
+                  h("div", { className: "omoda-mp-sp-loading-head" }, h("span", { className: "omoda-mp-spin-md", "aria-hidden": "true" }), h("span", null, `Đang tìm kiếm “${searchQuery}” trên YouTube…`)),
                   [0, 1, 2].map((k) =>
                     h(
                       "div",
                       { key: k, className: "omoda-mp-skeleton-row", "aria-hidden": "true" },
                       h("div", { className: "omoda-mp-sk-thumb" }),
-                      h(
-                        "div",
-                        { className: "omoda-mp-sk-lines" },
-                        h("div", { className: "omoda-mp-sk-line is-long" }),
-                        h("div", { className: "omoda-mp-sk-line is-short" })
-                      )
+                      h("div", { className: "omoda-mp-sk-lines" }, h("div", { className: "omoda-mp-sk-line is-long" }), h("div", { className: "omoda-mp-sk-line is-short" }))
                     )
                   )
                 )
@@ -6057,26 +4708,18 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
                     h("p", null, searchError),
                     h(
                       "button",
-                      {
-                        type: "button",
-                        className: "omoda-mp-fault-btn is-primary",
-                        onClick: () => void runSearch(searchQuery || searchInput),
-                      },
+                      { type: "button", className: "omoda-mp-fault-btn is-primary", onClick: () => void runSearch(searchQuery || searchInput) },
                       h(Icon, { React, name: "retry", size: 14 }),
                       "Thử lại"
                     )
                   )
                 : searchResults.length === 0
-                  ? h(
-                      "div",
-                      { className: "omoda-mp-sp-empty" },
-                      h("p", null, `Không tìm thấy video phù hợp với “${searchQuery}”. Thử từ khóa khác nhé.`)
-                    )
+                  ? h("div", { className: "omoda-mp-sp-empty" }, h("p", null, `Không tìm thấy video phù hợp với “${searchQuery}”.`))
                   : h(
                       "div",
                       { className: "omoda-mp-sp-list" },
                       searchResults.map((item, idx) => {
-                        const isActiveVid = nowMeta.videoId === item.videoId;
+                        const isActiveVid = activeSource.videoId === item.videoId;
                         return h(
                           "div",
                           {
@@ -6084,27 +4727,20 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
                             className: "omoda-mp-sr-card" + (isActiveVid ? " is-active" : ""),
                             "data-testid": "mp-search-result-item",
                             "data-video-id": item.videoId,
-                            onClick: () => playDirectVideo(item, idx),
+                            onClick: () => playDirectVideo(item),
                             role: "button",
                             tabIndex: 0,
                             onKeyDown: (ev) => {
                               if (ev.key === "Enter" || ev.key === " ") {
                                 ev.preventDefault();
-                                playDirectVideo(item, idx);
+                                playDirectVideo(item);
                               }
                             },
                           },
                           h(
                             "div",
                             { className: "omoda-mp-sr-thumb-wrap" },
-                            h("img", {
-                              src: item.thumbnail || thumbUrl(item.videoId),
-                              alt: "",
-                              className: "omoda-mp-sr-thumb",
-                              width: 84,
-                              height: 48,
-                              loading: "lazy",
-                            }),
+                            h("img", { src: item.thumbnail || thumbUrl(item.videoId), alt: "", className: "omoda-mp-sr-thumb", width: 84, height: 48, loading: "lazy" }),
                             item.duration && h("span", { className: "omoda-mp-sr-dur" }, item.duration)
                           ),
                           h(
@@ -6121,10 +4757,9 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
                               "data-testid": "mp-result-play",
                               onClick: (ev) => {
                                 ev.stopPropagation();
-                                playDirectVideo(item, idx);
+                                playDirectVideo(item);
                               },
                               title: "Phát trực tiếp trong trình phát",
-                              "aria-label": "Phát " + item.title,
                             },
                             h(Icon, { React, name: "play", size: 14 }),
                             h("span", null, isActiveVid ? "Đang phát" : "Phát")
@@ -6132,49 +4767,6 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
                         );
                       })
                     )
-          ),
-
-        /* In-Pane Full Playlist Drawer */
-        drawerOpen &&
-          !tvOpen &&
-          h(
-            "div",
-            { className: "omoda-mp-drawer", role: "dialog", "aria-label": "Danh sách bài hát" },
-            h(
-              "div",
-              { className: "omoda-mp-drawer-head" },
-              h("strong", null, activePlaylist.name),
-              h("button", { type: "button", className: "omoda-mp-drawer-close", onClick: () => setDrawerOpen(false) }, "Đóng")
-            ),
-            activePlaylist.type === "tracks"
-              ? h(
-                  "div",
-                  { className: "omoda-mp-drawer-list" },
-                  activePlaylist.tracks.map((tr, idx) =>
-                    h(
-                      "button",
-                      {
-                        key: tr.id + "-" + idx,
-                        type: "button",
-                        className: "omoda-mp-drawer-item" + (idx === trackIndex && !nowMeta.fromSearch ? " is-active" : ""),
-                        onClick: () => handlePickRecommendedTrack(idx),
-                      },
-                      h("img", { src: thumbUrl(tr.id), alt: "", width: 48, height: 32, loading: "lazy" }),
-                      h(
-                        "div",
-                        { className: "omoda-mp-drawer-meta" },
-                        h("b", null, tr.title),
-                        h("small", null, tr.author)
-                      ),
-                      h("span", { className: "omoda-mp-drawer-idx" }, idx === trackIndex && !nowMeta.fromSearch ? "Đang chọn" : `#${idx + 1}`)
-                    )
-                  )
-                )
-              : h(
-                  "p",
-                  { className: "omoda-mp-drawer-note" },
-                  "Đang sử dụng danh sách phát trực tiếp từ YouTube. Dùng nút Bài trước / Bài tiếp hoặc danh sách tích hợp ngay trong trình phát YouTube."
-                )
           ),
 
         /* Existing VTV Go Live TV View preserved seamlessly */
@@ -6192,7 +4784,7 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
           )
       ),
 
-      /* Non-Obscuring Error / Offline Recovery Strip (strictly BELOW video stage — never covers YouTube iframe!) */
+      /* Minimal Non-Obscuring Fault Bar (ONLY if offline or YouTube reports error; zero autoplay prompt!) */
       (!isOnline || errorInfo) &&
         !tvOpen &&
         !searchPanelOpen &&
@@ -6200,16 +4792,12 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
           "div",
           { className: "omoda-mp-fault-bar", role: "alert", "data-testid": "player-error" },
           h("span", { className: "omoda-mp-fault-icon" }, h(Icon, { React, name: "alert", size: 15 })),
-          h(
-            "span",
-            { className: "omoda-mp-fault-msg" },
-            !isOnline ? "Mất kết nối Internet. Đang chờ mạng trở lại." : errorInfo.message
-          ),
+          h("span", { className: "omoda-mp-fault-msg" }, !isOnline ? "Mất kết nối Internet." : errorInfo.message),
           h(
             "div",
             { className: "omoda-mp-fault-actions" },
             (errorInfo?.code === 101 || errorInfo?.code === 150) &&
-              nowMeta.title &&
+              activeSource.title &&
               h(
                 "button",
                 {
@@ -6217,8 +4805,8 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
                   className: "omoda-mp-fault-btn is-primary",
                   "data-testid": "mp-error-find-alt",
                   onClick: () => {
-                    setSearchInput(nowMeta.title);
-                    void runSearch(nowMeta.title);
+                    setSearchInput(activeSource.title);
+                    void runSearch(activeSource.title);
                   },
                 },
                 h(Icon, { React, name: "search", size: 13 }),
@@ -6226,362 +4814,113 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
               ),
             h(
               "button",
-              {
-                type: "button",
-                className: "omoda-mp-fault-btn" + (errorInfo?.code === 101 || errorInfo?.code === 150 ? "" : " is-primary"),
-                "data-testid": "mp-btn-retry",
-                onClick: handleRetry,
-              },
+              { type: "button", className: "omoda-mp-fault-btn", "data-testid": "mp-btn-retry", onClick: handleRetry },
               h(Icon, { React, name: "retry", size: 13 }),
               "Thử lại"
             ),
             h(
               "button",
-              { type: "button", className: "omoda-mp-fault-btn", "data-testid": "error-next", onClick: () => stepTrack(1, false) },
+              { type: "button", className: "omoda-mp-fault-btn", onClick: playH2OChannelPlaylist },
               h(Icon, { React, name: "next", size: 13 }),
-              "Bài tiếp"
+              "H2O Remix"
             ),
             h(
               "button",
-              {
-                type: "button",
-                className: "omoda-mp-voice-dismiss",
-                onClick: () => setErrorInfo(null),
-                "aria-label": "Đóng thông báo lỗi",
-              },
+              { type: "button", className: "omoda-mp-voice-dismiss", onClick: () => setErrorInfo(null), "aria-label": "Đóng" },
               h(Icon, { React, name: "close", size: 12 })
             )
           )
         ),
 
-      /* Autoplay Policy Notice (below video — never covers YouTube player) */
-      autoplayNotice &&
-        h(
-          "div",
-          { className: "omoda-mp-autoplay-bar", role: "status" },
-          h("span", null, "Trình duyệt yêu cầu chạm để bắt đầu phát âm thanh."),
-          h("button", { type: "button", className: "omoda-mp-autoplay-btn", onClick: handlePlayPause }, "Phát ngay")
-        ),
-
-      /* ZONE 3: NOW PLAYING + INTERACTIVE SEEK BAR + AUTOMOTIVE TOUCH CONTROLS */
-      h(
-        "div",
-        { className: "omoda-mp-now-bar" },
-        h(
-          "div",
-          { className: "omoda-mp-track-info" },
-          nowMeta.videoId &&
-            h("img", {
-              src: thumbUrl(nowMeta.videoId),
-              alt: "",
-              className: "omoda-mp-thumb",
-              width: 38,
-              height: 26,
-              decoding: "async",
-            }),
-          h(
-            "div",
-            { className: "omoda-mp-track-text" },
-            h("h3", { className: "omoda-mp-track-title", "data-testid": "now-title", title: nowMeta.title }, nowMeta.title),
-            h(
-              "div",
-              { className: "omoda-mp-track-sub" },
-              h("span", { className: "omoda-mp-author" }, nowMeta.author),
-              nowMeta.playlistPos && h("span", { className: "omoda-mp-pos-chip" }, nowMeta.playlistPos)
-            )
-          )
-        ),
-        h(
-          "div",
-          { className: "omoda-mp-progress-row" },
-          h("span", { className: "omoda-mp-time", "data-testid": "mp-elapsed" }, formatTime(progressVal)),
-          h("input", {
-            type: "range",
-            className: "omoda-mp-seek",
-            "data-testid": "mp-seek-slider",
-            min: 0,
-            max: duration > 0 ? Math.floor(duration) : 100,
-            step: 1,
-            value: duration > 0 ? Math.min(Math.floor(duration), Math.floor(progressVal)) : 0,
-            disabled: duration <= 0,
-            style: { "--mp-pct": progressPct.toFixed(2) + "%" },
-            "aria-label": "Thanh tiến trình bài hát",
-            onMouseDown: handleScrubStart,
-            onTouchStart: handleScrubStart,
-            onChange: handleScrubInput,
-            onMouseUp: handleScrubCommit,
-            onTouchEnd: handleScrubCommit,
-            onKeyUp: handleScrubCommit,
-          }),
-          h(
-            "span",
-            { className: "omoda-mp-time", "data-testid": "now-duration" },
-            isLiveStream ? "LIVE" : duration > 0 ? formatTime(duration) : "--:--"
-          )
-        )
-      ),
-
-      h(
-        "div",
-        { className: "omoda-mp-controls", "data-testid": "player-controls" },
-        h(
-          "div",
-          { className: "omoda-mp-transport" },
-          h(
-            "button",
-            { type: "button", className: "omoda-mp-btn", "data-testid": "btn-prev", onClick: () => stepTrack(-1, false), title: "Bài trước", "aria-label": "Bài trước" },
-            h(Icon, { React, name: "prev", size: 17 })
-          ),
-          h(
-            "button",
-            {
-              type: "button",
-              className: "omoda-mp-btn is-primary" + (isPlaying ? " is-playing" : ""),
-              "data-testid": "btn-toggle",
-              onClick: handlePlayPause,
-              title: isPlaying ? "Tạm dừng" : ytState === 2 ? "Tiếp tục phát" : "Phát nhạc",
-              "aria-label": isPlaying ? "Tạm dừng" : ytState === 2 ? "Tiếp tục phát" : "Phát nhạc",
-            },
-            h(Icon, { React, name: isPlaying ? "pause" : "play", size: 20 })
-          ),
-          h(
-            "button",
-            { type: "button", className: "omoda-mp-btn", "data-testid": "btn-next", onClick: () => stepTrack(1, false), title: "Bài tiếp theo", "aria-label": "Bài tiếp theo" },
-            h(Icon, { React, name: "next", size: 17 })
-          ),
-          h(
-            "button",
-            {
-              type: "button",
-              className: "omoda-mp-btn omoda-mp-repeat-btn" + (repeatMeta.active ? " is-active" : ""),
-              "data-testid": "btn-repeat",
-              onClick: handleCycleRepeat,
-              title: "Chế độ lặp: " + repeatMeta.label,
-              "aria-label": "Chế độ lặp: " + repeatMeta.label,
-              "aria-pressed": repeatMeta.active,
-            },
-            h(Icon, { React, name: "repeat", size: 16 }),
-            repeatMeta.short && h("span", { className: "omoda-mp-repeat-tag" }, repeatMeta.short)
-          ),
-          h(
-            "button",
-            {
-              type: "button",
-              className: "omoda-mp-btn" + (drawerOpen ? " is-active" : ""),
-              "data-testid": "btn-choose",
-              onClick: () => {
-                setSearchPanelOpen(false);
-                setDrawerOpen((v) => !v);
-              },
-              title: "Danh sách bài hát",
-              "aria-label": "Danh sách bài hát",
-              "aria-pressed": drawerOpen,
-            },
-            h(Icon, { React, name: "list", size: 17 })
-          )
-        ),
-
-        h(
-          "div",
-          { className: "omoda-mp-volume" },
-          h(
-            "button",
-            {
-              type: "button",
-              className: "omoda-mp-btn omoda-mp-mute-btn" + (muted ? " is-muted" : ""),
-              "data-testid": "btn-mute",
-              onClick: handleToggleMute,
-              title: muted ? "Bật tiếng" : "Tắt tiếng",
-              "aria-label": muted ? "Bật tiếng" : "Tắt tiếng",
-              "aria-pressed": muted,
-            },
-            h(Icon, { React, name: muted ? "mute" : "vol", size: 17 })
-          ),
-          h("input", {
-            type: "range",
-            className: "omoda-mp-vol-slider",
-            "data-testid": "mp-volume-slider",
-            min: 0,
-            max: 100,
-            step: 1,
-            value: muted ? 0 : volume,
-            style: { "--mp-vol": (muted ? 0 : volume) + "%" },
-            "aria-label": "Âm lượng",
-            onChange: handleVolumeChange,
-          }),
-          h("span", { className: "omoda-mp-vol-pct", "data-testid": "mp-volume-value" }, (muted ? 0 : volume) + "%")
-        )
-      ),
-
-      /* ZONE 4: UPDATED RECOMMENDED SONGS AREA + SMOOTH SWITCHER (ĐỀ XUẤT <-> KẾT QUẢ TÌM KIẾM) */
+      /* ZONE 3: SLIM BOTTOM QUICK-PICK STRIP (NO redundant custom player bar, NO playlist tab bar!) */
       h(
         "footer",
         { className: "omoda-mp-footer" },
         h(
           "div",
-          { className: "omoda-mp-footer-tabs" },
+          { className: "omoda-mp-rec-strip", "data-testid": "mp-recommended-strip" },
+          /* Card 0: Default @H2ORemix88 Channel Uploads Playlist */
           h(
             "div",
-            { className: "omoda-mp-playlists", role: "tablist", "aria-label": "Chuyển danh sách phát và kết quả" },
-            playlists.map((pl) => {
-              const isTabActive = bottomMode === "recommended" && pl.id === activePlaylist.id;
-              return h(
-                "button",
-                {
-                  key: pl.id,
-                  type: "button",
-                  role: "tab",
-                  "aria-selected": isTabActive,
-                  className: "omoda-mp-pl-pill" + (isTabActive ? " is-active" : ""),
-                  "data-testid": "mp-playlist-" + pl.id,
-                  onClick: () => handleSelectPlaylist(pl),
+            {
+              className: "omoda-mp-rec-card is-h2o-channel" + (activeSource.mode === "h2o_channel" ? " is-active" : ""),
+              "data-testid": "mp-h2o-default-card",
+              onClick: playH2OChannelPlaylist,
+              role: "button",
+              tabIndex: 0,
+              onKeyDown: (ev) => {
+                if (ev.key === "Enter" || ev.key === " ") {
+                  ev.preventDefault();
+                  playH2OChannelPlaylist();
+                }
+              },
+              title: "Phát danh sách nhạc kênh H2O Remix (@H2ORemix88)",
+            },
+            h("span", { className: "omoda-mp-h2o-badge-icon" }, h(Icon, { React, name: "music", size: 18 })),
+            h(
+              "div",
+              { className: "omoda-mp-rec-meta" },
+              h("b", null, "List H2O Remix"),
+              h("small", null, "@H2ORemix88 · Mặc định")
+            ),
+            h(
+              "button",
+              {
+                type: "button",
+                className: "omoda-mp-rec-play",
+                onClick: (ev) => {
+                  ev.stopPropagation();
+                  playH2OChannelPlaylist();
                 },
-                pl.name
-              );
-            }),
-            hasSearchResults &&
+                "aria-label": "Phát List H2O Remix",
+              },
+              h(Icon, { React, name: "play", size: 12 })
+            )
+          ),
+          /* Featured & Live @H2ORemix88 Quick-Pick Song Cards */
+          quickPickCards.map((tr, idx) => {
+            const isActive = activeSource.mode === "video" && activeSource.videoId === tr.id;
+            return h(
+              "div",
+              {
+                key: tr.id + "-" + idx,
+                className: "omoda-mp-rec-card" + (isActive ? " is-active" : ""),
+                "data-testid": "mp-rec-card",
+                "data-video-id": tr.id,
+                onClick: () => playDirectVideo(tr),
+                role: "button",
+                tabIndex: 0,
+                onKeyDown: (ev) => {
+                  if (ev.key === "Enter" || ev.key === " ") {
+                    ev.preventDefault();
+                    playDirectVideo(tr);
+                  }
+                },
+              },
+              h("img", { src: thumbUrl(tr.id), alt: "", className: "omoda-mp-rec-thumb", width: 58, height: 38, loading: "lazy" }),
+              h(
+                "div",
+                { className: "omoda-mp-rec-meta" },
+                h("b", { title: tr.title }, tr.title),
+                h("small", null, tr.author)
+              ),
               h(
                 "button",
                 {
                   type: "button",
-                  role: "tab",
-                  "aria-selected": bottomMode === "search",
-                  className: "omoda-mp-pl-pill is-search-tab" + (bottomMode === "search" ? " is-active" : ""),
-                  "data-testid": "mp-tab-search-results",
-                  onClick: () => {
-                    if (bottomMode === "search") {
-                      setSearchPanelOpen((v) => !v);
-                    } else {
-                      setBottomMode("search");
-                    }
+                  className: "omoda-mp-rec-play",
+                  "data-testid": "mp-rec-play",
+                  onClick: (ev) => {
+                    ev.stopPropagation();
+                    playDirectVideo(tr);
                   },
-                  title: "Xem kết quả tìm kiếm YouTube",
+                  title: "Phát " + tr.title,
+                  "aria-label": "Phát " + tr.title,
                 },
-                `Kết quả (${searchResults.length})`
+                h(Icon, { React, name: "play", size: 12 })
               )
-          ),
-          h(
-            "a",
-            {
-              href: watchHref,
-              target: "_blank",
-              rel: "noopener noreferrer",
-              className: "omoda-mp-yt-attr",
-              "data-testid": "open-app-link",
-              title: "Xem trên YouTube",
-            },
-            h(Icon, { React, name: "ext", size: 11 }),
-            "YouTube"
-          )
-        ),
-
-        /* Animated Horizontal Song Cards Strip (Switches smoothly between Recommended Songs & Search Results) */
-        h(
-          "div",
-          {
-            key: bottomMode + "-" + activePlaylist.id,
-            className: "omoda-mp-rec-strip",
-            "data-testid": bottomMode === "search" ? "mp-bottom-search-strip" : "mp-recommended-strip",
-          },
-          bottomMode === "search" && hasSearchResults
-            ? searchResults.map((item, idx) => {
-                const isActive = nowMeta.videoId === item.videoId;
-                return h(
-                  "div",
-                  {
-                    key: item.videoId + "-" + idx,
-                    className: "omoda-mp-rec-card" + (isActive ? " is-active" : ""),
-                    "data-testid": "mp-rec-search-card",
-                    "data-video-id": item.videoId,
-                    onClick: () => playDirectVideo(item, idx),
-                    role: "button",
-                    tabIndex: 0,
-                    onKeyDown: (ev) => {
-                      if (ev.key === "Enter" || ev.key === " ") {
-                        ev.preventDefault();
-                        playDirectVideo(item, idx);
-                      }
-                    },
-                  },
-                  h("img", { src: item.thumbnail || thumbUrl(item.videoId), alt: "", className: "omoda-mp-rec-thumb", width: 58, height: 38, loading: "lazy" }),
-                  h(
-                    "div",
-                    { className: "omoda-mp-rec-meta" },
-                    h("b", { title: item.title }, item.title),
-                    h("small", null, item.duration ? `${item.author} · ${item.duration}` : item.author)
-                  ),
-                  h(
-                    "button",
-                    {
-                      type: "button",
-                      className: "omoda-mp-rec-play",
-                      "data-testid": "mp-rec-play",
-                      onClick: (ev) => {
-                        ev.stopPropagation();
-                        playDirectVideo(item, idx);
-                      },
-                      title: "Phát " + item.title,
-                      "aria-label": "Phát " + item.title,
-                    },
-                    h(Icon, { React, name: isActive && isPlaying ? "pause" : "play", size: 12 })
-                  )
-                );
-              })
-            : activePlaylist.type === "tracks"
-              ? activePlaylist.tracks.map((tr, idx) => {
-                  const isActive = !nowMeta.fromSearch && idx === trackIndex;
-                  return h(
-                    "div",
-                    {
-                      key: tr.id + "-" + idx,
-                      className: "omoda-mp-rec-card" + (isActive ? " is-active" : ""),
-                      "data-testid": "mp-rec-card",
-                      "data-video-id": tr.id,
-                      onClick: () => handlePickRecommendedTrack(idx),
-                      role: "button",
-                      tabIndex: 0,
-                      onKeyDown: (ev) => {
-                        if (ev.key === "Enter" || ev.key === " ") {
-                          ev.preventDefault();
-                          handlePickRecommendedTrack(idx);
-                        }
-                      },
-                    },
-                    h("img", { src: thumbUrl(tr.id), alt: "", className: "omoda-mp-rec-thumb", width: 58, height: 38, loading: "lazy" }),
-                    h(
-                      "div",
-                      { className: "omoda-mp-rec-meta" },
-                      h("b", { title: tr.title }, tr.title),
-                      h("small", null, tr.author)
-                    ),
-                    h(
-                      "button",
-                      {
-                        type: "button",
-                        className: "omoda-mp-rec-play",
-                        "data-testid": "mp-rec-play",
-                        onClick: (ev) => {
-                          ev.stopPropagation();
-                          if (isActive && isPlaying) handlePlayPause();
-                          else handlePickRecommendedTrack(idx);
-                        },
-                        title: "Phát " + tr.title,
-                        "aria-label": "Phát " + tr.title,
-                      },
-                      h(Icon, { React, name: isActive && isPlaying ? "pause" : "play", size: 12 })
-                    )
-                  );
-                })
-              : h(
-                  "div",
-                  { className: "omoda-mp-rec-ytpl-note" },
-                  h("span", null, `Đang phát danh sách YouTube: ${activePlaylist.name}`),
-                  h(
-                    "button",
-                    { type: "button", className: "omoda-mp-rec-ytpl-next", onClick: () => stepTrack(1, false) },
-                    "Chuyển bài tiếp"
-                  )
-                )
+            );
+          })
         )
       )
     );
@@ -6596,6 +4935,9 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
     formatTime,
     loadYouTubeAPI,
     BUILTIN_PLAYLISTS,
+    H2O_CHANNEL_ID,
+    H2O_PLAYLIST_ID,
+    H2O_CHANNEL_URL,
   });
 })(globalThis);
 
