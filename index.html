@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b0f19">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-WWa/GNZj1roCMJ+PI+dDBAjk8uX2GR9jEkLJakKlkoM=&#x27; https://maps.googleapis.com https://maps.gstatic.com https://www.youtube.com https://s.ytimg.com https://www.youtube-nocookie.com; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://fonts.googleapis.com; font-src &#x27;self&#x27; data: https://fonts.gstatic.com; img-src &#x27;self&#x27; data: blob: https://i.ytimg.com https://i1.ytimg.com https://i2.ytimg.com https://i3.ytimg.com https://i4.ytimg.com https://maps.googleapis.com https://maps.gstatic.com https://tile.openstreetmap.org; connect-src &#x27;self&#x27; https:; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://vtvgo.vn; media-src &#x27;self&#x27; data: blob: https:; manifest-src &#x27;self&#x27;; worker-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-QxSGiKlnaqf2bHhm77WCEEkakye0/+qDVp0ycibh7SU=&#x27; https://maps.googleapis.com https://maps.gstatic.com https://www.youtube.com https://s.ytimg.com https://www.youtube-nocookie.com; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://fonts.googleapis.com; font-src &#x27;self&#x27; data: https://fonts.gstatic.com; img-src &#x27;self&#x27; data: blob: https://i.ytimg.com https://i1.ytimg.com https://i2.ytimg.com https://i3.ytimg.com https://i4.ytimg.com https://maps.googleapis.com https://maps.gstatic.com https://tile.openstreetmap.org; connect-src &#x27;self&#x27; https:; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://vtvgo.vn; media-src &#x27;self&#x27; data: blob: https:; manifest-src &#x27;self&#x27;; worker-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
 <title>PHAN ĐẠI VƯƠNG • Omoda C5 Luxury</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMxMTE1MWQiLz48cGF0aCBkPSJNMTQgMTUgMzIgNDkgNTAgMTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmNDA1NSIgc3Ryb2tlLXdpZHRoPSI5Ii8+PC9zdmc+">
 <style>/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */
@@ -3340,6 +3340,46 @@ html[data-omoda-perf="low"] .duo-shell .cockpit-weather-bar.is-floating-dock {
   }
 }
 
+/* ==========================================================================
+   INDEPENDENT PERSISTENT BACKGROUND PLAYER HOST (OUTSIDE REACT #root)
+   - Never set to display:none so audio continues seamlessly across HUB/Map/Search
+     and browser tab switches where supported by the browser/OS.
+   ========================================================================== */
+#omoda-persistent-player-host {
+  position: fixed;
+  left: 0;
+  top: 0;
+  background: #03060d;
+  overflow: hidden;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  will-change: transform;
+}
+
+#omoda-persistent-player-host.is-visible {
+  z-index: 1020;
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
+}
+
+#omoda-persistent-player-host.is-background {
+  z-index: -1;
+  opacity: 0.01;
+  pointer-events: none;
+  visibility: visible;
+}
+
+#omoda-persistent-player-host .omoda-persistent-yt-inner,
+#omoda-persistent-player-host iframe {
+  width: 100% !important;
+  height: 100% !important;
+  border: 0 !important;
+  display: block !important;
+}
+
 </style>
 </head>
 <body>
@@ -3499,19 +3539,1081 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
 })(globalThis);
 
 ;
+/* === MODULE: cockpit/background-player-core.js === */
+/* ==========================================================================
+   OMODA C5 LUXURY — INDEPENDENT PERSISTENT BACKGROUND PLAYER CORE (v22)
+   Architecture:
+   - Strictly decoupled from React (#root), HUB, Map, Weather, GPS & UI layout.
+   - Mounts a SINGLE persistent DOM host (#omoda-persistent-player-host) directly
+     under document.body so React re-renders, view switches (HUB/Map/Media/Chia),
+     split resizes, car Stop<->Drive transitions, or weather/GPS refreshes NEVER
+     unmount, move, reload, or interrupt the single official YT.Player instance.
+   - Zero continuous polling loops (ZERO setInterval / rAF loops):
+     * Geometry sync is 100% event-driven (ResizeObserver + targeted attribute
+       MutationObserver on .duo-pane.duo-media + window resize/orientationchange).
+     * Recovery is 100% event-driven (visibilitychange, online, pageshow, focus,
+       onStateChange, onError with bounded retry).
+   - User-Intent State Machine:
+     * Preserves explicit user pause/stop strictly — NEVER auto-resumes if user
+       intentionally paused or switched to TV.
+     * Distinguishes browser/OS background interruptions from user actions and
+       smoothly maintains/recovers playback within browser & OS capabilities.
+   - Full Official Media Session API + Audio Session API (playback category,
+     lock-screen & steering-wheel media controls, live track artwork/metadata).
+   ========================================================================== */
+(function (global) {
+  "use strict";
+
+  if (global.OmodaPlayerCore) return;
+
+  const H2O_CHANNEL_ID = "UCGO3xOdjuKhULFkwwPoE3Mg";
+  const H2O_PLAYLIST_ID = "UUGO3xOdjuKhULFkwwPoE3Mg";
+  const H2O_CHANNEL_URL = "https://www.youtube.com/@H2ORemix88";
+  const SESSION_KEY = "omoda.playerCore.session.v1";
+  const YT_ID_RE = /^[A-Za-z0-9_-]{11}$/;
+  const YT_LIST_RE = /^[A-Za-z0-9_-]{10,64}$/;
+  const API_TIMEOUT_MS = 12000;
+
+  let ytApiPromise = null;
+
+  function loadYouTubeAPI(forceRetry = false) {
+    if (global.YT && typeof global.YT.Player === "function") {
+      return Promise.resolve(global.YT);
+    }
+    if (ytApiPromise && !forceRetry) return ytApiPromise;
+
+    ytApiPromise = new Promise((resolve, reject) => {
+      if (typeof global.document === "undefined") {
+        ytApiPromise = null;
+        reject(new Error("Môi trường không hỗ trợ trình duyệt"));
+        return;
+      }
+      if (global.navigator?.onLine === false) {
+        ytApiPromise = null;
+        reject(new Error("Không có kết nối Internet để tải YouTube API"));
+        return;
+      }
+
+      let settled = false;
+      const cleanup = (timer, pollId) => {
+        if (timer) global.clearTimeout(timer);
+        if (pollId) global.clearInterval(pollId);
+      };
+
+      const prevReady = global.onYouTubeIframeAPIReady;
+      const finishOk = (timer, pollId) => {
+        if (settled) return;
+        settled = true;
+        cleanup(timer, pollId);
+        resolve(global.YT);
+      };
+      const finishErr = (msg, timer, pollId) => {
+        if (settled) return;
+        settled = true;
+        cleanup(timer, pollId);
+        ytApiPromise = null;
+        reject(new Error(msg));
+      };
+
+      const timeoutId = global.setTimeout(() => {
+        finishErr("Tải YouTube IFrame API quá thời gian. Nhấn Thử lại.", timeoutId, pollId);
+      }, API_TIMEOUT_MS);
+
+      const pollId = global.setInterval(() => {
+        if (global.YT && typeof global.YT.Player === "function") {
+          finishOk(timeoutId, pollId);
+        }
+      }, 120);
+
+      global.onYouTubeIframeAPIReady = function omodaCoreChainedYTReady() {
+        if (typeof prevReady === "function" && prevReady !== omodaCoreChainedYTReady) {
+          try { prevReady(); } catch {}
+        }
+        if (global.YT && typeof global.YT.Player === "function") {
+          finishOk(timeoutId, pollId);
+        }
+      };
+
+      let script = global.document.querySelector('script[src*="youtube.com/iframe_api"]');
+      if (script && forceRetry) {
+        script.remove();
+        script = null;
+      }
+      if (!script) {
+        script = global.document.createElement("script");
+        script.src = "https://www.youtube.com/iframe_api";
+        script.async = true;
+        script.dataset.omodaYtApi = "1";
+        script.onerror = () => {
+          finishErr("Không thể kết nối máy chủ YouTube IFrame API.", timeoutId, pollId);
+        };
+        (global.document.head || global.document.documentElement).appendChild(script);
+      }
+    });
+
+    return ytApiPromise;
+  }
+
+  function describeYTError(code) {
+    switch (Number(code)) {
+      case 2:
+        return "Mã video hoặc danh sách phát không hợp lệ (Lỗi 2).";
+      case 5:
+        return "Trình phát HTML5 gặp sự cố tạm thời với video này (Lỗi 5).";
+      case 100:
+        return "Video không tồn tại, đã bị xóa hoặc đang ở chế độ riêng tư (Lỗi 100).";
+      case 101:
+      case 150:
+        return "Chủ sở hữu video không cho phép phát nhúng (Lỗi " + code + ").";
+      case 153:
+        return "YouTube yêu cầu thông tin nguồn trang hợp lệ (Lỗi 153).";
+      default:
+        return "Trình phát YouTube gặp lỗi (Mã " + code + ").";
+    }
+  }
+
+  function getValidOrigin() {
+    try {
+      const loc = global.location;
+      if (loc && /^https?:$/i.test(loc.protocol) && loc.origin && loc.origin !== "null") {
+        return loc.origin;
+      }
+    } catch {}
+    return null;
+  }
+
+  function readSessionSnapshot() {
+    try {
+      const raw = JSON.parse(global.sessionStorage?.getItem(SESSION_KEY) || "null");
+      if (!raw || typeof raw !== "object") return null;
+      // Ignore stale snapshots older than 12 hours
+      if (raw.savedAt && Date.now() - raw.savedAt > 12 * 3600 * 1000) return null;
+      return {
+        mode: ["h2o_channel", "video", "playlist"].includes(raw.mode) ? raw.mode : "h2o_channel",
+        videoId: typeof raw.videoId === "string" && YT_ID_RE.test(raw.videoId) ? raw.videoId : "",
+        playlistId: typeof raw.playlistId === "string" && YT_LIST_RE.test(raw.playlistId) ? raw.playlistId : H2O_PLAYLIST_ID,
+        playlistIndex: Number.isInteger(raw.playlistIndex) && raw.playlistIndex >= 0 ? raw.playlistIndex : 0,
+        time: Number.isFinite(raw.time) && raw.time > 0 ? Math.floor(raw.time) : 0,
+        volume: Number.isFinite(raw.volume) ? Math.max(0, Math.min(100, Math.round(raw.volume))) : 80,
+        muted: Boolean(raw.muted),
+        title: typeof raw.title === "string" ? raw.title.slice(0, 140) : "H2O Remix (@H2ORemix88)",
+        author: typeof raw.author === "string" ? raw.author.slice(0, 80) : "H2O Remix",
+        userIntent: raw.userIntent === "paused_by_user" ? "paused_by_user" : "play",
+      };
+    } catch {
+      return null;
+    }
+  }
+
+  function writeSessionSnapshot(snap) {
+    try {
+      global.sessionStorage?.setItem(
+        SESSION_KEY,
+        JSON.stringify({ ...snap, savedAt: Date.now() })
+      );
+    } catch {}
+  }
+
+  /* --- Singleton Core State --- */
+  const saved = readSessionSnapshot();
+  const listeners = new Set();
+
+  let state = {
+    apiStatus: "idle", // "idle" | "loading" | "ready" | "error"
+    ytState: -1,       // -1 unstarted, 0 ended, 1 playing, 2 paused, 3 buffering, 5 cued
+    isOnline: global.navigator?.onLine !== false,
+    errorInfo: null,
+    userIntent: saved?.userIntent || "play", // "play" | "paused_by_user"
+    pausedForTV: false,
+    volume: saved?.volume ?? 80,
+    muted: saved?.muted ?? false,
+    lastKnownTime: saved?.time ?? 0,
+    duration: 0,
+    activeSource: {
+      mode: saved?.mode || "h2o_channel",
+      videoId: saved?.videoId || "",
+      playlistId: saved?.playlistId || H2O_PLAYLIST_ID,
+      playlistIndex: saved?.playlistIndex || 0,
+      title: saved?.title || "H2O Remix (@H2ORemix88)",
+      author: saved?.author || "H2O Remix",
+    },
+    hostDisplayMode: "background", // "visible" | "background"
+    audioSessionSupported: Boolean(global.navigator && "audioSession" in global.navigator),
+    mediaSessionSupported: Boolean(global.navigator && "mediaSession" in global.navigator),
+  };
+
+  let hostEl = null;
+  let player = null;
+  let playerReady = false;
+  let bootPromise = null;
+  let initialized = false;
+  let anchorEl = null;
+  let anchorShouldShow = false;
+  let anchorRO = null;
+  let paneAttrMO = null;
+  let geoRaf = 0;
+
+  // Timing guards (distinguish user-initiated pause from OS/browser background transitions)
+  let lastVisChangeAt = 0;
+  let lastProgrammaticOpAt = 0;
+  let hiddenNudgeTimer = null;
+  let autoplayCheckTimer = null;
+  let reconnectTimer = null;
+  let reconnectAttempt = 0;
+  let transientErrRetriedVid = "";
+  let playlistSkipStreak = 0;
+  let firstGestureArmed = false;
+
+  function emit() {
+    const snap = getState();
+    listeners.forEach((fn) => {
+      try { fn(snap); } catch {}
+    });
+  }
+
+  function setState(patch) {
+    state = { ...state, ...patch };
+    emit();
+  }
+
+  function getState() {
+    return {
+      ...state,
+      activeSource: { ...state.activeSource },
+      errorInfo: state.errorInfo ? { ...state.errorInfo } : null,
+    };
+  }
+
+  function persistSnapshot() {
+    let curTime = state.lastKnownTime;
+    let curVol = state.volume;
+    let curMuted = state.muted;
+    let curPlIdx = state.activeSource.playlistIndex || 0;
+    if (player && playerReady) {
+      try {
+        const t = Number(player.getCurrentTime?.());
+        if (Number.isFinite(t) && t >= 0) curTime = Math.floor(t);
+        const v = Number(player.getVolume?.());
+        if (Number.isFinite(v)) curVol = Math.round(v);
+        if (typeof player.isMuted === "function") curMuted = Boolean(player.isMuted());
+        const idx = Number(player.getPlaylistIndex?.());
+        if (Number.isInteger(idx) && idx >= 0) curPlIdx = idx;
+      } catch {}
+    }
+    state.lastKnownTime = curTime;
+    state.volume = curVol;
+    state.muted = curMuted;
+    state.activeSource.playlistIndex = curPlIdx;
+
+    writeSessionSnapshot({
+      mode: state.activeSource.mode,
+      videoId: state.activeSource.videoId,
+      playlistId: state.activeSource.playlistId,
+      playlistIndex: curPlIdx,
+      time: curTime,
+      volume: curVol,
+      muted: curMuted,
+      title: state.activeSource.title,
+      author: state.activeSource.author,
+      userIntent: state.userIntent,
+    });
+  }
+
+  /* --- Official Web Audio Session + Media Session Integration (Lock Screen / Background / Steering Wheel) --- */
+  function declarePlaybackAudioSession() {
+    try {
+      if (global.navigator?.audioSession && global.navigator.audioSession.type !== "playback") {
+        global.navigator.audioSession.type = "playback";
+      }
+    } catch {}
+  }
+
+  function syncMediaSession() {
+    try {
+      const ms = global.navigator?.mediaSession;
+      if (!ms) return;
+      const src = state.activeSource;
+      const vid = src.videoId;
+      const artwork = vid && YT_ID_RE.test(vid)
+        ? [
+            { src: `https://i.ytimg.com/vi/${vid}/default.jpg`, sizes: "120x90", type: "image/jpeg" },
+            { src: `https://i.ytimg.com/vi/${vid}/mqdefault.jpg`, sizes: "320x180", type: "image/jpeg" },
+            { src: `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`, sizes: "480x360", type: "image/jpeg" },
+          ]
+        : [];
+      if (typeof global.MediaMetadata === "function") {
+        ms.metadata = new global.MediaMetadata({
+          title: src.title || "H2O Remix (@H2ORemix88)",
+          artist: src.author || "H2O Remix",
+          album: "Omoda C5 Luxury · YouTube",
+          artwork,
+        });
+      }
+      ms.playbackState = state.ytState === 1 ? "playing" : state.ytState === 2 ? "paused" : "none";
+
+      if (typeof ms.setPositionState === "function" && player && playerReady) {
+        const dur = Number(player.getDuration?.()) || 0;
+        const pos = Number(player.getCurrentTime?.()) || 0;
+        if (Number.isFinite(dur) && dur > 0 && Number.isFinite(pos) && pos >= 0) {
+          ms.setPositionState({
+            duration: dur,
+            playbackRate: 1,
+            position: Math.min(pos, dur),
+          });
+        }
+      }
+    } catch {}
+  }
+
+  function wireMediaSessionHandlers() {
+    try {
+      const ms = global.navigator?.mediaSession;
+      if (!ms || typeof ms.setActionHandler !== "function") return;
+      const safeSet = (action, handler) => {
+        try { ms.setActionHandler(action, handler); } catch {}
+      };
+      safeSet("play", () => {
+        setState({ userIntent: "play", pausedForTV: false });
+        lastProgrammaticOpAt = Date.now();
+        declarePlaybackAudioSession();
+        if (player && playerReady) {
+          try { player.playVideo(); } catch {}
+        }
+      });
+      safeSet("pause", () => {
+        setState({ userIntent: "paused_by_user" });
+        lastProgrammaticOpAt = Date.now();
+        if (player && playerReady) {
+          try { player.pauseVideo(); } catch {}
+        }
+        persistSnapshot();
+      });
+      safeSet("stop", () => {
+        setState({ userIntent: "paused_by_user" });
+        lastProgrammaticOpAt = Date.now();
+        if (player && playerReady) {
+          try { player.pauseVideo(); } catch {}
+        }
+        persistSnapshot();
+      });
+      safeSet("previoustrack", () => {
+        if (player && playerReady) {
+          lastProgrammaticOpAt = Date.now();
+          setState({ userIntent: "play" });
+          try { player.previousVideo(); } catch {}
+        }
+      });
+      safeSet("nexttrack", () => {
+        if (player && playerReady) {
+          lastProgrammaticOpAt = Date.now();
+          setState({ userIntent: "play" });
+          try { player.nextVideo(); } catch {}
+        }
+      });
+      safeSet("seekbackward", (details) => {
+        if (player && playerReady) {
+          const offset = Number(details?.seekOffset) || 10;
+          try {
+            const t = Math.max(0, (Number(player.getCurrentTime?.()) || 0) - offset);
+            player.seekTo(t, true);
+          } catch {}
+        }
+      });
+      safeSet("seekforward", (details) => {
+        if (player && playerReady) {
+          const offset = Number(details?.seekOffset) || 10;
+          try {
+            const dur = Number(player.getDuration?.()) || 0;
+            const t = (Number(player.getCurrentTime?.()) || 0) + offset;
+            player.seekTo(dur > 0 ? Math.min(dur, t) : t, true);
+          } catch {}
+        }
+      });
+      safeSet("seekto", (details) => {
+        if (player && playerReady && Number.isFinite(details?.seekTime)) {
+          try { player.seekTo(Math.max(0, details.seekTime), true); } catch {}
+        }
+      });
+    } catch {}
+  }
+
+  /* --- Persistent Top-Level Host DOM Element (Outside React #root — NEVER Unmounted!) --- */
+  function ensureHostElement() {
+    if (hostEl && hostEl.isConnected) return hostEl;
+    if (typeof global.document === "undefined") return null;
+    let existing = global.document.getElementById("omoda-persistent-player-host");
+    if (!existing) {
+      existing = global.document.createElement("div");
+      existing.id = "omoda-persistent-player-host";
+      existing.className = "omoda-persistent-player-host is-background";
+      existing.setAttribute("data-testid", "persistent-yt-host");
+      (global.document.body || global.document.documentElement).appendChild(existing);
+    }
+    hostEl = existing;
+    return hostEl;
+  }
+
+  /* --- Event-Driven Geometry Sync (ZERO setInterval / rAF loops!) --- */
+  function applyGeometryNow() {
+    geoRaf = 0;
+    const host = ensureHostElement();
+    if (!host) return;
+
+    const canShow =
+      anchorShouldShow &&
+      anchorEl &&
+      anchorEl.isConnected &&
+      !global.document?.hidden;
+
+    if (canShow) {
+      const r = anchorEl.getBoundingClientRect();
+      if (r && r.width >= 100 && r.height >= 100) {
+        host.classList.remove("is-background");
+        host.classList.add("is-visible");
+        host.style.transform = `translate3d(${Math.round(r.left * 100) / 100}px, ${Math.round(r.top * 100) / 100}px, 0)`;
+        host.style.width = `${Math.round(r.width * 100) / 100}px`;
+        host.style.height = `${Math.round(r.height * 100) / 100}px`;
+        if (state.hostDisplayMode !== "visible") {
+          setState({ hostDisplayMode: "visible" });
+        }
+        return;
+      }
+    }
+
+    // Background mode: keep valid non-zero renderable box cleanly behind #root (NEVER display:none!)
+    host.classList.remove("is-visible");
+    host.classList.add("is-background");
+    host.style.transform = "translate3d(0px, 0px, 0px)";
+    host.style.width = "240px";
+    host.style.height = "200px";
+    if (state.hostDisplayMode !== "background") {
+      setState({ hostDisplayMode: "background" });
+    }
+  }
+
+  function scheduleGeometrySync() {
+    if (geoRaf || typeof global.requestAnimationFrame !== "function") {
+      if (typeof global.requestAnimationFrame !== "function") applyGeometryNow();
+      return;
+    }
+    geoRaf = global.requestAnimationFrame(applyGeometryNow);
+  }
+
+  function detachAnchorObservers() {
+    if (anchorRO) {
+      try { anchorRO.disconnect(); } catch {}
+      anchorRO = null;
+    }
+    if (paneAttrMO) {
+      try { paneAttrMO.disconnect(); } catch {}
+      paneAttrMO = null;
+    }
+  }
+
+  function attachAnchor(el, shouldShow) {
+    const changedEl = anchorEl !== el;
+    anchorEl = el || null;
+    anchorShouldShow = Boolean(shouldShow);
+
+    if (changedEl) {
+      detachAnchorObservers();
+      if (anchorEl && typeof global.ResizeObserver === "function") {
+        anchorRO = new global.ResizeObserver(scheduleGeometrySync);
+        anchorRO.observe(anchorEl);
+        const panels = anchorEl.closest?.(".duo-panels");
+        if (panels) anchorRO.observe(panels);
+      }
+      if (anchorEl && typeof global.MutationObserver === "function") {
+        const mediaPane = anchorEl.closest?.(".duo-pane.duo-media");
+        if (mediaPane) {
+          // Targeted attribute-only observer (NO subtree: true — near-zero overhead!)
+          paneAttrMO = new global.MutationObserver(scheduleGeometrySync);
+          paneAttrMO.observe(mediaPane, { attributes: true, attributeFilter: ["style", "class"] });
+        }
+      }
+    }
+    scheduleGeometrySync();
+  }
+
+  function detachAnchor(el) {
+    if (el && anchorEl !== el) return;
+    anchorEl = null;
+    anchorShouldShow = false;
+    detachAnchorObservers();
+    scheduleGeometrySync();
+  }
+
+  /* --- Silent First-Gesture Unmute (when strict browser blocks unmuted autoplay on cold load) --- */
+  function armSilentFirstGestureUnmute() {
+    if (firstGestureArmed || !global.document) return;
+    firstGestureArmed = true;
+    const unlock = () => {
+      firstGestureArmed = false;
+      declarePlaybackAudioSession();
+      if (player && playerReady && state.userIntent === "play" && !state.pausedForTV) {
+        try {
+          player.unMute();
+          player.setVolume(state.volume || 80);
+          setState({ muted: false });
+          if (Number(player.getPlayerState?.()) !== 1) {
+            lastProgrammaticOpAt = Date.now();
+            player.playVideo();
+          }
+        } catch {}
+      }
+      global.removeEventListener("pointerdown", unlock, true);
+      global.removeEventListener("touchstart", unlock, true);
+      global.removeEventListener("keydown", unlock, true);
+    };
+    global.addEventListener("pointerdown", unlock, { capture: true, passive: true, once: true });
+    global.addEventListener("touchstart", unlock, { capture: true, passive: true, once: true });
+    global.addEventListener("keydown", unlock, { capture: true, passive: true, once: true });
+  }
+
+  function attemptInitialAutoplay(p) {
+    if (!p || !playerReady || state.userIntent !== "play" || state.pausedForTV) return;
+    declarePlaybackAudioSession();
+    lastProgrammaticOpAt = Date.now();
+    try {
+      p.setVolume(state.volume || 80);
+      if (!state.muted) p.unMute();
+      p.playVideo();
+    } catch {}
+
+    if (autoplayCheckTimer) global.clearTimeout(autoplayCheckTimer);
+    autoplayCheckTimer = global.setTimeout(() => {
+      if (!player || !playerReady || state.userIntent !== "play" || state.pausedForTV) return;
+      try {
+        const st = Number(player.getPlayerState?.());
+        if (st === -1 || st === 5) {
+          lastProgrammaticOpAt = Date.now();
+          player.mute();
+          player.playVideo();
+          armSilentFirstGestureUnmute();
+        }
+      } catch {}
+    }, 1100);
+  }
+
+  /* --- Event-Driven Recovery (Network / Visibility / Transient Error — ZERO Polling!) --- */
+  function recoverPlaybackIfIntended(reason) {
+    if (!player || !playerReady) return;
+    if (state.userIntent !== "play" || state.pausedForTV || !state.isOnline) return;
+
+    try {
+      const curSt = Number(player.getPlayerState?.());
+      if (curSt === 1 || curSt === 3) {
+        reconnectAttempt = 0;
+        return;
+      }
+      declarePlaybackAudioSession();
+      lastProgrammaticOpAt = Date.now();
+      if (reason === "online" || reason === "transient_error") {
+        const src = state.activeSource;
+        const resumeSec = Math.max(0, state.lastKnownTime || 0);
+        if (src.mode === "video" && YT_ID_RE.test(src.videoId)) {
+          player.loadVideoById({ videoId: src.videoId, startSeconds: resumeSec });
+        } else {
+          player.loadPlaylist({
+            list: src.playlistId || H2O_PLAYLIST_ID,
+            listType: "playlist",
+            index: src.playlistIndex || 0,
+            startSeconds: resumeSec,
+          });
+          try { player.setLoop(true); } catch {}
+        }
+      } else {
+        player.playVideo();
+      }
+    } catch {}
+  }
+
+  function scheduleBoundedNetworkRecovery() {
+    if (reconnectTimer) global.clearTimeout(reconnectTimer);
+    if (reconnectAttempt >= 3 || state.userIntent !== "play" || state.pausedForTV) return;
+    const delays = [1200, 3000, 6000];
+    const delay = delays[reconnectAttempt] || 6000;
+    reconnectAttempt += 1;
+    reconnectTimer = global.setTimeout(() => {
+      reconnectTimer = null;
+      if (!state.isOnline || state.userIntent !== "play" || state.pausedForTV) return;
+      if (!playerReady && state.apiStatus === "error") {
+        void bootSingletonPlayer(true);
+      } else {
+        recoverPlaybackIfIntended("online");
+      }
+    }, delay);
+  }
+
+  /* --- Global Lifecycle Listeners (Registered Strictly ONCE on Core Init) --- */
+  function wireGlobalEvents() {
+    if (typeof global.addEventListener !== "function") return;
+
+    global.addEventListener("resize", scheduleGeometrySync, { passive: true });
+    global.addEventListener("orientationchange", scheduleGeometrySync, { passive: true });
+
+    global.document?.addEventListener?.("visibilitychange", () => {
+      lastVisChangeAt = Date.now();
+      scheduleGeometrySync();
+
+      if (hiddenNudgeTimer) {
+        global.clearTimeout(hiddenNudgeTimer);
+        hiddenNudgeTimer = null;
+      }
+
+      if (state.userIntent !== "play" || state.pausedForTV) return;
+
+      if (global.document.hidden) {
+        // Tab switched or browser minimized: declare playback session & preserve playback!
+        declarePlaybackAudioSession();
+        persistSnapshot();
+        syncMediaSession();
+        // Single lightweight 350ms check in case browser momentarily paused the iframe on tab switch (ZERO loop!)
+        hiddenNudgeTimer = global.setTimeout(() => {
+          hiddenNudgeTimer = null;
+          if (!global.document?.hidden || state.userIntent !== "play" || state.pausedForTV) return;
+          if (!player || !playerReady) return;
+          try {
+            const st = Number(player.getPlayerState?.());
+            if (st === 2) {
+              lastProgrammaticOpAt = Date.now();
+              player.playVideo();
+            }
+          } catch {}
+        }, 350);
+      } else {
+        // Returned to foreground: if OS/browser suspended playback while hidden, resume cleanly once!
+        if (player && playerReady) {
+          try {
+            const st = Number(player.getPlayerState?.());
+            if (st === 2 || st === -1 || st === 5) {
+              recoverPlaybackIfIntended("foreground_return");
+            }
+          } catch {}
+        }
+      }
+    });
+
+    global.addEventListener("pageshow", () => {
+      scheduleGeometrySync();
+      if (state.userIntent === "play" && !state.pausedForTV) {
+        recoverPlaybackIfIntended("pageshow");
+      }
+    });
+
+    global.addEventListener("focus", () => {
+      scheduleGeometrySync();
+      if (state.userIntent === "play" && !state.pausedForTV && player && playerReady) {
+        try {
+          if (Number(player.getPlayerState?.()) === 2) {
+            recoverPlaybackIfIntended("focus");
+          }
+        } catch {}
+      }
+    });
+
+    global.addEventListener("pagehide", persistSnapshot);
+
+    global.addEventListener("offline", () => {
+      persistSnapshot();
+      setState({ isOnline: false });
+    });
+
+    global.addEventListener("online", () => {
+      reconnectAttempt = 0;
+      setState({ isOnline: true, errorInfo: null });
+      if (state.userIntent === "play" && !state.pausedForTV) {
+        scheduleBoundedNetworkRecovery();
+      }
+    });
+  }
+
+  /* --- Singleton Official YT.Player Boot (Runs Strictly ONCE per Session) --- */
+  function bootSingletonPlayer(forceRetryApi = false) {
+    if (bootPromise && !forceRetryApi) return bootPromise;
+    const host = ensureHostElement();
+    if (!host) return Promise.resolve();
+
+    setState({ apiStatus: "loading", errorInfo: null });
+
+    bootPromise = loadYouTubeAPI(forceRetryApi)
+      .then((YT) => {
+        if (player) {
+          try { player.destroy(); } catch {}
+          player = null;
+          playerReady = false;
+        }
+
+        host.replaceChildren();
+        const inner = global.document.createElement("div");
+        inner.className = "omoda-persistent-yt-inner";
+        host.appendChild(inner);
+
+        const validOrigin = getValidOrigin();
+        const src = state.activeSource;
+        const playerVars = {
+          autoplay: state.userIntent === "play" ? 1 : 0,
+          controls: 1,
+          rel: 0,
+          playsinline: 1,
+          enablejsapi: 1,
+          loop: 1,
+        };
+        if (validOrigin) playerVars.origin = validOrigin;
+        if (state.lastKnownTime > 0) playerVars.start = Math.floor(state.lastKnownTime);
+
+        const cfg = {
+          width: "100%",
+          height: "100%",
+          host: "https://www.youtube.com",
+          playerVars,
+          events: {
+            onReady: (ev) => {
+              const p = ev.target;
+              player = p;
+              playerReady = true;
+              reconnectAttempt = 0;
+              setState({ apiStatus: "ready", errorInfo: null });
+
+              try {
+                const iframe = p.getIframe?.();
+                if (iframe) {
+                  iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+                  iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+                }
+              } catch {}
+
+              try { p.setLoop(true); } catch {}
+              wireMediaSessionHandlers();
+              syncMediaSession();
+              scheduleGeometrySync();
+
+              if (state.userIntent === "play" && !state.pausedForTV) {
+                attemptInitialAutoplay(p);
+              }
+            },
+            onStateChange: (ev) => {
+              const code = Number(ev.data);
+              const p = ev.target;
+              const now = Date.now();
+
+              let nextSource = state.activeSource;
+              let nextDur = state.duration;
+              let nextTime = state.lastKnownTime;
+              try {
+                const vd = p.getVideoData?.();
+                const d = Number(p.getDuration?.());
+                const t = Number(p.getCurrentTime?.());
+                const plIdx = Number(p.getPlaylistIndex?.());
+                if (Number.isFinite(d) && d > 0) nextDur = d;
+                if (Number.isFinite(t) && t >= 0) nextTime = Math.floor(t);
+                if (vd?.video_id && YT_ID_RE.test(vd.video_id)) {
+                  nextSource = {
+                    ...state.activeSource,
+                    videoId: vd.video_id,
+                    title: (vd.title && vd.title.trim()) || state.activeSource.title,
+                    author: (vd.author && vd.author.trim()) || state.activeSource.author,
+                    playlistIndex: Number.isInteger(plIdx) && plIdx >= 0 ? plIdx : state.activeSource.playlistIndex,
+                  };
+                }
+              } catch {}
+
+              let nextIntent = state.userIntent;
+              if (code === 1) {
+                // Actively playing
+                reconnectAttempt = 0;
+                transientErrRetriedVid = "";
+                playlistSkipStreak = 0;
+                nextIntent = "play";
+                declarePlaybackAudioSession();
+              } else if (code === 2) {
+                // PAUSED: distinguish explicit user pause from unexpected background/network interruption!
+                const nearVisChange = now - lastVisChangeAt < 1200;
+                const nearProgrammatic = now - lastProgrammaticOpAt < 1000;
+                const envInterruption =
+                  Boolean(global.document?.hidden) ||
+                  nearVisChange ||
+                  !state.isOnline ||
+                  state.pausedForTV;
+
+                if (!envInterruption && !nearProgrammatic) {
+                  nextIntent = "paused_by_user";
+                }
+              }
+
+              setState({
+                ytState: code,
+                activeSource: nextSource,
+                duration: nextDur,
+                lastKnownTime: nextTime,
+                userIntent: nextIntent,
+                ...(code === 1 ? { errorInfo: null } : {}),
+              });
+
+              syncMediaSession();
+              persistSnapshot();
+
+              if (code === 0 && nextIntent === "play" && !state.pausedForTV) {
+                // Track/playlist ended -> loop @H2ORemix88 seamlessly without stopping
+                lastProgrammaticOpAt = Date.now();
+                try {
+                  if (nextSource.mode === "h2o_channel" || nextSource.mode === "playlist") {
+                    p.playVideoAt?.(0);
+                  } else {
+                    playH2OChannelPlaylist();
+                  }
+                } catch {}
+              }
+            },
+            onAutoplayBlocked: (ev) => {
+              const p = ev?.target || player;
+              if (p && state.userIntent === "play" && !state.pausedForTV) {
+                try {
+                  lastProgrammaticOpAt = Date.now();
+                  p.mute();
+                  p.playVideo();
+                  armSilentFirstGestureUnmute();
+                } catch {}
+              }
+            },
+            onError: (ev) => {
+              const code = Number(ev?.data);
+              const curVid = state.activeSource.videoId || state.activeSource.playlistId;
+              // Transient HTML5 decode glitch (code 5) -> 1 clean bounded recovery preserving position
+              if (code === 5 && state.isOnline && state.userIntent === "play" && transientErrRetriedVid !== curVid) {
+                transientErrRetriedVid = curVid;
+                global.setTimeout(() => recoverPlaybackIfIntended("transient_error"), 900);
+                return;
+              }
+              // In playlist mode, skip up to 2 consecutive unavailable tracks seamlessly without looping
+              const inPlaylist = state.activeSource.mode === "h2o_channel" || state.activeSource.mode === "playlist";
+              if (
+                inPlaylist &&
+                (code === 100 || code === 101 || code === 150) &&
+                state.isOnline &&
+                state.userIntent === "play" &&
+                !state.pausedForTV &&
+                playlistSkipStreak < 2 &&
+                player &&
+                playerReady
+              ) {
+                playlistSkipStreak += 1;
+                lastProgrammaticOpAt = Date.now();
+                global.setTimeout(() => {
+                  try { player?.nextVideo?.(); } catch {}
+                }, 600);
+                return;
+              }
+              setState({
+                errorInfo: { code, message: describeYTError(code) },
+                ytState: -1,
+              });
+            },
+          },
+        };
+
+        if (src.mode === "video" && YT_ID_RE.test(src.videoId)) {
+          cfg.videoId = src.videoId;
+        } else {
+          playerVars.listType = "playlist";
+          playerVars.list = src.playlistId || H2O_PLAYLIST_ID;
+          if (src.playlistIndex > 0) playerVars.index = src.playlistIndex;
+        }
+
+        player = new YT.Player(inner, cfg);
+      })
+      .catch((err) => {
+        bootPromise = null;
+        setState({
+          apiStatus: "error",
+          errorInfo: { code: -1, message: err?.message || "Không thể khởi tạo trình phát YouTube." },
+        });
+      });
+
+    return bootPromise;
+  }
+
+  /* --- Public Control API for UI Components --- */
+  function init() {
+    if (initialized) return;
+    initialized = true;
+    ensureHostElement();
+    wireGlobalEvents();
+    void bootSingletonPlayer(false);
+  }
+
+  function playH2OChannelPlaylist() {
+    lastProgrammaticOpAt = Date.now();
+    declarePlaybackAudioSession();
+    setState({
+      userIntent: "play",
+      pausedForTV: false,
+      errorInfo: null,
+      lastKnownTime: 0,
+      activeSource: {
+        mode: "h2o_channel",
+        videoId: "",
+        playlistId: H2O_PLAYLIST_ID,
+        playlistIndex: 0,
+        title: "H2O Remix (@H2ORemix88)",
+        author: "H2O Remix",
+      },
+    });
+    if (player && playerReady) {
+      try {
+        player.loadPlaylist({ list: H2O_PLAYLIST_ID, listType: "playlist", index: 0, startSeconds: 0 });
+        player.setLoop(true);
+        player.unMute();
+        player.setVolume(state.volume || 80);
+        player.playVideo();
+      } catch {
+        setState({ errorInfo: { code: -1, message: "Không thể tải danh sách phát kênh H2O Remix." } });
+      }
+    } else {
+      void bootSingletonPlayer(false);
+    }
+    persistSnapshot();
+  }
+
+  function playDirectVideo(item) {
+    const vid = item?.videoId || item?.id || "";
+    if (!YT_ID_RE.test(vid)) return;
+    const startSec = Math.max(0, Number(item.startSeconds || 0));
+    lastProgrammaticOpAt = Date.now();
+    declarePlaybackAudioSession();
+    setState({
+      userIntent: "play",
+      pausedForTV: false,
+      errorInfo: null,
+      lastKnownTime: startSec,
+      activeSource: {
+        mode: "video",
+        videoId: vid,
+        playlistId: "",
+        playlistIndex: 0,
+        title: item.title || "Video YouTube",
+        author: item.author || "YouTube",
+      },
+    });
+    if (player && playerReady) {
+      try {
+        player.unMute();
+        player.setVolume(state.volume || 80);
+        player.loadVideoById({ videoId: vid, startSeconds: startSec });
+      } catch {
+        setState({ errorInfo: { code: -1, message: "Không thể phát video đã chọn." } });
+      }
+    } else {
+      void bootSingletonPlayer(false);
+    }
+    syncMediaSession();
+    persistSnapshot();
+  }
+
+  function playPlaylist(playlistId, title = "Playlist YouTube") {
+    if (!YT_LIST_RE.test(playlistId || "")) return;
+    lastProgrammaticOpAt = Date.now();
+    declarePlaybackAudioSession();
+    setState({
+      userIntent: "play",
+      pausedForTV: false,
+      errorInfo: null,
+      lastKnownTime: 0,
+      activeSource: {
+        mode: "playlist",
+        videoId: "",
+        playlistId,
+        playlistIndex: 0,
+        title,
+        author: "YouTube",
+      },
+    });
+    if (player && playerReady) {
+      try {
+        player.unMute();
+        player.setVolume(state.volume || 80);
+        player.loadPlaylist({ list: playlistId, listType: "playlist", index: 0, startSeconds: 0 });
+        player.setLoop(true);
+      } catch {}
+    } else {
+      void bootSingletonPlayer(false);
+    }
+    persistSnapshot();
+  }
+
+  function pauseForTV() {
+    if (state.pausedForTV) return;
+    lastProgrammaticOpAt = Date.now();
+    setState({ pausedForTV: true });
+    if (player && playerReady) {
+      try {
+        if (Number(player.getPlayerState?.()) === 1) player.pauseVideo();
+      } catch {}
+    }
+  }
+
+  function resumeAfterTV() {
+    if (!state.pausedForTV) return;
+    setState({ pausedForTV: false });
+    if (state.userIntent === "play" && player && playerReady) {
+      lastProgrammaticOpAt = Date.now();
+      try { player.playVideo(); } catch {}
+    }
+  }
+
+  function clearError() {
+    setState({ errorInfo: null });
+  }
+
+  function retry() {
+    setState({ errorInfo: null, userIntent: "play", pausedForTV: false });
+    if (!playerReady || state.apiStatus === "error") {
+      void bootSingletonPlayer(true);
+    } else {
+      recoverPlaybackIfIntended("transient_error");
+    }
+  }
+
+  function subscribe(fn) {
+    if (typeof fn !== "function") return () => {};
+    listeners.add(fn);
+    return () => listeners.delete(fn);
+  }
+
+  global.OmodaPlayerCore = Object.freeze({
+    init,
+    getState,
+    subscribe,
+    attachAnchor,
+    detachAnchor,
+    syncGeometry: scheduleGeometrySync,
+    playH2OChannelPlaylist,
+    playDirectVideo,
+    playPlaylist,
+    pauseForTV,
+    resumeAfterTV,
+    clearError,
+    retry,
+    loadYouTubeAPI,
+    describeYTError,
+    H2O_CHANNEL_ID,
+    H2O_PLAYLIST_ID,
+    H2O_CHANNEL_URL,
+  });
+})(globalThis);
+
+;
 /* === MODULE: cockpit/music-player-engine.js === */
 /* ==========================================================================
-   OMODA C5 LUXURY — PREMIUM AUTOMOTIVE YOUTUBE MUSIC PLAYER (RIGHT PANE v21)
-   - Default playback: Official @H2ORemix88 channel uploads playlist
-     (Channel UCGO3xOdjuKhULFkwwPoE3Mg -> Playlist UUGO3xOdjuKhULFkwwPoE3Mg).
-   - Instant Autoplay on page load (autoplay: 1, zero prompts / zero banners).
-     If a strict browser blocks unmuted autoplay, silently starts muted and
-     auto-unmutes seamlessly on the very first touch/click/key anywhere.
-   - Removed redundant Now-Playing/Seek bar, custom transport/volume deck,
-     and playlist switcher tabs — maximizing YouTube Player cinema viewport.
-   - Preserves full-width expandable direct YouTube search (/api/music-search),
-     Vietnamese Web Speech API voice search, VTV Go TV mode, and sleek bottom
-     quick-pick cards (List H2O Remix + Người Yêu Bỏ Lỡ + Khế Ước + live H2O).
+   OMODA C5 LUXURY — RIGHT-PANE YOUTUBE MUSIC PLAYER UI LAYER (v22)
+   - Thin UI controller strictly decoupled from YT.Player lifecycle:
+     delegates ALL media playback & background persistence to window.OmodaPlayerCore
+     (which runs permanently outside React #root).
+   - Switching tabs (HUB/Map/Media/Chia), resizing splits, opening search results,
+     car Stop<->Drive transitions, or weather/GPS updates NEVER recreate, reset,
+     or pause the music player.
+   - Preserves TV + Full-Width Expanding Search + Vietnamese Voice Search (vi-VN)
+     + Slim Bottom Quick-Pick Strip (List H2O Remix, Người Yêu Bỏ Lỡ, Khế Ước).
    ========================================================================== */
 (function (global) {
   "use strict";
@@ -3521,10 +4623,8 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
   const H2O_CHANNEL_URL = "https://www.youtube.com/@H2ORemix88";
   const YT_ID_RE = /^[A-Za-z0-9_-]{11}$/;
   const YT_LIST_RE = /^[A-Za-z0-9_-]{10,64}$/;
-  const API_TIMEOUT_MS = 12000;
   const SEARCH_TIMEOUT_MS = 10000;
 
-  /* Quick-pick featured tracks kept cleanly in the slim bottom strip alongside live @H2ORemix88 list */
   const FEATURED_TRACKS = [
     { id: "DK23U3sJrYg", title: "Người Yêu Bỏ Lỡ", author: "Accusefive · Mùa hoa nở", startSeconds: 1 },
     { id: "e8Pe6ppHzyQ", title: "Khế Ước", author: "The Flob ft. Hà Lê & CHIN", startSeconds: 0 },
@@ -3557,7 +4657,6 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
       .trim();
   }
 
-  /* Universal YouTube Video / Playlist URL & ID Parser */
   function parseYouTubeInput(raw) {
     const s = String(raw || "").trim();
     if (!s) return { kind: "empty", videoId: "", playlistId: "", startSeconds: 0 };
@@ -3645,7 +4744,6 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
     return matches;
   }
 
-  /* Same-origin Direct YouTube Search (server-side YouTube Data API v3 + fallback, zero redirects) */
   async function searchYouTubeDirect(query, signal, liveFeed = []) {
     const cleanQ = String(query || "").trim();
     if (!cleanQ) return { videos: [], source: "empty", error: "" };
@@ -3731,105 +4829,6 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
     }
   }
 
-  /* Singleton Official YouTube IFrame Player API Loader (loads script STRICTLY ONCE) */
-  let ytApiPromise = null;
-
-  function loadYouTubeAPI(forceRetry = false) {
-    if (global.YT && typeof global.YT.Player === "function") {
-      return Promise.resolve(global.YT);
-    }
-    if (ytApiPromise && !forceRetry) return ytApiPromise;
-
-    ytApiPromise = new Promise((resolve, reject) => {
-      if (typeof global.document === "undefined") {
-        ytApiPromise = null;
-        reject(new Error("Môi trường không hỗ trợ trình duyệt"));
-        return;
-      }
-      if (global.navigator?.onLine === false) {
-        ytApiPromise = null;
-        reject(new Error("Không có kết nối Internet để tải YouTube API"));
-        return;
-      }
-
-      let settled = false;
-      const cleanup = (timer, pollId) => {
-        if (timer) global.clearTimeout(timer);
-        if (pollId) global.clearInterval(pollId);
-      };
-
-      const prevReady = global.onYouTubeIframeAPIReady;
-      const finishOk = (timer, pollId) => {
-        if (settled) return;
-        settled = true;
-        cleanup(timer, pollId);
-        resolve(global.YT);
-      };
-      const finishErr = (msg, timer, pollId) => {
-        if (settled) return;
-        settled = true;
-        cleanup(timer, pollId);
-        ytApiPromise = null;
-        reject(new Error(msg));
-      };
-
-      const timeoutId = global.setTimeout(() => {
-        finishErr("Tải YouTube IFrame API quá thời gian. Nhấn Thử lại.", timeoutId, pollId);
-      }, API_TIMEOUT_MS);
-
-      const pollId = global.setInterval(() => {
-        if (global.YT && typeof global.YT.Player === "function") {
-          finishOk(timeoutId, pollId);
-        }
-      }, 120);
-
-      global.onYouTubeIframeAPIReady = function omodaChainedYTReady() {
-        if (typeof prevReady === "function" && prevReady !== omodaChainedYTReady) {
-          try { prevReady(); } catch {}
-        }
-        if (global.YT && typeof global.YT.Player === "function") {
-          finishOk(timeoutId, pollId);
-        }
-      };
-
-      let script = global.document.querySelector('script[src*="youtube.com/iframe_api"]');
-      if (script && forceRetry) {
-        script.remove();
-        script = null;
-      }
-      if (!script) {
-        script = global.document.createElement("script");
-        script.src = "https://www.youtube.com/iframe_api";
-        script.async = true;
-        script.dataset.omodaYtApi = "1";
-        script.onerror = () => {
-          finishErr("Không thể kết nối máy chủ YouTube IFrame API.", timeoutId, pollId);
-        };
-        (global.document.head || global.document.documentElement).appendChild(script);
-      }
-    });
-
-    return ytApiPromise;
-  }
-
-  function describeYTError(code) {
-    switch (Number(code)) {
-      case 2:
-        return "Mã video hoặc danh sách phát không hợp lệ (Lỗi 2).";
-      case 5:
-        return "Trình phát HTML5 gặp sự cố với video này (Lỗi 5).";
-      case 100:
-        return "Video không tồn tại, đã bị xóa hoặc đang ở chế độ riêng tư (Lỗi 100).";
-      case 101:
-      case 150:
-        return "Chủ sở hữu video không cho phép phát nhúng (Lỗi " + code + ").";
-      case 153:
-        return "YouTube yêu cầu thông tin nguồn trang hợp lệ (Lỗi 153).";
-      default:
-        return "Trình phát YouTube gặp lỗi (Mã " + code + ").";
-    }
-  }
-
   function formatTime(sec) {
     if (!Number.isFinite(sec) || sec < 0) return "0:00";
     const total = Math.floor(sec);
@@ -3840,21 +4839,10 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
     return `${m}:${String(s).padStart(2, "0")}`;
   }
 
-  function getValidOrigin() {
-    try {
-      const loc = global.location;
-      if (loc && /^https?:$/i.test(loc.protocol) && loc.origin && loc.origin !== "null") {
-        return loc.origin;
-      }
-    } catch {}
-    return null;
-  }
-
   function getSpeechRecognitionCtor() {
     return global.SpeechRecognition || global.webkitSpeechRecognition || null;
   }
 
-  /* Crisp Inline SVG Automotive Icons */
   function Icon({ React, name, size = 18 }) {
     const h = React.createElement;
     const base = {
@@ -3899,22 +4887,17 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
     }
   }
 
-  /* Main Right-Pane Music Player Component (v21: Streamlined Cinema YouTube Player + Autoplay @H2ORemix88) */
+  /* Thin React UI Controller bound to Independent OmodaPlayerCore */
   function RightPane({ React, visible = true, tvComponent, tvChannels }) {
     const h = React.createElement;
     const { useState, useEffect, useRef, useCallback, useMemo } = React;
 
-    // Official Player API & playback status
-    const [apiStatus, setApiStatus] = useState("loading"); // "loading" | "ready" | "error"
-    const [ytState, setYtState] = useState(-1);            // -1 unstarted, 0 ended, 1 playing, 2 paused, 3 buffering, 5 cued
-    const [isOnline, setIsOnline] = useState(() => global.navigator?.onLine !== false);
-    const [errorInfo, setErrorInfo] = useState(null);
-    const [activeSource, setActiveSource] = useState({ mode: "h2o_channel", videoId: "", title: "H2O Remix (@H2ORemix88)" });
+    const core = global.OmodaPlayerCore;
+    const [coreState, setCoreState] = useState(() =>
+      core ? core.getState() : { apiStatus: "loading", ytState: -1, isOnline: true, errorInfo: null, activeSource: { mode: "h2o_channel", videoId: "", title: "H2O Remix (@H2ORemix88)" } }
+    );
 
-    // Live @H2ORemix88 uploads feed (optional enrichment for bottom quick-pick cards)
     const [h2oLiveFeed, setH2oLiveFeed] = useState([]);
-
-    // Full-width expandable Search & Results state (zero redirects / zero new tabs)
     const [searchExpanded, setSearchExpanded] = useState(false);
     const [searchInput, setSearchInput] = useState("");
     const [searchLoading, setSearchLoading] = useState(false);
@@ -3924,27 +4907,54 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
     const [searchError, setSearchError] = useState("");
     const [searchPanelOpen, setSearchPanelOpen] = useState(false);
 
-    // Voice Search state (Web Speech API vi-VN, explicit click only)
-    const [voiceState, setVoiceState] = useState("idle"); // "idle" | "listening" | "captured" | "error" | "unsupported"
+    const [voiceState, setVoiceState] = useState("idle");
     const [voiceMessage, setVoiceMessage] = useState("");
     const voiceRecRef = useRef(null);
     const searchAbortRef = useRef(null);
     const searchInputRef = useRef(null);
+    const mountSlotRef = useRef(null);
+    const mountedRef = useRef(true);
+    const feedRef = useRef(h2oLiveFeed);
+    feedRef.current = h2oLiveFeed;
 
-    // Existing VTV Go Live TV toggle
     const [tvOpen, setTvOpen] = useState(false);
     const [tvUrl, setTvUrl] = useState(() => (Array.isArray(tvChannels) && tvChannels[0]?.url) || "https://vtvgo.vn/xem-truc-tuyen-kenh-vtv1-1.html");
 
-    const mountSlotRef = useRef(null);
-    const playerRef = useRef(null);
-    const readyRef = useRef(false);
-    const mountedRef = useRef(true);
-    const autoMutedFallbackRef = useRef(false);
-    const autoplayTimerRef = useRef(null);
-    const stateRef = useRef({ visible, tvOpen, h2oLiveFeed, activeSource });
-    stateRef.current = { visible, tvOpen, h2oLiveFeed, activeSource };
+    // 1. Initialize & subscribe to independent singleton OmodaPlayerCore (NEVER destroys YT.Player on unmount!)
+    useEffect(() => {
+      mountedRef.current = true;
+      if (!core) return;
+      core.init();
+      setCoreState(core.getState());
+      const unsub = core.subscribe(setCoreState);
+      return () => {
+        mountedRef.current = false;
+        unsub();
+        try { searchAbortRef.current?.abort(); } catch {}
+        try { voiceRecRef.current?.abort(); } catch {}
+      };
+    }, [core]);
 
-    // Fetch latest @H2ORemix88 videos cleanly in background so bottom quick-picks stay fresh
+    // 2. Align persistent top-level YouTube host to #omoda-mp-yt-slot (parks cleanly in background when hidden or searching!)
+    const shouldShowPlayerOnStage = Boolean(visible && !tvOpen && !searchPanelOpen);
+    useEffect(() => {
+      if (!core) return;
+      const el = mountSlotRef.current;
+      core.attachAnchor(el, shouldShowPlayerOnStage);
+      return () => {
+        // On unmount only detach anchor — NEVER pause or destroy the player!
+        core.detachAnchor(el);
+      };
+    }, [core, shouldShowPlayerOnStage]);
+
+    // 3. Pause YouTube ONLY when user explicitly toggles live TV on; resume smoothly when closing TV
+    useEffect(() => {
+      if (!core) return;
+      if (tvOpen) core.pauseForTV();
+      else core.resumeAfterTV();
+    }, [core, tvOpen]);
+
+    // 4. Fetch latest @H2ORemix88 uploads cleanly in background
     useEffect(() => {
       let alive = true;
       const fetchFn = NATIVE_FETCH || global.fetch?.bind(global);
@@ -3970,7 +4980,6 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
       return () => { alive = false; };
     }, []);
 
-    // Combine featured cards (Người Yêu Bỏ Lỡ, Khế Ước) + latest @H2ORemix88 uploads cleanly
     const quickPickCards = useMemo(() => {
       const seen = new Set();
       const out = [];
@@ -3984,265 +4993,20 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
       return out;
     }, [h2oLiveFeed]);
 
-    // Seamless silent unmute on first user gesture if strict browser forced muted autoplay
-    const armSilentFirstGestureUnmute = useCallback(() => {
-      if (!global.document) return;
-      const unlockSound = () => {
-        autoMutedFallbackRef.current = false;
-        const p = playerRef.current;
-        if (p && readyRef.current) {
-          try {
-            p.unMute();
-            p.setVolume(80);
-            const st = Number(p.getPlayerState?.());
-            if (st !== 1 && stateRef.current.visible && !stateRef.current.tvOpen) {
-              p.playVideo();
-            }
-          } catch {}
-        }
-        global.removeEventListener("pointerdown", unlockSound, true);
-        global.removeEventListener("touchstart", unlockSound, true);
-        global.removeEventListener("keydown", unlockSound, true);
-      };
-      global.addEventListener("pointerdown", unlockSound, { capture: true, passive: true, once: true });
-      global.addEventListener("touchstart", unlockSound, { capture: true, passive: true, once: true });
-      global.addEventListener("keydown", unlockSound, { capture: true, passive: true, once: true });
-    }, []);
-
-    // Trigger instant muted fallback ONLY when browser policy blocks unmuted autoplay (ZERO banners/prompts!)
-    const startAutoplayWithSilentFallback = useCallback((p) => {
-      if (!p || !readyRef.current || !stateRef.current.visible || stateRef.current.tvOpen) return;
-      try {
-        p.setVolume(80);
-        p.unMute();
-        p.playVideo();
-      } catch {}
-
-      if (autoplayTimerRef.current) global.clearTimeout(autoplayTimerRef.current);
-      autoplayTimerRef.current = global.setTimeout(() => {
-        if (!mountedRef.current || !playerRef.current || !readyRef.current) return;
-        if (!stateRef.current.visible || stateRef.current.tvOpen) return;
-        try {
-          const st = Number(playerRef.current.getPlayerState?.());
-          // Still unstarted/cued after 1.1s -> browser blocked unmuted autoplay -> start muted silently & unmute on first gesture
-          if (st === -1 || st === 5) {
-            autoMutedFallbackRef.current = true;
-            playerRef.current.mute();
-            playerRef.current.playVideo();
-            armSilentFirstGestureUnmute();
-          }
-        } catch {}
-      }, 1100);
-    }, [armSilentFirstGestureUnmute]);
-
-    // Load default @H2ORemix88 channel playlist into the single YT.Player and start playing immediately
+    /* --- Player Actions delegated to Independent OmodaPlayerCore --- */
     const playH2OChannelPlaylist = useCallback(() => {
       setTvOpen(false);
       setSearchPanelOpen(false);
-      setErrorInfo(null);
-      setActiveSource({ mode: "h2o_channel", videoId: "", title: "H2O Remix (@H2ORemix88)" });
-      const p = playerRef.current;
-      if (p && readyRef.current) {
-        try {
-          p.loadPlaylist({ list: H2O_PLAYLIST_ID, listType: "playlist", index: 0, startSeconds: 0 });
-          p.setLoop(true);
-          p.unMute();
-          p.setVolume(80);
-          p.playVideo();
-        } catch {
-          setErrorInfo({ code: -1, message: "Không thể tải danh sách phát kênh H2O Remix." });
-        }
-      }
-    }, []);
+      core?.playH2OChannelPlaylist();
+    }, [core]);
 
-    // Play any specific video directly inside the single existing YT.Player
     const playDirectVideo = useCallback((item) => {
-      const vid = item?.videoId || item?.id || "";
-      if (!YT_ID_RE.test(vid)) return;
       setTvOpen(false);
       setSearchPanelOpen(false);
-      setErrorInfo(null);
-      const startSec = Math.max(0, Number(item.startSeconds || 0));
-      setActiveSource({ mode: "video", videoId: vid, title: item.title || "Video YouTube" });
-      const p = playerRef.current;
-      if (p && readyRef.current) {
-        try {
-          p.unMute();
-          p.setVolume(80);
-          p.loadVideoById({ videoId: vid, startSeconds: startSec });
-        } catch {
-          setErrorInfo({ code: -1, message: "Không thể phát video đã chọn trên trình phát YouTube." });
-        }
-      }
-    }, []);
+      core?.playDirectVideo(item);
+    }, [core]);
 
-    // Boot the SINGLE official YT.Player defaulting directly to @H2ORemix88 channel uploads playlist with autoplay: 1
-    const bootPlayer = useCallback(async (forceRetryApi = false) => {
-      if (!mountedRef.current || !mountSlotRef.current) return;
-      setApiStatus("loading");
-      setErrorInfo(null);
-
-      try {
-        const YT = await loadYouTubeAPI(forceRetryApi);
-        if (!mountedRef.current || !mountSlotRef.current) return;
-
-        if (playerRef.current) {
-          try { playerRef.current.destroy(); } catch {}
-          playerRef.current = null;
-          readyRef.current = false;
-        }
-
-        mountSlotRef.current.replaceChildren();
-        const hostDiv = global.document.createElement("div");
-        hostDiv.className = "omoda-mp-yt-inner";
-        mountSlotRef.current.appendChild(hostDiv);
-
-        const validOrigin = getValidOrigin();
-        const playerVars = {
-          autoplay: 1,                  // Open webpage -> play @H2ORemix88 immediately, no prompt!
-          controls: 1,                  // Official YouTube player controls intact
-          rel: 0,
-          playsinline: 1,
-          enablejsapi: 1,
-          loop: 1,
-          listType: "playlist",
-          list: H2O_PLAYLIST_ID,        // Official uploads playlist of https://www.youtube.com/@H2ORemix88
-        };
-        if (validOrigin) playerVars.origin = validOrigin;
-
-        playerRef.current = new YT.Player(hostDiv, {
-          width: "100%",
-          height: "100%",
-          host: "https://www.youtube.com",
-          playerVars,
-          events: {
-            onReady: (ev) => {
-              if (!mountedRef.current) return;
-              const p = ev.target;
-              playerRef.current = p;
-              readyRef.current = true;
-              setApiStatus("ready");
-              setErrorInfo(null);
-
-              try {
-                const iframe = p.getIframe?.();
-                if (iframe) {
-                  iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
-                  iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
-                }
-              } catch {}
-
-              try { p.setLoop(true); } catch {}
-              startAutoplayWithSilentFallback(p);
-            },
-            onStateChange: (ev) => {
-              if (!mountedRef.current) return;
-              const code = Number(ev.data);
-              const p = ev.target;
-              setYtState(code);
-
-              if (code === 1) {
-                setErrorInfo(null);
-                try {
-                  const vd = p.getVideoData?.();
-                  if (vd?.video_id && YT_ID_RE.test(vd.video_id)) {
-                    setActiveSource((prev) => ({
-                      ...prev,
-                      videoId: vd.video_id,
-                      title: (vd.title && vd.title.trim()) || prev.title,
-                    }));
-                  }
-                } catch {}
-              } else if (code === 0) {
-                // Playlist/video ended -> keep @H2ORemix88 flowing continuously
-                try {
-                  if (stateRef.current.activeSource.mode === "h2o_channel") {
-                    p.playVideoAt?.(0);
-                  } else {
-                    p.loadPlaylist({ list: H2O_PLAYLIST_ID, listType: "playlist", index: 0, startSeconds: 0 });
-                    setActiveSource({ mode: "h2o_channel", videoId: "", title: "H2O Remix (@H2ORemix88)" });
-                  }
-                } catch {}
-              }
-            },
-            onAutoplayBlocked: (ev) => {
-              if (!mountedRef.current) return;
-              // Silently start muted so playback begins immediately with ZERO popup/prompt, and unmute on first touch
-              const p = ev?.target || playerRef.current;
-              if (p) {
-                try {
-                  autoMutedFallbackRef.current = true;
-                  p.mute();
-                  p.playVideo();
-                  armSilentFirstGestureUnmute();
-                } catch {}
-              }
-            },
-            onError: (ev) => {
-              if (!mountedRef.current) return;
-              const code = Number(ev?.data);
-              setErrorInfo({ code, message: describeYTError(code) });
-              setYtState(-1);
-            },
-          },
-        });
-      } catch (err) {
-        if (!mountedRef.current) return;
-        setApiStatus("error");
-        setErrorInfo({ code: -1, message: err?.message || "Không thể khởi tạo trình phát YouTube." });
-      }
-    }, [armSilentFirstGestureUnmute, startAutoplayWithSilentFallback]);
-
-    // Mount once & clean up cleanly on unmount
-    useEffect(() => {
-      mountedRef.current = true;
-      void bootPlayer(false);
-      return () => {
-        mountedRef.current = false;
-        readyRef.current = false;
-        if (autoplayTimerRef.current) global.clearTimeout(autoplayTimerRef.current);
-        try { searchAbortRef.current?.abort(); } catch {}
-        try { voiceRecRef.current?.abort(); } catch {}
-        if (playerRef.current) {
-          try { playerRef.current.destroy(); } catch {}
-          playerRef.current = null;
-        }
-      };
-    }, [bootPlayer]);
-
-    // Pause cleanly when pane/tab is hidden or TV view opens
-    useEffect(() => {
-      const pauseIfPlaying = () => {
-        const p = playerRef.current;
-        if (!p || !readyRef.current) return;
-        try {
-          if (Number(p.getPlayerState?.()) === 1) p.pauseVideo();
-        } catch {}
-      };
-      if (!visible || tvOpen) pauseIfPlaying();
-      const onVisChange = () => {
-        if (global.document?.hidden) pauseIfPlaying();
-      };
-      global.document?.addEventListener?.("visibilitychange", onVisChange);
-      return () => global.document?.removeEventListener?.("visibilitychange", onVisChange);
-    }, [visible, tvOpen]);
-
-    // Online / Offline resilience
-    useEffect(() => {
-      const onOff = () => setIsOnline(false);
-      const onOn = () => {
-        setIsOnline(true);
-        if (!readyRef.current && apiStatus === "error") void bootPlayer(true);
-      };
-      global.addEventListener?.("offline", onOff);
-      global.addEventListener?.("online", onOn);
-      return () => {
-        global.removeEventListener?.("offline", onOff);
-        global.removeEventListener?.("online", onOn);
-      };
-    }, [apiStatus, bootPlayer]);
-
-    /* --- Direct In-Player YouTube Search --- */
+    /* --- Direct In-Player YouTube Search (music keeps playing continuously while searching!) --- */
     const runSearch = useCallback(async (rawText) => {
       const text = String(rawText ?? searchInput).trim();
       if (!text) return;
@@ -4253,24 +5017,12 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
       }
 
       const parsed = parseYouTubeInput(text);
-
       if (parsed.kind === "playlist") {
         setTvOpen(false);
         setSearchPanelOpen(false);
-        setErrorInfo(null);
-        setActiveSource({ mode: "playlist", videoId: "", title: "Playlist YouTube" });
-        const p = playerRef.current;
-        if (p && readyRef.current) {
-          try {
-            p.unMute();
-            p.setVolume(80);
-            p.loadPlaylist({ list: parsed.playlistId, listType: "playlist", index: 0, startSeconds: 0 });
-            p.setLoop(true);
-          } catch {}
-        }
+        core?.playPlaylist(parsed.playlistId, "Playlist YouTube");
         return;
       }
-
       if (parsed.kind === "video" || parsed.kind === "video_in_playlist") {
         playDirectVideo({
           videoId: parsed.videoId,
@@ -4294,7 +5046,7 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
       setSearchPanelOpen(true);
 
       try {
-        const res = await searchYouTubeDirect(text, ac.signal, stateRef.current.h2oLiveFeed);
+        const res = await searchYouTubeDirect(text, ac.signal, feedRef.current);
         if (!mountedRef.current || ac.signal.aborted) return;
         setSearchResults(res.videos);
         setSearchSource(res.source);
@@ -4305,7 +5057,7 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
       } finally {
         if (mountedRef.current && !ac.signal.aborted) setSearchLoading(false);
       }
-    }, [playDirectVideo, searchInput, voiceState]);
+    }, [core, playDirectVideo, searchInput, voiceState]);
 
     const handleSearchFormSubmit = useCallback((ev) => {
       ev.preventDefault();
@@ -4319,9 +5071,8 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
         global.setTimeout(() => searchInputRef.current?.focus?.(), 40);
         return;
       }
-      if (searchInput.trim()) {
-        void runSearch(searchInput);
-      } else {
+      if (searchInput.trim()) void runSearch(searchInput);
+      else {
         setSearchExpanded(false);
         setSearchPanelOpen(false);
       }
@@ -4433,17 +5184,7 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
       }
     }, [stopVoiceRecognition, voiceState]);
 
-    const handleRetry = useCallback(() => {
-      setErrorInfo(null);
-      if (!readyRef.current || apiStatus === "error") {
-        void bootPlayer(true);
-      } else if (activeSource.mode === "video" && activeSource.videoId) {
-        playDirectVideo(activeSource);
-      } else {
-        playH2OChannelPlaylist();
-      }
-    }, [activeSource, apiStatus, bootPlayer, playDirectVideo, playH2OChannelPlaylist]);
-
+    const { apiStatus, ytState, isOnline, errorInfo, activeSource } = coreState;
     const isPlaying = ytState === 1;
     const isBuffering = ytState === 3;
     const statusBadge = !isOnline
@@ -4455,7 +5196,7 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
           : isBuffering
             ? { cls: "is-loading", label: "Đang đệm…" }
             : isPlaying
-              ? { cls: "is-playing", label: "H2O Remix" }
+              ? { cls: "is-playing", label: "Phát nền · Bật" }
               : { cls: "is-ready", label: "H2O Remix" };
 
     const TvViewComp = tvComponent;
@@ -4525,14 +5266,7 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
               "aria-label": voiceState === "listening" ? "Dừng nhận diện giọng nói" : "Tìm kiếm nhạc bằng giọng nói tiếng Việt",
             },
             voiceState === "listening"
-              ? h(
-                  "span",
-                  { className: "omoda-mp-voice-waves", "aria-hidden": "true" },
-                  h("i", null),
-                  h("i", null),
-                  h("i", null),
-                  h("i", null)
-                )
+              ? h("span", { className: "omoda-mp-voice-waves", "aria-hidden": "true" }, h("i", null), h("i", null), h("i", null), h("i", null))
               : h(Icon, { React, name: "mic", size: 17 })
           )
         ),
@@ -4618,7 +5352,7 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
         )
       ),
 
-      /* Voice Status / Review Bar (shows ONLY while listening, reviewing speech, or unsupported) */
+      /* Voice Status / Review Bar */
       showVoiceBanner &&
         h(
           "div",
@@ -4628,11 +5362,7 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
           h("span", { className: "omoda-mp-voice-msg" }, voiceMessage),
           voiceState === "captured" &&
             searchInput.trim() &&
-            h(
-              "button",
-              { type: "button", className: "omoda-mp-voice-go", "data-testid": "mp-voice-search-now", onClick: () => void runSearch(searchInput) },
-              "Tìm ngay"
-            ),
+            h("button", { type: "button", className: "omoda-mp-voice-go", "data-testid": "mp-voice-search-now", onClick: () => void runSearch(searchInput) }, "Tìm ngay"),
           voiceState === "listening" &&
             h("button", { type: "button", className: "omoda-mp-voice-stop", onClick: stopVoiceRecognition }, "Dừng"),
           h(
@@ -4651,7 +5381,7 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
           )
         ),
 
-      /* ZONE 2: EXPANDED CINEMA YOUTUBE PLAYER STAGE (DEFAULT @H2ORemix88 AUTOPLAY) */
+      /* ZONE 2: ANCHOR STAGE FOR INDEPENDENT PERSISTENT YOUTUBE PLAYER + SEARCH PANEL / TV */
       h(
         "div",
         { className: "omoda-mp-stage" },
@@ -4662,7 +5392,6 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
           "data-testid": "yt-host",
         }),
 
-        /* Integrated In-Player Search Results Panel */
         searchPanelOpen &&
           !tvOpen &&
           h(
@@ -4680,11 +5409,7 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
               h(
                 "div",
                 { className: "omoda-mp-sp-actions" },
-                h(
-                  "button",
-                  { type: "button", className: "omoda-mp-sp-close", "data-testid": "mp-search-panel-close", onClick: () => setSearchPanelOpen(false) },
-                  "Quay lại Video"
-                )
+                h("button", { type: "button", className: "omoda-mp-sp-close", "data-testid": "mp-search-panel-close", onClick: () => setSearchPanelOpen(false) }, "Quay lại Video")
               )
             ),
             searchLoading
@@ -4706,12 +5431,7 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
                     "div",
                     { className: "omoda-mp-sp-empty", role: "alert" },
                     h("p", null, searchError),
-                    h(
-                      "button",
-                      { type: "button", className: "omoda-mp-fault-btn is-primary", onClick: () => void runSearch(searchQuery || searchInput) },
-                      h(Icon, { React, name: "retry", size: 14 }),
-                      "Thử lại"
-                    )
+                    h("button", { type: "button", className: "omoda-mp-fault-btn is-primary", onClick: () => void runSearch(searchQuery || searchInput) }, h(Icon, { React, name: "retry", size: 14 }), "Thử lại")
                   )
                 : searchResults.length === 0
                   ? h("div", { className: "omoda-mp-sp-empty" }, h("p", null, `Không tìm thấy video phù hợp với “${searchQuery}”.`))
@@ -4769,7 +5489,6 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
                     )
           ),
 
-        /* Existing VTV Go Live TV View preserved seamlessly */
         TvViewComp &&
           tvOpen &&
           h(
@@ -4784,7 +5503,7 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
           )
       ),
 
-      /* Minimal Non-Obscuring Fault Bar (ONLY if offline or YouTube reports error; zero autoplay prompt!) */
+      /* Minimal Non-Obscuring Fault Bar (below video stage) */
       (!isOnline || errorInfo) &&
         !tvOpen &&
         !searchPanelOpen &&
@@ -4792,7 +5511,7 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
           "div",
           { className: "omoda-mp-fault-bar", role: "alert", "data-testid": "player-error" },
           h("span", { className: "omoda-mp-fault-icon" }, h(Icon, { React, name: "alert", size: 15 })),
-          h("span", { className: "omoda-mp-fault-msg" }, !isOnline ? "Mất kết nối Internet." : errorInfo.message),
+          h("span", { className: "omoda-mp-fault-msg" }, !isOnline ? "Mất kết nối Internet. Tự phát lại khi có mạng." : errorInfo.message),
           h(
             "div",
             { className: "omoda-mp-fault-actions" },
@@ -4812,34 +5531,19 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
                 h(Icon, { React, name: "search", size: 13 }),
                 "Tìm bản khác"
               ),
-            h(
-              "button",
-              { type: "button", className: "omoda-mp-fault-btn", "data-testid": "mp-btn-retry", onClick: handleRetry },
-              h(Icon, { React, name: "retry", size: 13 }),
-              "Thử lại"
-            ),
-            h(
-              "button",
-              { type: "button", className: "omoda-mp-fault-btn", onClick: playH2OChannelPlaylist },
-              h(Icon, { React, name: "next", size: 13 }),
-              "H2O Remix"
-            ),
-            h(
-              "button",
-              { type: "button", className: "omoda-mp-voice-dismiss", onClick: () => setErrorInfo(null), "aria-label": "Đóng" },
-              h(Icon, { React, name: "close", size: 12 })
-            )
+            h("button", { type: "button", className: "omoda-mp-fault-btn", "data-testid": "mp-btn-retry", onClick: () => core?.retry() }, h(Icon, { React, name: "retry", size: 13 }), "Thử lại"),
+            h("button", { type: "button", className: "omoda-mp-fault-btn", onClick: playH2OChannelPlaylist }, h(Icon, { React, name: "next", size: 13 }), "H2O Remix"),
+            h("button", { type: "button", className: "omoda-mp-voice-dismiss", onClick: () => core?.clearError(), "aria-label": "Đóng" }, h(Icon, { React, name: "close", size: 12 }))
           )
         ),
 
-      /* ZONE 3: SLIM BOTTOM QUICK-PICK STRIP (NO redundant custom player bar, NO playlist tab bar!) */
+      /* ZONE 3: SLIM BOTTOM QUICK-PICK STRIP */
       h(
         "footer",
         { className: "omoda-mp-footer" },
         h(
           "div",
           { className: "omoda-mp-rec-strip", "data-testid": "mp-recommended-strip" },
-          /* Card 0: Default @H2ORemix88 Channel Uploads Playlist */
           h(
             "div",
             {
@@ -4857,12 +5561,7 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
               title: "Phát danh sách nhạc kênh H2O Remix (@H2ORemix88)",
             },
             h("span", { className: "omoda-mp-h2o-badge-icon" }, h(Icon, { React, name: "music", size: 18 })),
-            h(
-              "div",
-              { className: "omoda-mp-rec-meta" },
-              h("b", null, "List H2O Remix"),
-              h("small", null, "@H2ORemix88 · Mặc định")
-            ),
+            h("div", { className: "omoda-mp-rec-meta" }, h("b", null, "List H2O Remix"), h("small", null, "@H2ORemix88 · Mặc định")),
             h(
               "button",
               {
@@ -4877,7 +5576,6 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
               h(Icon, { React, name: "play", size: 12 })
             )
           ),
-          /* Featured & Live @H2ORemix88 Quick-Pick Song Cards */
           quickPickCards.map((tr, idx) => {
             const isActive = activeSource.mode === "video" && activeSource.videoId === tr.id;
             return h(
@@ -4898,12 +5596,7 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
                 },
               },
               h("img", { src: thumbUrl(tr.id), alt: "", className: "omoda-mp-rec-thumb", width: 58, height: 38, loading: "lazy" }),
-              h(
-                "div",
-                { className: "omoda-mp-rec-meta" },
-                h("b", { title: tr.title }, tr.title),
-                h("small", null, tr.author)
-              ),
+              h("div", { className: "omoda-mp-rec-meta" }, h("b", { title: tr.title }, tr.title), h("small", null, tr.author)),
               h(
                 "button",
                 {
@@ -4931,9 +5624,9 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
     parseYouTubeInput,
     searchYouTubeDirect,
     searchLocalCatalog,
-    describeYTError,
+    describeYTError: (code) => global.OmodaPlayerCore?.describeYTError(code) || "",
     formatTime,
-    loadYouTubeAPI,
+    loadYouTubeAPI: (force) => global.OmodaPlayerCore?.loadYouTubeAPI(force),
     BUILTIN_PLAYLISTS,
     H2O_CHANNEL_ID,
     H2O_PLAYLIST_ID,
