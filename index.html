@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b0f19">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-5m6CF0vEDpsMFZ0LYAYqfzJkyXfgtRRHjxcN/VHGSEU=' https://maps.googleapis.com https://maps.gstatic.com https://www.youtube.com https://s.ytimg.com https://www.youtube-nocookie.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com https://i1.ytimg.com https://i2.ytimg.com https://i3.ytimg.com https://i4.ytimg.com https://maps.googleapis.com https://maps.gstatic.com https://tile.openstreetmap.org; connect-src 'self' https:; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://vtvgo.vn; media-src 'self' data: blob: https:; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-5m6CF0vEDpsMFZ0LYAYqfzJkyXfgtRRHjxcN/VHGSEU=' 'sha256-F6RCVlKf2nATnfNZCxDlWaiFJWy+2iOl8oPqBXWNYtM=' https://maps.googleapis.com https://maps.gstatic.com https://www.youtube.com https://s.ytimg.com https://www.youtube-nocookie.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com https://i1.ytimg.com https://i2.ytimg.com https://i3.ytimg.com https://i4.ytimg.com https://maps.googleapis.com https://maps.gstatic.com https://tile.openstreetmap.org; connect-src 'self' https:; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://vtvgo.vn; media-src 'self' data: blob: https:; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>PHAN ĐẠI VƯƠNG • Omoda C5 Luxury</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMxMTE1MWQiLz48cGF0aCBkPSJNMTQgMTUgMzIgNDkgNTAgMTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmNDA1NSIgc3Ryb2tlLXdpZHRoPSI5Ii8+PC9zdmc+">
 <style>/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */
@@ -12915,5 +12915,154 @@ window.OmodaGPS.mountToggle();
     observer.observe(document.getElementById("root")||document.body,{childList:true,subtree:true});
   }
 })();
-</script></body>
+</script>
+<style id="omoda-auto-skip-bridge-style">
+#omoda-auto-skip-status {
+  position:fixed;z-index:2147483000;top:max(8px,env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));
+  display:none;align-items:center;gap:7px;max-width:min(270px,calc(100vw - 16px));
+  padding:6px 10px;border:1px solid #465569;border-radius:999px;
+  background:rgba(13,20,31,.91);color:#dce7f5;
+  box-shadow:0 5px 18px #0007;backdrop-filter:blur(10px);
+  font:700 10px/1.1 Inter,Arial,sans-serif;letter-spacing:.055em;
+  pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+#omoda-auto-skip-status[data-state="connected"] {border-color:#3a9571;color:#c8ffe4}
+#omoda-auto-skip-status[data-state="clicked"] {border-color:#c29a45;color:#ffe8ad}
+#omoda-auto-skip-status .omoda-auto-skip-dot {
+  width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#d2a34d;
+  box-shadow:0 0 8px currentColor;
+}
+#omoda-auto-skip-status[data-state="connected"] .omoda-auto-skip-dot {background:#42d69a}
+#omoda-auto-skip-status[data-state="clicked"] .omoda-auto-skip-dot {background:#ffc65b}
+</style>
+<script id="omoda-auto-skip-bridge">
+(() => {
+  "use strict";
+  if (window.__omodaAutoSkipBridgeInstalled) return;
+  window.__omodaAutoSkipBridgeInstalled = true;
+
+  const SOURCE = "omoda-youtube-auto-skip";
+  const ALLOWED_ORIGINS = new Set([
+    "https://www.youtube.com",
+    "https://youtube.com",
+    "https://m.youtube.com",
+    "https://www.youtube-nocookie.com",
+    "https://youtube-nocookie.com"
+  ]);
+
+  let badge = null;
+  let resetTimer = 0;
+
+  function isYouTubeFrame(frame) {
+    if (!(frame instanceof HTMLIFrameElement)) return false;
+    try {
+      const url = new URL(frame.src, location.href);
+      return ALLOWED_ORIGINS.has(url.origin);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function findTrustedFrame(sourceWindow) {
+    return Array.from(document.querySelectorAll("iframe"))
+      .some((frame) => isYouTubeFrame(frame) && frame.contentWindow === sourceWindow);
+  }
+
+  function ensureBadge() {
+    if (badge && badge.isConnected) return badge;
+
+    badge = document.getElementById("omoda-auto-skip-status");
+    if (badge) return badge;
+
+    badge = document.createElement("div");
+    badge.id = "omoda-auto-skip-status";
+    badge.setAttribute("role", "status");
+    badge.setAttribute("aria-live", "polite");
+
+    const dot = document.createElement("span");
+    dot.className = "omoda-auto-skip-dot";
+    dot.setAttribute("aria-hidden", "true");
+
+    const label = document.createElement("span");
+    label.className = "omoda-auto-skip-label";
+    label.textContent = "AUTO SKIP · CẦN CÀI EXTENSION";
+
+    badge.append(dot, label);
+    (document.body || document.documentElement).appendChild(badge);
+    badge.style.display = "inline-flex";
+    badge.dataset.state = "waiting";
+    return badge;
+  }
+
+  function setStatus(state, text, autoReset = false) {
+    const node = ensureBadge();
+    node.dataset.state = state;
+    const label = node.querySelector(".omoda-auto-skip-label");
+    if (label) label.textContent = text;
+
+    if (resetTimer) clearTimeout(resetTimer);
+    resetTimer = 0;
+
+    if (autoReset) {
+      resetTimer = window.setTimeout(() => {
+        setStatus("connected", "AUTO SKIP · ĐÃ KẾT NỐI", false);
+      }, 3500);
+    }
+  }
+
+  function hasYouTubeIframe() {
+    return Array.from(document.querySelectorAll("iframe")).some(isYouTubeFrame);
+  }
+
+  // Show an installation hint only while an actual YouTube frame exists.
+  function showInstallationHintIfNeeded() {
+    if (!hasYouTubeIframe() || (badge && badge.isConnected)) return;
+    setStatus("waiting", "AUTO SKIP · CẦN CÀI EXTENSION");
+  }
+
+  window.addEventListener("message", (event) => {
+    if (!ALLOWED_ORIGINS.has(event.origin)) return;
+    if (!event.data || event.data.source !== SOURCE) return;
+    if (!findTrustedFrame(event.source)) return;
+
+    if (event.data.type === "connected") {
+      setStatus("connected", "AUTO SKIP · ĐÃ KẾT NỐI");
+    } else if (event.data.type === "skip-clicked") {
+      setStatus("clicked", "AUTO SKIP · ĐÃ BỎ QUA QUẢNG CÁO", true);
+    }
+  });
+
+  // Observe only iframe insertion/source changes, not the entire app state.
+  const iframeObserver = new MutationObserver((records) => {
+    let iframeChanged = false;
+    for (const record of records) {
+      if (record.type === "attributes" && record.target instanceof HTMLIFrameElement) {
+        iframeChanged = true;
+        break;
+      }
+      for (const node of record.addedNodes || []) {
+        if (node.nodeType !== Node.ELEMENT_NODE) continue;
+        if (node instanceof HTMLIFrameElement || node.querySelector?.("iframe")) {
+          iframeChanged = true;
+          break;
+        }
+      }
+      if (iframeChanged) break;
+    }
+    if (iframeChanged) showInstallationHintIfNeeded();
+  });
+
+  if (document.documentElement) {
+    iframeObserver.observe(document.documentElement, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["src"]
+    });
+  }
+
+  showInstallationHintIfNeeded();
+})();
+</script>
+</body>
 </html>
