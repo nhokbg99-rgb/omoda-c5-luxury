@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b0f19">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-sndJPSFiK96C3kPOjWqDm+4iwbkzY1NbHGqyDprv8uU=&#x27; https://maps.googleapis.com https://maps.gstatic.com https://www.youtube.com https://s.ytimg.com https://www.youtube-nocookie.com; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://fonts.googleapis.com; font-src &#x27;self&#x27; data: https://fonts.gstatic.com; img-src &#x27;self&#x27; data: blob: https://i.ytimg.com https://i1.ytimg.com https://i2.ytimg.com https://i3.ytimg.com https://i4.ytimg.com https://maps.googleapis.com https://maps.gstatic.com https://tile.openstreetmap.org; connect-src &#x27;self&#x27; https:; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://vtvgo.vn; media-src &#x27;self&#x27; data: blob: https:; manifest-src &#x27;self&#x27;; worker-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-edbANLcFsnclYHTbG39fsOByoIvodu9wbGCvNd4xW0g=&#x27; https://maps.googleapis.com https://maps.gstatic.com https://www.youtube.com https://s.ytimg.com https://www.youtube-nocookie.com; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://fonts.googleapis.com; font-src &#x27;self&#x27; data: https://fonts.gstatic.com; img-src &#x27;self&#x27; data: blob: https://i.ytimg.com https://i1.ytimg.com https://i2.ytimg.com https://i3.ytimg.com https://i4.ytimg.com https://maps.googleapis.com https://maps.gstatic.com https://tile.openstreetmap.org; connect-src &#x27;self&#x27; https:; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://vtvgo.vn; media-src &#x27;self&#x27; data: blob: https:; manifest-src &#x27;self&#x27;; worker-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
 <title>PHAN ĐẠI VƯƠNG • Omoda C5 Luxury</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMxMTE1MWQiLz48cGF0aCBkPSJNMTQgMTUgMzIgNDkgNTAgMTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmNDA1NSIgc3Ryb2tlLXdpZHRoPSI5Ii8+PC9zdmc+">
 <style>/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */
@@ -7885,6 +7885,12 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
   const LEGACY_WX_KEY = "omoda-weather-region-v1";
   const LEGACY_PLACE_KEY = "omoda-weather-place-v1";
 
+  const DEFAULT_FALLBACK_COORDS = Object.freeze({
+    lat: 21.0285,
+    lng: 105.8542,
+    name: "Hà Nội",
+  });
+
   const CURRENT_FIELDS = [
     "temperature_2m",
     "apparent_temperature",
@@ -7895,13 +7901,14 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
     "precipitation",
     "rain",
     "showers",
+    "snowfall",
     "weather_code",
     "cloud_cover",
     "visibility",
     "is_day",
   ].join(",");
 
-  const DAILY_FIELDS = "sunrise,sunset,temperature_2m_max,temperature_2m_min";
+  const DAILY_FIELDS = "sunrise,sunset,temperature_2m_max,temperature_2m_min,precipitation_probability_max";
 
   const finite = Number.isFinite;
   const rad = (d) => (d * Math.PI) / 180;
@@ -8025,6 +8032,8 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
         visibilityM: 12000,
         isStorm: false,
         isSnow: false,
+        snowIntensity: 0,
+        precipitationProbability: null,
         windSpeed: 4,
         windGusts: 4,
         windDirection: 65,
@@ -8052,11 +8061,19 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
       finite(data.showers) ? data.showers : 0,
       finite(data.precipitation) ? data.precipitation : 0
     );
-    const isRainy = ["drizzle", "rain", "shower", "thunder"].includes(kind);
+    const snowfallMm = finite(data.snowfall) ? Math.max(0, data.snowfall) : 0;
+    const isSnow = kind === "snow" || snowfallMm > 0.05;
+    const isRainy = !isSnow && ["drizzle", "rain", "shower", "thunder"].includes(kind);
     const rainIntensity = isRainy
       ? Math.max(
           kind === "drizzle" ? 0.20 : kind === "thunder" ? 0.72 : kind === "shower" ? 0.50 : 0.36,
           Math.min(1, precipMm / 7.5 + (data.code === 65 || data.code === 82 ? 0.35 : 0))
+        )
+      : 0;
+    const snowIntensity = isSnow
+      ? Math.max(
+          0.32,
+          Math.min(1, snowfallMm / 2.2 + (data.code === 75 || data.code === 86 ? 0.35 : 0))
         )
       : 0;
 
@@ -8068,32 +8085,37 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
       fogDensity = visibilityM !== null ? Math.max(0.42, Math.min(0.95, 1 - visibilityM / 4000)) : 0.76;
     } else if (visibilityM !== null && visibilityM < 4500) {
       fogDensity = Math.max(0.08, Math.min(0.72, (4500 - visibilityM) / 4500));
-    } else if (humidity >= 88 && (isRainy || cloudCover >= 75)) {
+    } else if (humidity >= 88 && (isRainy || isSnow || cloudCover >= 75)) {
       fogDensity = Math.min(0.26, ((humidity - 86) / 14) * 0.24);
     }
 
     const windSpeed = finite(data.wind) ? Math.max(0, data.wind) : 6;
     const windGusts = finite(data.windGusts) ? Math.max(windSpeed, data.windGusts) : windSpeed;
     const windDirection = finite(data.windDirection) ? data.windDirection : 65;
+    const precipitationProbability = finite(data.precipitationProbability)
+      ? Math.max(0, Math.min(100, Math.round(data.precipitationProbability)))
+      : null;
 
-    const headlightsOn = isNightish || solarPhase === "dawn" || kind === "fog" || fogDensity >= 0.3 || isRainy;
-    const fogLightsOn = kind === "fog" || fogDensity >= 0.35 || rainIntensity >= 0.45 || kind === "thunder";
+    const headlightsOn = isNightish || solarPhase === "dawn" || kind === "fog" || fogDensity >= 0.3 || isRainy || isSnow;
+    const fogLightsOn = kind === "fog" || fogDensity >= 0.35 || rainIntensity >= 0.45 || kind === "thunder" || snowIntensity >= 0.45;
 
     return {
       solarPhase,
       solarElevation: solar.elevation,
       sunProgress: solar.sunProgress,
       isDay: solarPhase === "day" || solarPhase === "dawn",
-      kind,
+      kind: isSnow ? "snow" : kind,
       isNeutralFallback: false,
       thermal,
       cloudRatio: cloudCover / 100,
       rainIntensity,
+      snowIntensity,
       fogDensity,
       humidity,
       visibilityM: visibilityM ?? 15000,
       isStorm: kind === "thunder",
-      isSnow: kind === "snow",
+      isSnow,
+      precipitationProbability,
       windSpeed,
       windGusts,
       windDirection,
@@ -8129,6 +8151,8 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
       precipitation: finite(c.precipitation) ? c.precipitation : 0,
       rain: finite(c.rain) ? c.rain : finite(c.precipitation) ? c.precipitation : 0,
       showers: finite(c.showers) ? c.showers : 0,
+      snowfall: finite(c.snowfall) ? c.snowfall : 0,
+      precipitationProbability: finite(d?.precipitation_probability_max?.[0]) ? Math.round(d.precipitation_probability_max[0]) : null,
       visibility: finite(c.visibility) ? c.visibility : null,
       code: c.weather_code,
       cloudCover: finite(c.cloud_cover) ? c.cloud_cover : null,
@@ -8140,6 +8164,7 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
           ? Math.round(d.temperature_2m_min[1]) + "–" + Math.round(d.temperature_2m_max[1]) + "°"
           : null,
       observed: c.time || "",
+      timezone: typeof payload?.timezone === "string" && payload.timezone ? payload.timezone : "Asia/Ho_Chi_Minh",
       source: "Open-Meteo",
     };
   }
@@ -8154,7 +8179,7 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
 
     let wxData = null;
     let wxStatus = "waiting"; // 'live' | 'stale' | 'loading' | 'waiting' | 'error'
-    let placeInfo = { name: null, at: null, stale: false, isReference: false };
+    let placeInfo = { name: null, at: null, stale: false, isReference: false, isFallback: false };
 
     let lastWxCoords = null;
     let lastWxAt = 0;
@@ -8163,6 +8188,37 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
     let wxInflight = null;
     let placeInflight = null;
     let ipInflight = null;
+    let retryAttempt = 0;
+    let retryTimer = null;
+    const RETRY_DELAYS_MS = [15_000, 45_000, 120_000];
+
+    function hasSameOriginApi() {
+      return Boolean(
+        env.location &&
+        (env.location.protocol === "http:" || env.location.protocol === "https:") &&
+        !String(env.location.hostname || "").endsWith(".github.io")
+      );
+    }
+
+    function clearRetry() {
+      retryAttempt = 0;
+      if (retryTimer !== null) {
+        env.clearTimeout(retryTimer);
+        retryTimer = null;
+      }
+    }
+
+    function scheduleRetry() {
+      if (retryTimer !== null || retryAttempt >= RETRY_DELAYS_MS.length) return;
+      if (env.navigator?.onLine === false) return;
+      const delay = RETRY_DELAYS_MS[retryAttempt++];
+      retryTimer = env.setTimeout(() => {
+        retryTimer = null;
+        if (!env.document || env.document.visibilityState !== "hidden") {
+          void syncWeather(true);
+        }
+      }, delay);
+    }
 
     // 1. Synchronous zero-CLS hydration from localStorage (incl. legacy cache compatibility)
     try {
@@ -8176,7 +8232,7 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
         lastWxCoords = validCoords(savedSnap.coords) ? savedSnap.coords : cachedCoords;
         wxStatus = Date.now() - lastWxAt < REFRESH_INTERVAL_MS ? "live" : "stale";
         if (savedSnap.place?.name) {
-          placeInfo = { ...savedSnap.place, stale: true };
+          placeInfo = { isFallback: false, ...savedSnap.place, stale: true };
           lastPlaceCoords = lastWxCoords;
           lastPlaceAt = savedSnap.place.at || lastWxAt;
         }
@@ -8194,7 +8250,7 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
         }
         const legPlace = JSON.parse(env.localStorage?.getItem(LEGACY_PLACE_KEY) || "null");
         if (legPlace?.name) {
-          placeInfo = { name: legPlace.name, at: legPlace.at || Date.now(), stale: true, isReference: true };
+          placeInfo = { name: legPlace.name, at: legPlace.at || Date.now(), stale: true, isReference: true, isFallback: false };
         }
       }
     } catch {}
@@ -8233,7 +8289,7 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
       } catch {}
     }
 
-    /* Silent IP Geolocation ONLY for reference weather & locality when GPS hasn't locked yet */
+    /* Silent Reference Coords ONLY for reference weather & locality when GPS hasn't locked yet */
     async function ensureReferenceCoords() {
       if (validCoords(liveFix) || validCoords(cachedCoords) || validCoords(ipCoords)) return;
       if (ipInflight || env.navigator?.onLine === false) return;
@@ -8241,67 +8297,71 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
       ipAttemptedAt = Date.now();
 
       const ctl = (ipInflight = new AbortController());
-      const timer = env.setTimeout(() => ctl.abort(), 3500);
       try {
-        const res = await env.fetch(
-          "https://api.bigdatacloud.net/data/reverse-geocode-client?localityLanguage=vi",
-          { signal: ctl.signal, credentials: "omit", referrerPolicy: "no-referrer" }
-        );
-        if (res.ok) {
-          const json = await res.json();
-          const p = { lat: Number(json?.latitude), lng: Number(json?.longitude) };
-          if (validCoords(p)) {
-            ipCoords = p;
-            const name = formatPlaceLabel(json);
-            if (name && !placeInfo.name) {
-              placeInfo = { name, at: Date.now(), stale: false, isReference: true };
-              lastPlaceCoords = p;
-              lastPlaceAt = Date.now();
-              persist();
-              emit();
-            }
-            return;
-          }
-        }
-      } catch {
-        /* Try same-origin /api/weather server proxy fallback below */
-      } finally {
-        env.clearTimeout(timer);
-      }
-
-      try {
-        if (env.location && (env.location.protocol === "http:" || env.location.protocol === "https:") && !env.location.hostname.endsWith(".github.io")) {
-          const ctl2 = new AbortController();
-          const t2 = env.setTimeout(() => ctl2.abort(), 5500);
+        // Prefer same-origin /api/weather first when running behind ivi_server (zero third-party 400 console noise)
+        if (hasSameOriginApi()) {
+          const t2 = env.setTimeout(() => ctl.abort(), 5500);
           try {
-            const r2 = await env.fetch("/api/weather", { signal: ctl2.signal });
+            const r2 = await env.fetch("/api/weather", { signal: ctl.signal });
             if (r2.ok) {
               const j2 = await r2.json();
               if (validCoords(j2?.coords)) {
-                ipCoords = { lat: Number(j2.coords.lat), lng: Number(j2.coords.lng) };
-                if (j2.placeName && !placeInfo.name) {
-                  placeInfo = { name: j2.placeName, at: Date.now(), stale: false, isReference: true };
-                  lastPlaceCoords = ipCoords;
+                const isFb = Boolean(j2.isFallback);
+                ipCoords = { lat: Number(j2.coords.lat), lng: Number(j2.coords.lng), isFallback: isFb };
+                if (j2.placeName && (!placeInfo.name || placeInfo.isFallback)) {
+                  placeInfo = { name: j2.placeName, at: Date.now(), stale: false, isReference: true, isFallback: isFb };
+                  lastPlaceCoords = { lat: ipCoords.lat, lng: ipCoords.lng };
                   lastPlaceAt = Date.now();
                 }
                 if (j2.openMeteo) {
                   const parsed = parseOpenMeteo(j2.openMeteo);
                   const stamp = Date.now();
                   wxData = { ...parsed, at: stamp, position: { lat: +ipCoords.lat.toFixed(2), lng: +ipCoords.lng.toFixed(2) } };
-                  lastWxCoords = ipCoords;
+                  lastWxCoords = { lat: ipCoords.lat, lng: ipCoords.lng };
                   lastWxAt = stamp;
                   wxStatus = "live";
+                  clearRetry();
+                  try { env.localStorage?.setItem(LEGACY_WX_KEY, JSON.stringify(wxData)); } catch {}
                   persist();
                   emit();
                 }
+                return;
               }
             }
+          } catch {
+            /* Fall through to direct BigDataCloud lookup */
           } finally {
             env.clearTimeout(t2);
           }
         }
-      } catch {
-        /* Silent fallback */
+
+        const ctlBdc = new AbortController();
+        const timer = env.setTimeout(() => ctlBdc.abort(), 3500);
+        try {
+          const res = await env.fetch(
+            "https://api.bigdatacloud.net/data/reverse-geocode-client?localityLanguage=vi",
+            { signal: ctlBdc.signal, credentials: "omit", referrerPolicy: "no-referrer" }
+          );
+          if (res.ok) {
+            const json = await res.json();
+            const p = { lat: Number(json?.latitude), lng: Number(json?.longitude) };
+            if (validCoords(p)) {
+              ipCoords = { ...p, isFallback: false };
+              const name = formatPlaceLabel(json);
+              if (name && (!placeInfo.name || placeInfo.isFallback)) {
+                placeInfo = { name, at: Date.now(), stale: false, isReference: true, isFallback: false };
+                lastPlaceCoords = p;
+                lastPlaceAt = Date.now();
+                persist();
+                emit();
+              }
+            }
+          }
+        } catch {
+          /* Silent fallback to DEFAULT_FALLBACK_COORDS in syncWeather() */
+        } finally {
+          env.clearTimeout(timer);
+        }
       } finally {
         if (ipInflight === ctl) ipInflight = null;
       }
@@ -8309,23 +8369,25 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
 
     function activeWeatherCoords() {
       if (liveFix && liveFix.source === "live" && validCoords(liveFix)) {
-        return { lat: liveFix.lat, lng: liveFix.lng, isLive: true };
+        return { lat: liveFix.lat, lng: liveFix.lng, isLive: true, isFallback: false };
       }
       if (validCoords(cachedCoords)) {
-        return { lat: cachedCoords.lat, lng: cachedCoords.lng, isLive: false };
+        return { lat: cachedCoords.lat, lng: cachedCoords.lng, isLive: false, isFallback: false };
       }
       if (validCoords(ipCoords)) {
-        return { lat: ipCoords.lat, lng: ipCoords.lng, isLive: false };
+        return { lat: ipCoords.lat, lng: ipCoords.lng, isLive: false, isFallback: Boolean(ipCoords.isFallback) };
       }
       return null;
     }
 
     async function syncPlace(target) {
       if (!target || placeInflight || env.navigator?.onLine === false) return;
+      if (target.isFallback && placeInfo.name) return;
       const now = Date.now();
       const moved = haversineMeters(lastPlaceCoords, target) >= MOVE_THRESHOLD_M;
       const expired = !lastPlaceAt || now - lastPlaceAt >= 20 * MINUTE;
-      if (placeInfo.name && !moved && !expired) return;
+      const upgradedFromFallback = Boolean(target.isLive && placeInfo.isFallback);
+      if (placeInfo.name && !moved && !expired && !upgradedFromFallback) return;
 
       const ctl = (placeInflight = new AbortController());
       const timer = env.setTimeout(() => ctl.abort(), 4500);
@@ -8351,6 +8413,7 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
             at: lastPlaceAt,
             stale: false,
             isReference: !target.isLive,
+            isFallback: Boolean(target.isFallback),
           };
           try {
             env.localStorage?.setItem(
@@ -8382,12 +8445,26 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
         target = activeWeatherCoords();
       }
       if (!target) {
-        wxStatus = wxData ? "stale" : "waiting";
-        emit();
-        return;
+        // Clean regional fallback ONLY when live GPS, cached GPS, AND IP geolocation are all unavailable
+        target = {
+          lat: DEFAULT_FALLBACK_COORDS.lat,
+          lng: DEFAULT_FALLBACK_COORDS.lng,
+          isLive: false,
+          isFallback: true,
+        };
+        if (!placeInfo.name) {
+          placeInfo = {
+            name: DEFAULT_FALLBACK_COORDS.name,
+            at: Date.now(),
+            stale: false,
+            isReference: true,
+            isFallback: true,
+          };
+          emit();
+        }
       }
 
-      // Sync Vietnamese locality name in parallel
+      // Sync Vietnamese locality name in parallel (skipped if fallback already named)
       void syncPlace(target);
 
       if (wxInflight) return;
@@ -8438,13 +8515,14 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
         lastWxCoords = { lat: target.lat, lng: target.lng };
         lastWxAt = stamp;
         wxStatus = "live";
+        clearRetry();
         try { env.localStorage?.setItem(LEGACY_WX_KEY, JSON.stringify(wxData)); } catch {}
         persist();
         emit();
       } catch {
         // Fallback to same-origin /api/weather proxy if direct cross-origin was blocked
         try {
-          if (env.location && (env.location.protocol === "http:" || env.location.protocol === "https:") && !env.location.hostname.endsWith(".github.io")) {
+          if (hasSameOriginApi()) {
             const r2 = await env.fetch(`/api/weather?lat=${target.lat.toFixed(3)}&lng=${target.lng.toFixed(3)}`);
             if (r2.ok) {
               const j2 = await r2.json();
@@ -8456,12 +8534,19 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
                   at: stamp,
                   position: { lat: +target.lat.toFixed(2), lng: +target.lng.toFixed(2) },
                 };
-                if (j2.placeName && !placeInfo.name) {
-                  placeInfo = { name: j2.placeName, at: stamp, stale: false, isReference: !target.isLive };
+                if (j2.placeName && (!placeInfo.name || placeInfo.isFallback)) {
+                  placeInfo = {
+                    name: j2.placeName,
+                    at: stamp,
+                    stale: false,
+                    isReference: !target.isLive,
+                    isFallback: Boolean(j2.isFallback || target.isFallback),
+                  };
                 }
                 lastWxCoords = { lat: target.lat, lng: target.lng };
                 lastWxAt = stamp;
                 wxStatus = "live";
+                clearRetry();
                 persist();
                 emit();
                 return;
@@ -8471,6 +8556,7 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
         } catch {}
         wxStatus = wxData ? "stale" : "error";
         emit();
+        scheduleRetry();
       } finally {
         env.clearTimeout(timer);
         if (wxInflight === ctl) wxInflight = null;
@@ -8480,11 +8566,16 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
     function updateLiveFix(fix) {
       if (fix && fix.source === "live" && validCoords(fix)) {
         const prev = liveFix;
+        const wasFallback = Boolean(placeInfo.isFallback || placeInfo.isReference);
         liveFix = { lat: fix.lat, lng: fix.lng, timestamp: fix.timestamp, source: "live" };
         cachedCoords = { lat: fix.lat, lng: fix.lng };
         try { env.localStorage?.setItem(COORDS_KEY, JSON.stringify(cachedCoords)); } catch {}
-        if (!prev || haversineMeters(prev, liveFix) >= MOVE_THRESHOLD_M || !wxData) {
-          void syncWeather(false);
+        if (wasFallback) {
+          placeInfo = { ...placeInfo, isReference: false, isFallback: false };
+          emit();
+        }
+        if (!prev || wasFallback || haversineMeters(prev, liveFix) >= MOVE_THRESHOLD_M || !wxData) {
+          void syncWeather(wasFallback);
         }
       }
     }
@@ -8493,7 +8584,10 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
       const onWake = () => {
         if (env.document.visibilityState !== "hidden") void syncWeather(false);
       };
-      const onOnline = () => void syncWeather(true);
+      const onOnline = () => {
+        clearRetry();
+        void syncWeather(true);
+      };
       env.addEventListener?.("omoda-live-gps-fix", (ev) => updateLiveFix(ev?.detail));
       env.document.addEventListener("visibilitychange", onWake);
       env.addEventListener?.("online", onOnline);
@@ -8534,6 +8628,8 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
 
   const api = Object.freeze({
     engine,
+    createEngine: createSingletonEngine,
+    DEFAULT_FALLBACK_COORDS,
     useWeather: useWeatherEngine,
     usePlace: usePlaceCompat,
     wmoLabel,
@@ -8556,25 +8652,185 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
 })(globalThis);
 
 ;
-/* === MODULE: cockpit/automotive-scene.js === */
+/* === MODULE: cockpit/scene-quality.js === */
 /* ==========================================================================
-   OMODA C5 LUXURY — FULL-BLEED PHYSICALLY UNIFIED 60FPS AUTOMOTIVE SCENE
-   - Fixes missing far-front wheel: renders & grounds ALL 3 visible 3/4 wheels
-     (far-front-right, near-front-left, near-rear-left) on one unified 3D
-     road plane with tight tire contact AO + penumbra underbody shadow.
-   - Harmonious ~15% reduced vehicle scale (0.85x) with dynamic ResizeObserver
-     & DPR<=2 breathing room so wheels, headlight beams & weather never clip.
-   - Delta-time rAF kinematics: smooth coast-to-zero wheel deceleration,
-     perspective-accurate 5-spoke alloy rotation + stationary brake caliper +
-     RPM radial motion blur + far-front tread motion + spring-damper suspension.
-   - Physically unified environmental lighting on Soul Red Metallic paint
-     (source-atop ambient darkening in dusk/night/storm/overcast, directional
-     solar highlight, aerial fog perspective, storm lightning roof/glass glint),
-     crisp Omoda LED DRL eyes, lower volumetric Tyndall headlights & taillight.
-   - 100% Real Open-Meteo driven weather (procedural fBm clouds, solar elevation
-     color temperature, 3-layer depth rain + storm gusts + splashes/ripples +
-     wet Fresnel reflections + layered fog + sparse organic daytime air dust).
-   - Zero extra UI. Silent DevTools inspection via window.OmodaCockpitInspect.
+   OMODA C5 LUXURY — ADAPTIVE 3-TIER 3D SCENE QUALITY & FPS CONTROLLER
+   - Tiers: "high" | "medium" | "low"
+   - Smooth EMA frame-time monitoring with hysteresis (zero tier oscillation).
+   - Respects hardware capabilities & prefers-reduced-motion.
+   ========================================================================== */
+(function (global) {
+  "use strict";
+
+  const TIERS = Object.freeze({
+    high: Object.freeze({
+      name: "high",
+      dprCap: 2.0,
+      particleScale: 1.0,
+      cloudCount: 10,
+      landscapeDetail: 2, // mountains + conifer forest + roadside trees + reflectors
+      reflectionBlur: true,
+      volumetricRays: true,
+      puddles: true,
+      windshieldDrops: true,
+      lightningBolts: true,
+      tireDebris: true,
+      snowAccumulation: true,
+      starCount: 68,
+    }),
+    medium: Object.freeze({
+      name: "medium",
+      dprCap: 1.5,
+      particleScale: 0.62,
+      cloudCount: 7,
+      landscapeDetail: 1, // mountains + forest + reflectors
+      reflectionBlur: true,
+      volumetricRays: true,
+      puddles: true,
+      windshieldDrops: false,
+      lightningBolts: true,
+      tireDebris: true,
+      snowAccumulation: true,
+      starCount: 44,
+    }),
+    low: Object.freeze({
+      name: "low",
+      dprCap: 1.0,
+      particleScale: 0.34,
+      cloudCount: 4,
+      landscapeDetail: 0, // clean silhouette mountains + basic road
+      reflectionBlur: false,
+      volumetricRays: false,
+      puddles: false,
+      windshieldDrops: false,
+      lightningBolts: false,
+      tireDebris: false,
+      snowAccumulation: true,
+      starCount: 24,
+    }),
+  });
+
+  function detectInitialTier(isCompact) {
+    try {
+      const cores = Number(global.navigator?.hardwareConcurrency || 0);
+      const mem = Number(global.navigator?.deviceMemory || 0);
+      if ((cores > 0 && cores <= 2) || (mem > 0 && mem <= 2)) return "medium";
+    } catch {}
+    return isCompact ? "medium" : "high";
+  }
+
+  function createController(isCompact = false) {
+    let manualTier = null; // null = auto
+    let activeTier = detectInitialTier(isCompact);
+    let emaDt = 1 / 60;
+    let lowFpsSec = 0;
+    let highFpsSec = 0;
+    let sampleCount = 0;
+
+    function getProfile(compactNow = false) {
+      if (manualTier && TIERS[manualTier]) return TIERS[manualTier];
+      if (compactNow && activeTier === "high") return TIERS.medium;
+      return TIERS[activeTier] || TIERS.high;
+    }
+
+    function recordFrame(rawDtSec, compactNow = false) {
+      // Ignore huge spikes (e.g. tab resume or resize pause)
+      if (!Number.isFinite(rawDtSec) || rawDtSec <= 0.002 || rawDtSec > 0.25) return false;
+      emaDt = emaDt * 0.92 + rawDtSec * 0.08;
+      sampleCount += 1;
+      if (manualTier || sampleCount < 24) return false;
+
+      const fps = 1 / Math.max(0.004, emaDt);
+      let changed = false;
+
+      if (activeTier === "high" && fps < 38) {
+        lowFpsSec += rawDtSec;
+        highFpsSec = 0;
+        if (lowFpsSec >= 3.5) {
+          activeTier = "medium";
+          lowFpsSec = 0;
+          changed = true;
+        }
+      } else if (activeTier === "medium" && fps < 25) {
+        lowFpsSec += rawDtSec;
+        highFpsSec = 0;
+        if (lowFpsSec >= 3.5) {
+          activeTier = "low";
+          lowFpsSec = 0;
+          changed = true;
+        }
+      } else if (fps > 54 && !compactNow) {
+        highFpsSec += rawDtSec;
+        lowFpsSec = Math.max(0, lowFpsSec - rawDtSec);
+        if (highFpsSec >= 8.0) {
+          if (activeTier === "low") {
+            activeTier = "medium";
+            highFpsSec = 0;
+            changed = true;
+          } else if (activeTier === "medium") {
+            activeTier = "high";
+            highFpsSec = 0;
+            changed = true;
+          }
+        }
+      } else {
+        lowFpsSec = Math.max(0, lowFpsSec - rawDtSec * 0.5);
+        highFpsSec = Math.max(0, highFpsSec - rawDtSec * 0.5);
+      }
+      return changed;
+    }
+
+    function setTier(tier) {
+      if (!tier || tier === "auto") {
+        manualTier = null;
+        lowFpsSec = 0;
+        highFpsSec = 0;
+        return getProfile(false);
+      }
+      if (TIERS[tier]) {
+        manualTier = tier;
+        activeTier = tier;
+      }
+      return getProfile(false);
+    }
+
+    function getDiagnostics(compactNow = false) {
+      return {
+        tier: getProfile(compactNow).name,
+        mode: manualTier ? "manual" : "auto",
+        fps: Math.round(1 / Math.max(0.004, emaDt)),
+      };
+    }
+
+    return Object.freeze({
+      getProfile,
+      recordFrame,
+      setTier,
+      getDiagnostics,
+    });
+  }
+
+  global.OmodaSceneQuality = Object.freeze({
+    TIERS,
+    createController,
+  });
+})(globalThis);
+
+;
+/* === MODULE: cockpit/scene-landscape.js === */
+/* ==========================================================================
+   OMODA C5 LUXURY — 3D PARALLAX NATURAL LANDSCAPE, CELESTIAL SKY & ROAD
+   - Celestial bodies: photographic Sun + volumetric rays (Day/Dawn/Dusk),
+     soft-halo Moon + 3-tier twinkling Stars (Night), 3-layer fBm Clouds.
+   - Multi-layer 3D Parallax Nature:
+       * Far Alpine Mountains (0.05x parallax, snow-capped in cold/snow,
+         sunlit rim, lightning backlight, aerial fog perspective)
+       * Mid Foothills & Conifer Forest Line (0.16x parallax, wind sway)
+       * Roadside Scenic Trees, Snowbanks & Highway Cat's-Eye Posts (0.52x)
+   - Foreground 3D Perspective Asphalt Road (1.0x speed):
+       * Gradual wet/dry roadWetness sheen & organic reflective puddles
+       * Winter snowCover roadside frost & thin slush sheen
+       * Zero motion when vehicle is parked (only ambient wind & weather!)
    ========================================================================== */
 (function (global) {
   "use strict";
@@ -8586,47 +8842,6 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
     return t * t * (3 - 2 * t);
   };
 
-  // Native aspect ratio of omoda-c5-body.webp / omoda-c5-3d.webp (1024 x 499)
-  const CAR_ASPECT = 1024 / 499;
-  // Harmonious ~15% reduction (within 12%-20% target) for balanced breathing room
-  const CAR_SCALE = 0.85;
-  const WHEEL_RADIUS_M = 0.34;
-
-  // Normalized rotating near-side alloy hubs calibrated to restored 1024x499 omoda-c5-body.webp
-  const NEAR_WHEELS = [
-    {
-      cx: 543.0 / 1024,
-      cy: 384.5 / 499,
-      rx: 48.5 / 1024,
-      ry: 80.5 / 499,
-      tilt: -0.038,
-      contactX: 514.0 / 1024,
-      contactY: 492.0 / 499,
-      front: true,
-    },
-    {
-      cx: 940.0 / 1024,
-      cy: 333.0 / 499,
-      rx: 33.5 / 1024,
-      ry: 68.0 / 499,
-      tilt: -0.025,
-      contactX: 925.0 / 1024,
-      contactY: 421.0 / 499,
-      front: false,
-    },
-  ];
-
-  // Restored 3rd visible wheel (far-front-right tire beneath front bumper & plate 99B-346.02)
-  const FAR_FRONT_WHEEL = {
-    cx: 147.0 / 1024,
-    cy: 416.0 / 499,
-    rx: 68.0 / 1024,
-    ry: 42.0 / 499,
-    contactX: 149.0 / 1024,
-    contactY: 457.0 / 499,
-  };
-
-  /* Deterministic 2D Value Noise + Multi-Octave fBm for Organic Procedural Clouds & Fog */
   function hash2(ix, iy, seed) {
     let n = (ix * 374761393 + iy * 668265263 + seed * 1442695041) | 0;
     n = (n ^ (n >>> 13)) * 1274126177;
@@ -8659,10 +8874,9 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
     return val;
   }
 
-  /* Procedural Multi-Octave fBm Cloud Sheet Sprite (organic feathered edges, ZERO clipart or borders) */
-  function makeProceduralCloudSprite(seed, w = 256, h = 112) {
-    if (typeof document === "undefined") return null;
-    const c = document.createElement("canvas");
+  function makeProceduralCloudSprite(seed, darkUnderside = false, w = 256, h = 112) {
+    if (typeof global.document === "undefined") return null;
+    const c = global.document.createElement("canvas");
     c.width = w;
     c.height = h;
     const g = c.getContext("2d");
@@ -8673,30 +8887,34 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
       const ny = (y / (h - 1)) * 2 - 1;
       for (let x = 0; x < w; x++) {
         const nx = (x / (w - 1)) * 2 - 1;
-        // Soft elliptical envelope reaching EXACT 0 well inside sprite bounds (zero box edge!)
         const radial = Math.hypot(nx * 1.06, ny * 1.12);
         const rawEnv = 1 - smoothstep(0.14, 0.92, radial);
         if (rawEnv <= 0.001) continue;
         const env = rawEnv * rawEnv;
         const n = fbm2D((x / w) * 4.2 + seed * 1.7, (y / h) * 3.0 + seed * 0.9, seed);
-        const density = clamp((n - 0.28) * 1.85, 0, 1) * env;
-        // Soft vertical self-shadowing (top slightly lit, underside cooler/deeper)
-        const topLit = clamp(1 - (y / h) * 0.52, 0.42, 1.0);
+        const density = clamp((n - 0.24) * 2.05, 0, 1) * env;
+        const topLit = clamp(1 - (y / h) * 0.68, 0.24, 1.0);
         const idx = (y * w + x) * 4;
-        d[idx] = Math.round(168 + topLit * 68);
-        d[idx + 1] = Math.round(182 + topLit * 60);
-        d[idx + 2] = Math.round(202 + topLit * 44);
-        d[idx + 3] = Math.round(density * 118);
+        if (darkUnderside) {
+          d[idx] = Math.round(44 + topLit * 96);
+          d[idx + 1] = Math.round(54 + topLit * 102);
+          d[idx + 2] = Math.round(70 + topLit * 112);
+          d[idx + 3] = Math.round(density * 212);
+        } else {
+          d[idx] = Math.round(148 + topLit * 104);
+          d[idx + 1] = Math.round(166 + topLit * 88);
+          d[idx + 2] = Math.round(188 + topLit * 66);
+          d[idx + 3] = Math.round(density * 206);
+        }
       }
     }
     g.putImageData(img, 0, 0);
     return c;
   }
 
-  /* Procedural Feathered Fog Band Sprite (for aerial perspective & layered drifting mist) */
   function makeProceduralFogSprite(seed, w = 256, h = 84) {
-    if (typeof document === "undefined") return null;
-    const c = document.createElement("canvas");
+    if (typeof global.document === "undefined") return null;
+    const c = global.document.createElement("canvas");
     c.width = w;
     c.height = h;
     const g = c.getContext("2d");
@@ -8717,17 +8935,16 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
         d[idx] = 200;
         d[idx + 1] = 214;
         d[idx + 2] = 228;
-        d[idx + 3] = Math.round(alpha * 92);
+        d[idx + 3] = Math.round(alpha * 94);
       }
     }
     g.putImageData(img, 0, 0);
     return c;
   }
 
-  /* Subtle Fine-Grain Matte Asphalt Aggregate Tile (Zero Neon Grid) */
   function makeAsphaltPattern(ctx) {
-    if (typeof document === "undefined") return null;
-    const c = document.createElement("canvas");
+    if (typeof global.document === "undefined") return null;
+    const c = global.document.createElement("canvas");
     c.width = 96;
     c.height = 96;
     const g = c.getContext("2d");
@@ -8742,42 +8959,1338 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
       d[i] = shade;
       d[i + 1] = shade;
       d[i + 2] = shade;
-      d[i + 3] = n > 198 ? 15 : n < 56 ? 17 : 0;
+      d[i + 3] = n > 198 ? 16 : n < 56 ? 18 : 0;
     }
     g.putImageData(img, 0, 0);
     return ctx.createPattern(c, "repeat");
   }
 
+  /* Deterministic multi-harmonic alpine mountain ridgeline height in [0, 1] */
+  function mountainHeight(u) {
+    const a = 0.44 + 0.28 * Math.sin(u * 2.1 + 0.4) + 0.18 * Math.sin(u * 4.7 - 1.2);
+    const b = 0.11 * Math.cos(u * 9.3 + 2.1) + 0.05 * Math.sin(u * 17.1 + 0.8);
+    return clamp(a + b, 0.08, 1.0);
+  }
+
+  /* Deterministic rolling conifer foothill ridgeline in [0, 1] */
+  function hillHeight(u) {
+    const base = 0.42 + 0.24 * Math.sin(u * 3.4 + 1.8) + 0.15 * Math.cos(u * 7.8 - 0.6);
+    const canopy = 0.07 * Math.sin(u * 34.0) * Math.sin(u * 34.0) + 0.04 * Math.cos(u * 53.0);
+    return clamp(base + canopy, 0.10, 1.0);
+  }
+
+  function createLandscape(ctx) {
+    const cloudLightA = makeProceduralCloudSprite(11, false, 256, 112);
+    const cloudLightB = makeProceduralCloudSprite(47, false, 256, 112);
+    const cloudStorm = makeProceduralCloudSprite(73, true, 256, 112);
+    const fogSprite = makeProceduralFogSprite(83, 256, 84);
+    const asphaltPattern = makeAsphaltPattern(ctx);
+
+    // 3-tier magnitude astronomical stars
+    const stars = Array.from({ length: 68 }, (_, i) => ({
+      x: ((i * 73 + 19) % 100) / 100,
+      y: ((i * 41 + 7) % 48) / 100,
+      r: i % 9 === 0 ? 1.35 : i % 3 === 0 ? 0.92 : 0.56,
+      tier: i % 9 === 0 ? 1.0 : i % 3 === 0 ? 0.72 : 0.46,
+      phase: (i * 1.37) % (Math.PI * 2),
+      speed: 0.45 + (i % 6) * 0.22,
+      warm: i % 7 === 0,
+    }));
+
+    // 3 altitude cloud bands
+    const clouds = Array.from({ length: 10 }, (_, i) => ({
+      x: (i / 10) * 1.42 - 0.18,
+      y: 0.03 + (i % 3) * 0.125 + ((i * 7) % 5) * 0.012,
+      scale: 0.84 + (i % 3) * 0.44,
+      layer: 0.34 + (i % 3) * 0.33,
+      variant: i % 2,
+    }));
+
+    // Road puddles anchored along world road distance (scroll cleanly with roadOffset)
+    const puddles = Array.from({ length: 6 }, (_, i) => ({
+      phaseOffset: i / 6,
+      laneFrac: 0.18 + ((i * 37) % 62) / 100,
+      rxScale: 0.065 + (i % 3) * 0.028,
+      ryScale: 0.014 + (i % 2) * 0.006,
+    }));
+
+    // Branched storm lightning segment buffer (rebuilt per bolt, zero per-frame alloc)
+    let boltSegments = [];
+    let lastBoltSeed = -1;
+
+    function rebuildLightningBolt(seed, width, horizonY) {
+      boltSegments = [];
+      let s = (seed * 9301 + 49297) % 233280;
+      const rnd = () => {
+        s = (s * 9301 + 49297) % 233280;
+        return s / 233280;
+      };
+      let x = width * (0.22 + rnd() * 0.56);
+      let y = -4;
+      const endY = horizonY * (0.78 + rnd() * 0.16);
+      const steps = 8;
+      const dy = (endY - y) / steps;
+      for (let i = 0; i < steps; i++) {
+        const nx = x + (rnd() - 0.5) * width * 0.055;
+        const ny = y + dy;
+        boltSegments.push({ x0: x, y0: y, x1: nx, y1: ny, main: true });
+        if (i >= 2 && i <= 5 && rnd() > 0.45) {
+          const bx = nx + (rnd() > 0.5 ? 1 : -1) * width * (0.03 + rnd() * 0.045);
+          const by = ny + dy * (0.85 + rnd() * 0.6);
+          boltSegments.push({ x0: nx, y0: ny, x1: bx, y1: by, main: false });
+        }
+        x = nx;
+        y = ny;
+      }
+      return x;
+    }
+
+    function drawSkyAndCelestials(width, height, horizonY, cur, envLight, windVx, dt, clockSec, lightningFlash, lightningSeed, quality) {
+      // 1. Multi-stage physically grounded sky gradient (handles smooth sunrise/sunset rose-gold-violet!)
+      const skyH = horizonY + height * 0.05;
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, skyH);
+      skyGrad.addColorStop(0, `rgb(${Math.round(cur.tR)}, ${Math.round(cur.tG)}, ${Math.round(cur.tB)})`);
+      skyGrad.addColorStop(0.52, `rgb(${Math.round(cur.mR)}, ${Math.round(cur.mG)}, ${Math.round(cur.mB)})`);
+      if (cur.twilightGlow > 0.08) {
+        const twMix = clamp(cur.twilightGlow, 0, 1);
+        const rMid = Math.round(lerp(cur.mR, 178, twMix * 0.52));
+        const gMid = Math.round(lerp(cur.mG, 92, twMix * 0.45));
+        const bMid = Math.round(lerp(cur.mB, 108, twMix * 0.35));
+        skyGrad.addColorStop(0.78, `rgb(${rMid}, ${gMid}, ${bMid})`);
+      }
+      skyGrad.addColorStop(1, `rgb(${Math.round(cur.hR)}, ${Math.round(cur.hG)}, ${Math.round(cur.hB)})`);
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, width, skyH);
+
+      // 2. Night Stars (3 brightness tiers with organic twinkling)
+      const nightVis = clamp(cur.stars * (1 - cur.fog * 0.78), 0, 1);
+      if (nightVis > 0.02) {
+        const count = Math.min(stars.length, quality.starCount);
+        for (let i = 0; i < count; i++) {
+          const st = stars[i];
+          const tw = 0.42 + 0.58 * Math.sin(clockSec * st.speed + st.phase);
+          const a = nightVis * st.tier * tw * 0.72;
+          ctx.fillStyle = st.warm
+            ? `rgba(255, 240, 214, ${a.toFixed(3)})`
+            : `rgba(216, 234, 255, ${a.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(st.x * width, st.y * height, st.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // 3. Photographic Moon with soft atmospheric silver-blue halo (Clear/Partly Cloudy Night)
+      const moonVis = clamp((1 - cur.isDay) * (1 - cur.twilightGlow * 0.85) * (1 - cur.clouds * 0.68) * (1 - cur.fog * 0.75) * (1 - cur.storm * 0.9), 0, 1);
+      if (moonVis > 0.05) {
+        const mx = width * 0.76;
+        const my = Math.max(26, horizonY * 0.25);
+        const mr = clamp(Math.min(width, height) * 0.024, 9, 16);
+
+        // Outer silver-blue lunar atmospheric scattering halo
+        const halo = ctx.createRadialGradient(mx, my, mr * 0.7, mx, my, mr * 7.5);
+        halo.addColorStop(0, `rgba(214, 232, 255, ${(moonVis * 0.28).toFixed(3)})`);
+        halo.addColorStop(0.28, `rgba(156, 196, 242, ${(moonVis * 0.11).toFixed(3)})`);
+        halo.addColorStop(0.65, `rgba(116, 158, 214, ${(moonVis * 0.035).toFixed(3)})`);
+        halo.addColorStop(1, "rgba(100, 140, 200, 0)");
+        ctx.fillStyle = halo;
+        ctx.beginPath();
+        ctx.arc(mx, my, mr * 7.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Soft luminous lunar disc with subtle mare shading
+        const disc = ctx.createRadialGradient(mx - mr * 0.25, my - mr * 0.2, mr * 0.1, mx, my, mr);
+        disc.addColorStop(0, `rgba(246, 250, 255, ${(moonVis * 0.92).toFixed(3)})`);
+        disc.addColorStop(0.75, `rgba(206, 224, 244, ${(moonVis * 0.78).toFixed(3)})`);
+        disc.addColorStop(1, `rgba(162, 188, 220, ${(moonVis * 0.22).toFixed(3)})`);
+        ctx.fillStyle = disc;
+        ctx.beginPath();
+        ctx.arc(mx, my, mr, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Subtle crater/maria shading
+        ctx.fillStyle = `rgba(130, 152, 182, ${(moonVis * 0.16).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(mx + mr * 0.22, my - mr * 0.1, mr * 0.34, 0, Math.PI * 2);
+        ctx.arc(mx - mr * 0.26, my + mr * 0.24, mr * 0.26, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 4. Photographic Sun + Atmospheric Mie Corona + Volumetric Crepuscular Rays (Day / Dawn / Dusk)
+      const sunX = width * lerp(0.80, 0.20, cur.sunProgress);
+      const sunY = cur.twilightGlow > 0.25
+        ? horizonY * lerp(0.86, 0.62, cur.solarElevation)
+        : Math.max(24, horizonY * lerp(0.68, 0.18, cur.solarElevation));
+
+      const sunVis = clamp(Math.max(cur.sunGlow, cur.twilightGlow * 0.72 * (1 - cur.clouds * 0.55)) * (1 - cur.fog * 0.68) * (1 - cur.storm * 0.85), 0, 1);
+      if (sunVis > 0.03) {
+        const sunR = clamp(Math.min(width, height) * 0.028, 10, 20);
+        const warmR = cur.twilightGlow > 0.2 ? 255 : envLight.r;
+        const warmG = cur.twilightGlow > 0.2 ? 196 : envLight.g;
+        const warmB = cur.twilightGlow > 0.2 ? 132 : envLight.b;
+
+        // Wide atmospheric Rayleigh/Mie sky scatter
+        const scatter = ctx.createRadialGradient(sunX, sunY, sunR * 0.4, sunX, sunY, width * 0.58);
+        scatter.addColorStop(0, `rgba(${warmR}, ${warmG}, ${warmB}, ${(sunVis * 0.34).toFixed(3)})`);
+        scatter.addColorStop(0.24, `rgba(${warmR}, ${warmG}, ${warmB}, ${(sunVis * 0.14).toFixed(3)})`);
+        scatter.addColorStop(0.62, `rgba(${warmR}, ${warmG}, ${warmB}, ${(sunVis * 0.04).toFixed(3)})`);
+        scatter.addColorStop(1, "rgba(180, 215, 248, 0)");
+        ctx.fillStyle = scatter;
+        ctx.fillRect(0, 0, width, skyH);
+
+        // Luminous solar core (attenuated cleanly behind clouds — never clipped/blown out!)
+        const coreClear = clamp((1 - cur.clouds * 0.82) * sunVis, 0, 1);
+        if (coreClear > 0.06) {
+          const core = ctx.createRadialGradient(sunX, sunY, 1, sunX, sunY, sunR * 2.1);
+          core.addColorStop(0, `rgba(255, 253, 244, ${(coreClear * 0.94).toFixed(3)})`);
+          core.addColorStop(0.36, `rgba(${warmR}, ${warmG}, ${Math.min(255, warmB + 35)}, ${(coreClear * 0.58).toFixed(3)})`);
+          core.addColorStop(1, `rgba(${warmR}, ${warmG}, ${warmB}, 0)`);
+          ctx.fillStyle = core;
+          ctx.beginPath();
+          ctx.arc(sunX, sunY, sunR * 2.1, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Volumetric atmospheric crepuscular rays piercing through sky/clouds
+        if (quality.volumetricRays) {
+          ctx.save();
+          ctx.globalCompositeOperation = "screen";
+          const rayDir = sunX > width * 0.5 ? -1 : 1;
+          for (let i = 0; i < 3; i++) {
+            const ox = sunX + (i - 1) * width * 0.045;
+            const tx = ox + rayDir * width * (0.28 + i * 0.13);
+            const w0 = width * (0.032 + i * 0.012);
+            const w1 = width * (0.14 + i * 0.038);
+            const drift = Math.sin(clockSec * 0.22 + i * 1.9) * width * 0.014;
+            const rg = ctx.createLinearGradient(ox + drift, sunY, tx + drift, horizonY + height * 0.08);
+            const alpha = sunVis * (0.052 - i * 0.011);
+            rg.addColorStop(0, `rgba(${warmR}, ${warmG}, ${warmB}, ${alpha.toFixed(3)})`);
+            rg.addColorStop(0.62, `rgba(${warmR}, ${warmG}, ${warmB}, ${(alpha * 0.34).toFixed(3)})`);
+            rg.addColorStop(1, "rgba(255, 255, 255, 0)");
+            ctx.fillStyle = rg;
+            ctx.beginPath();
+            ctx.moveTo(ox + drift - w0 * 0.5, sunY - 6);
+            ctx.lineTo(ox + drift + w0 * 0.5, sunY - 6);
+            ctx.lineTo(tx + drift + w1 * 0.5, horizonY + height * 0.08);
+            ctx.lineTo(tx + drift - w1 * 0.5, horizonY + height * 0.08);
+            ctx.closePath();
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+      }
+
+      // 5. Dawn / Dusk Warm Horizon Band
+      if (cur.twilightGlow > 0.02) {
+        const twg = ctx.createRadialGradient(sunX, horizonY * 0.96, 12, sunX, horizonY * 0.96, width * 0.72);
+        twg.addColorStop(0, `rgba(252, 166, 94, ${(cur.twilightGlow * 0.28).toFixed(3)})`);
+        twg.addColorStop(0.42, `rgba(214, 84, 108, ${(cur.twilightGlow * 0.12).toFixed(3)})`);
+        twg.addColorStop(1, "rgba(18, 24, 46, 0)");
+        ctx.fillStyle = twg;
+        ctx.fillRect(0, 0, width, horizonY + height * 0.12);
+      }
+
+      // 6. Multi-Layer Procedural fBm Drifting Clouds (driven by real wind & storm speed boost)
+      if (cur.clouds > 0.02 && cloudLightA && cloudLightB) {
+        const count = Math.min(clouds.length, quality.cloudCount);
+        const stormSpeedBoost = 1 + cur.storm * 0.85;
+        for (let i = 0; i < count; i++) {
+          const c = clouds[i];
+          c.x += ((windVx * c.layer * 0.58 * stormSpeedBoost) / Math.max(320, width)) * dt;
+          if (c.x > 1.42) c.x = -0.40;
+          else if (c.x < -0.42) c.x = 1.38;
+          const cw = 300 * c.scale * (width / 640 + 0.52);
+          const ch = 132 * c.scale * (height / 460 + 0.44);
+          const useDark = (cur.storm > 0.28 || cur.rain > 0.48) && c.layer > 0.55 && cloudStorm;
+          const sprite = useDark ? cloudStorm : c.variant === 0 ? cloudLightA : cloudLightB;
+          const cloudAlpha = Math.min(
+            0.88,
+            cur.clouds * (0.50 + cur.isDay * 0.26 + cur.twilightGlow * 0.14 + cur.storm * 0.22) * (0.52 + c.layer * 0.48)
+          );
+          ctx.globalAlpha = cloudAlpha;
+          ctx.drawImage(sprite, c.x * width - cw * 0.5, c.y * height - ch * 0.34, cw, ch);
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      // 7. Thunderstorm Volumetric Cloud Sheet Flash + Distant Branched Lightning Bolt
+      if (lightningFlash > 0.01) {
+        if (lightningSeed !== lastBoltSeed) {
+          lastBoltSeed = lightningSeed;
+          rebuildLightningBolt(lightningSeed, width, horizonY);
+        }
+        const bx = boltSegments.length > 0 ? boltSegments[0].x0 : width * 0.58;
+        const sheet = ctx.createRadialGradient(bx, horizonY * 0.22, 10, bx, horizonY * 0.22, width * 0.62);
+        sheet.addColorStop(0, `rgba(226, 240, 255, ${(lightningFlash * 0.32).toFixed(3)})`);
+        sheet.addColorStop(0.45, `rgba(170, 204, 248, ${(lightningFlash * 0.14).toFixed(3)})`);
+        sheet.addColorStop(1, "rgba(120, 160, 220, 0)");
+        ctx.fillStyle = sheet;
+        ctx.fillRect(0, 0, width, horizonY + height * 0.06);
+
+        if (quality.lightningBolts && boltSegments.length > 0 && lightningFlash > 0.22) {
+          ctx.save();
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+          const ba = clamp((lightningFlash - 0.18) * 1.1, 0, 0.85);
+          // Soft outer atmospheric bloom around bolt
+          ctx.strokeStyle = `rgba(186, 220, 255, ${(ba * 0.32).toFixed(3)})`;
+          ctx.lineWidth = 5.5;
+          ctx.beginPath();
+          for (const seg of boltSegments) {
+            if (!seg.main) continue;
+            ctx.moveTo(seg.x0, seg.y0);
+            ctx.lineTo(seg.x1, seg.y1);
+          }
+          ctx.stroke();
+
+          // Crisp core bolt + fine secondary branches
+          ctx.strokeStyle = `rgba(244, 250, 255, ${(ba * 0.88).toFixed(3)})`;
+          ctx.lineWidth = 1.65;
+          ctx.stroke();
+
+          ctx.strokeStyle = `rgba(214, 234, 255, ${(ba * 0.45).toFixed(3)})`;
+          ctx.lineWidth = 0.95;
+          ctx.beginPath();
+          for (const seg of boltSegments) {
+            if (seg.main) continue;
+            ctx.moveTo(seg.x0, seg.y0);
+            ctx.lineTo(seg.x1, seg.y1);
+          }
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+    }
+
+    function drawParallaxNature(width, height, horizonY, roadOffset, cur, envLight, windSpeed, clockSec, lightningFlash, snowCover, quality) {
+      const fogAtten = 1 - cur.fog * 0.65;
+      const dayLit = cur.isDay * (1 - cur.storm * 0.45);
+      const flashLift = lightningFlash * 32;
+      const twWarm = cur.twilightGlow;
+
+      // === FAR LAYER: ALPINE MOUNTAIN RANGE (0.05x parallax opposite car heading) ===
+      const farShift = roadOffset * 0.012;
+      const farPeakH = Math.min(height * 0.27, Math.max(52, horizonY * 0.48));
+      const stepFar = quality.landscapeDetail >= 1 ? 8 : 16;
+
+      // Distinct darker blue-slate alpine peaks silhouetted cleanly against brighter horizon sky
+      const farR = Math.round(clamp(lerp(12 + dayLit * 22 + twWarm * 30, cur.hR, cur.fog * 0.62) + flashLift * 0.55, 5, 220));
+      const farG = Math.round(clamp(lerp(20 + dayLit * 32 + twWarm * 14, cur.hG, cur.fog * 0.62) + flashLift * 0.65, 9, 225));
+      const farB = Math.round(clamp(lerp(34 + dayLit * 44 + twWarm * 18, cur.hB, cur.fog * 0.62) + flashLift * 0.82, 16, 238));
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(0, horizonY + 4);
+      for (let x = 0; x <= width + stepFar; x += stepFar) {
+        const u = (x / Math.max(320, width)) * 3.1 - farShift;
+        const mh = mountainHeight(u) * farPeakH;
+        ctx.lineTo(x, horizonY + 2 - mh);
+      }
+      ctx.lineTo(width + stepFar, horizonY + 4);
+      ctx.closePath();
+
+      const mtnGrad = ctx.createLinearGradient(0, horizonY - farPeakH, 0, horizonY + 4);
+      mtnGrad.addColorStop(0, `rgba(${farR}, ${farG}, ${farB}, ${(0.95 * (0.48 + fogAtten * 0.52)).toFixed(3)})`);
+      mtnGrad.addColorStop(
+        0.72,
+        `rgba(${Math.round(lerp(farR, cur.hR, 0.36))}, ${Math.round(lerp(farG, cur.hG, 0.36))}, ${Math.round(lerp(farB, cur.hB, 0.36))}, 0.96)`
+      );
+      mtnGrad.addColorStop(
+        1,
+        `rgba(${Math.round(lerp(farR, cur.hR, 0.62))}, ${Math.round(lerp(farG, cur.hG, 0.62))}, ${Math.round(lerp(farB, cur.hB, 0.62))}, 0.98)`
+      );
+      ctx.fillStyle = mtnGrad;
+      ctx.fill();
+
+      // Sunlit / twilight / atmospheric / snow-capped ridge rim along upper mountain silhouette
+      const ridgeRimAlpha = clamp(
+        (0.14 * dayLit + cur.sunGlow * 0.24 + twWarm * 0.32 + lightningFlash * 0.32 + snowCover * 0.48) * fogAtten,
+        0,
+        0.65
+      );
+      if (ridgeRimAlpha > 0.03) {
+        ctx.strokeStyle = snowCover > 0.15
+          ? `rgba(232, 244, 255, ${ridgeRimAlpha.toFixed(3)})`
+          : `rgba(${envLight.r}, ${envLight.g}, ${envLight.b}, ${ridgeRimAlpha.toFixed(3)})`;
+        ctx.lineWidth = snowCover > 0.15 ? 2.6 : 1.35;
+        ctx.beginPath();
+        for (let x = 0; x <= width + stepFar; x += stepFar) {
+          const u = (x / Math.max(320, width)) * 3.1 - farShift;
+          const mh = mountainHeight(u) * farPeakH;
+          if (x === 0) ctx.moveTo(x, horizonY + 2 - mh);
+          else ctx.lineTo(x, horizonY + 2 - mh);
+        }
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Aerial-perspective misty valley band separating far mountains from closer conifer foothills
+      const valleyH = Math.max(22, farPeakH * 0.55);
+      const valleyMist = ctx.createLinearGradient(0, horizonY - valleyH, 0, horizonY + 6);
+      valleyMist.addColorStop(0, `rgba(${Math.round(cur.hR)}, ${Math.round(cur.hG)}, ${Math.round(cur.hB)}, 0)`);
+      valleyMist.addColorStop(
+        0.65,
+        `rgba(${Math.round(lerp(cur.hR, 210, 0.22))}, ${Math.round(lerp(cur.hG, 224, 0.22))}, ${Math.round(lerp(cur.hB, 238, 0.22))}, ${(0.22 + dayLit * 0.16 + cur.fog * 0.30).toFixed(3)})`
+      );
+      valleyMist.addColorStop(1, `rgba(${Math.round(cur.hR)}, ${Math.round(cur.hG)}, ${Math.round(cur.hB)}, 0)`);
+      ctx.fillStyle = valleyMist;
+      ctx.fillRect(0, horizonY - valleyH, width, valleyH + 6);
+
+      // === MID-BACKGROUND LAYER: ROLLING FOOTHILLS & CONIFER TREELINE (0.16x parallax) ===
+      if (quality.landscapeDetail >= 1) {
+        const midShift = roadOffset * 0.036;
+        const midPeakH = Math.min(height * 0.15, Math.max(28, horizonY * 0.26));
+        const swayPhase = Math.sin(clockSec * (1.1 + windSpeed * 0.055)) * clamp(windSpeed * 0.06, 0, 2.2);
+        const stepMid = quality.landscapeDetail >= 2 ? 6 : 12;
+
+        // Deep pine-emerald-slate foothills clearly separated from misty far mountains
+        const midR = Math.round(clamp(lerp(7 + dayLit * 12 + twWarm * 14, cur.hR, cur.fog * 0.44) + flashLift * 0.35, 4, 200));
+        const midG = Math.round(clamp(lerp(16 + dayLit * 25 + twWarm * 8, cur.hG, cur.fog * 0.44) + flashLift * 0.45, 8, 210));
+        const midB = Math.round(clamp(lerp(22 + dayLit * 20 + twWarm * 8, cur.hB, cur.fog * 0.44) + flashLift * 0.52, 12, 220));
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(0, horizonY + 5);
+        for (let x = 0; x <= width + stepMid; x += stepMid) {
+          const u = (x / Math.max(320, width)) * 4.2 - midShift;
+          const hh = hillHeight(u) * midPeakH;
+          const treeNotch = (Math.sin(u * 52) + Math.cos(u * 83)) * 2.8;
+          ctx.lineTo(x + swayPhase * 0.35, horizonY + 3 - hh - Math.max(0, treeNotch));
+        }
+        ctx.lineTo(width + stepMid, horizonY + 5);
+        ctx.closePath();
+        ctx.fillStyle = `rgba(${midR}, ${midG}, ${midB}, ${(0.95 * (0.58 + fogAtten * 0.42)).toFixed(3)})`;
+        ctx.fill();
+
+        // Frosted snow dust along foothill treeline when snowy
+        if (snowCover > 0.08 && quality.snowAccumulation) {
+          ctx.strokeStyle = `rgba(226, 240, 255, ${(snowCover * 0.42 * fogAtten).toFixed(3)})`;
+          ctx.lineWidth = 1.8;
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+    }
+
+    /* Helper: Layered natural conifer tree silhouette (3 overlapping pine tiers + trunk + optional snow cap) */
+    function drawConiferTree(tx, ty, th, sway, tr, tg, tb, alpha, snowCover, snowAccum) {
+      const tw = th * 0.38;
+      // Subtle grounded trunk
+      ctx.fillStyle = `rgba(${Math.max(4, tr - 4)}, ${Math.max(6, tg - 6)}, ${Math.max(8, tb - 6)}, ${(alpha * 0.92).toFixed(3)})`;
+      ctx.fillRect(tx - tw * 0.09, ty - th * 0.18, Math.max(1.2, tw * 0.18), th * 0.20);
+
+      // 3 stacked pine bough tiers for natural silhouette (not a primitive single triangle)
+      ctx.fillStyle = `rgba(${tr}, ${tg}, ${tb}, ${alpha.toFixed(3)})`;
+      const tiers = [
+        { yTop: 1.0, yBot: 0.46, wMul: 0.62, swayMul: 1.0 },
+        { yTop: 0.76, yBot: 0.26, wMul: 0.84, swayMul: 0.65 },
+        { yTop: 0.50, yBot: 0.10, wMul: 1.0, swayMul: 0.30 },
+      ];
+      for (let t = 0; t < tiers.length; t++) {
+        const ti = tiers[t];
+        ctx.beginPath();
+        ctx.moveTo(tx + sway * ti.swayMul, ty - th * ti.yTop);
+        ctx.lineTo(tx + tw * ti.wMul + sway * ti.swayMul * 0.3, ty - th * ti.yBot);
+        ctx.lineTo(tx - tw * ti.wMul + sway * ti.swayMul * 0.3, ty - th * ti.yBot);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      // Frosted snow caps on upper pine boughs during winter/snowfall
+      if (snowCover > 0.10 && snowAccum) {
+        ctx.fillStyle = `rgba(228, 242, 255, ${(alpha * snowCover * 0.62).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.moveTo(tx + sway, ty - th);
+        ctx.lineTo(tx + tw * 0.44 + sway * 0.4, ty - th * 0.66);
+        ctx.lineTo(tx - tw * 0.44 + sway * 0.4, ty - th * 0.66);
+        ctx.closePath();
+        ctx.fill();
+      }
+    }
+
+    /* LAYER 3B (DRAWN AFTER ROAD SURFACE): ROADSIDE EVERGREEN TREES & HIGHWAY DELINEATOR POSTS */
+    function drawRoadsideForeground(width, height, horizonY, roadOffset, cur, envLight, windSpeed, clockSec, lightningFlash, snowCover, quality) {
+      if (quality.landscapeDetail < 1) return;
+      const fogAtten = 1 - cur.fog * 0.62;
+      const dayLit = cur.isDay * (1 - cur.storm * 0.45);
+      const flashLift = lightningFlash * 28;
+      const vpX = width * 0.16;
+      const vpY = horizonY + 1;
+      const roadH = Math.max(10, height - horizonY);
+      const rightEdgeX = width * 1.08;
+      const rightEdgeY = horizonY + roadH * 0.34;
+      const swayPx = Math.sin(clockSec * (1.6 + windSpeed * 0.07)) * clamp(windSpeed * 0.13, 0.25, 4.8);
+
+      // 1. Scenic roadside evergreen trees along upper-right highway shoulder & distant far-left verge
+      if (quality.landscapeDetail >= 2) {
+        const treeSpacingM = 30;
+        const treePhase = (((roadOffset * 0.54) % treeSpacingM) + treeSpacingM) % treeSpacingM / treeSpacingM;
+        const treeCount = 6;
+        const tr = Math.round(clamp(8 + dayLit * 12 + snowCover * 20 + flashLift * 0.28, 4, 180));
+        const tg = Math.round(clamp(19 + dayLit * 26 + snowCover * 24 + flashLift * 0.35, 9, 195));
+        const tb = Math.round(clamp(23 + dayLit * 18 + snowCover * 32 + flashLift * 0.42, 12, 210));
+
+        for (let i = 0; i < treeCount; i++) {
+          const z = (i + treePhase) / treeCount;
+          if (z < 0.07 || z > 0.96) continue;
+          const p = Math.pow(z, 1.85);
+          // Positioned cleanly on the far shoulder outside the upper road line (never overlapping the car)
+          const tx = lerp(vpX + width * 0.05, rightEdgeX + width * 0.02, p);
+          const ty = lerp(vpY + 1, rightEdgeY - 4, p);
+          const th = (16 + p * 56) * (height / 540);
+          const alpha = Math.sin(z * Math.PI) * (0.66 + dayLit * 0.24) * fogAtten;
+          if (alpha < 0.04) continue;
+          drawConiferTree(tx, ty, th, swayPx * (0.35 + p * 0.65), tr, tg, tb, alpha, snowCover, quality.snowAccumulation);
+        }
+
+        // Far-left roadside pines receding past the speedometer (subtle depth balance on left flank)
+        const leftCount = 3;
+        for (let i = 0; i < leftCount; i++) {
+          const z = ((i + treePhase * 0.85 + 0.3) % leftCount) / leftCount;
+          if (z < 0.08 || z > 0.92) continue;
+          const p = Math.pow(z, 1.7);
+          const tx = lerp(vpX - width * 0.04, -width * 0.03, p);
+          const ty = lerp(vpY + 1, horizonY + roadH * 0.14, p);
+          const th = (14 + p * 34) * (height / 540);
+          const alpha = Math.sin(z * Math.PI) * (0.42 + dayLit * 0.20) * fogAtten;
+          if (alpha < 0.04) continue;
+          drawConiferTree(tx, ty, th, swayPx * (0.3 + p * 0.5), tr, tg, tb, alpha, snowCover, quality.snowAccumulation);
+        }
+      }
+
+      // 2. Highway verge delineator posts with crisp glowing cat's-eye reflectors
+      const postCycleM = 18;
+      const postPhase = (((roadOffset * 0.72) % postCycleM) + postCycleM) % postCycleM / postCycleM;
+      const postCount = 7;
+      const nightGlow = clamp((1 - cur.isDay) * 0.95 + cur.twilightGlow * 0.65 + cur.fog * 0.55 + cur.rain * 0.40 + 0.18, 0, 1);
+      for (let i = 0; i < postCount; i++) {
+        const z = (i + postPhase) / postCount;
+        if (z < 0.06 || z > 0.96) continue;
+        const p = Math.pow(z, 1.85);
+        const px = lerp(vpX + width * 0.015, rightEdgeX, p);
+        const py = lerp(vpY + 1, rightEdgeY, p);
+        const ph = 5 + p * 17;
+        const fade = Math.sin(z * Math.PI) * fogAtten;
+
+        ctx.strokeStyle = `rgba(196, 212, 232, ${(fade * (0.36 + dayLit * 0.26)).toFixed(3)})`;
+        ctx.lineWidth = 0.9 + p * 1.5;
+        ctx.beginPath();
+        ctx.moveTo(px, py);
+        ctx.lineTo(px, py - ph);
+        ctx.stroke();
+
+        // Crisp amber reflective head + soft night halo
+        const rr = 1.1 + p * 1.9;
+        if (nightGlow > 0.35) {
+          const rg = ctx.createRadialGradient(px, py - ph * 0.78, 0.3, px, py - ph * 0.78, rr * 4.2);
+          rg.addColorStop(0, `rgba(251, 191, 36, ${(fade * nightGlow * 0.48).toFixed(3)})`);
+          rg.addColorStop(1, "rgba(251, 191, 36, 0)");
+          ctx.fillStyle = rg;
+          ctx.beginPath();
+          ctx.arc(px, py - ph * 0.78, rr * 4.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.fillStyle = `rgba(253, 210, 86, ${(fade * (0.45 + nightGlow * 0.45)).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(px, py - ph * 0.78, rr, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function drawRoadSurface(width, height, horizonY, roadOffset, cur, envLight, roadWetness, snowCover, lightningFlash, quality) {
+      const roadH = Math.max(10, height - horizonY);
+      const wet = clamp(roadWetness, 0, 1);
+      const snow = clamp(snowCover, 0, 1);
+      const dayLit = cur.isDay * (1 - wet * 0.50) * (1 - cur.storm * 0.42);
+      const tw = cur.twilightGlow;
+
+      // 1. Main tarmac perspective gradient (dry matte -> wet dark specular -> snowy cold glaze)
+      const roadGrad = ctx.createLinearGradient(0, horizonY, 0, height);
+      roadGrad.addColorStop(
+        0,
+        `rgb(${Math.round(17 + dayLit * 17 + tw * 10 + snow * 24)}, ${Math.round(22 + dayLit * 19 + tw * 4 + snow * 30)}, ${Math.round(32 + dayLit * 20 + snow * 40)})`
+      );
+      roadGrad.addColorStop(
+        0.28,
+        `rgb(${Math.round(12 + dayLit * 10 - wet * 4 + snow * 14)}, ${Math.round(16 + dayLit * 11 - wet * 4 + snow * 19)}, ${Math.round(23 + dayLit * 12 - wet * 3 + snow * 26)})`
+      );
+      roadGrad.addColorStop(
+        1,
+        `rgb(${Math.round(6 + dayLit * 4 - wet * 2 + snow * 8)}, ${Math.round(9 + dayLit * 5 - wet * 2 + snow * 11)}, ${Math.round(14 + dayLit * 5 - wet * 2 + snow * 16)})`
+      );
+      ctx.fillStyle = roadGrad;
+      ctx.fillRect(0, horizonY, width, roadH);
+
+      // 2. Smooth atmospheric horizon blend (joins mountain valley & road seamlessly)
+      const hBlend = ctx.createLinearGradient(0, horizonY - 14, 0, horizonY + 30);
+      hBlend.addColorStop(0, `rgba(${Math.round(cur.hR)}, ${Math.round(cur.hG)}, ${Math.round(cur.hB)}, 0)`);
+      hBlend.addColorStop(0.45, `rgba(${Math.round(cur.hR)}, ${Math.round(cur.hG)}, ${Math.round(cur.hB)}, ${(0.44 + cur.fog * 0.34).toFixed(3)})`);
+      hBlend.addColorStop(1, "rgba(10, 14, 22, 0)");
+      ctx.fillStyle = hBlend;
+      ctx.fillRect(0, horizonY - 14, width, 44);
+
+      // 3. Matte asphalt aggregate grain scrolling continuously opposite vehicle motion
+      if (asphaltPattern) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, horizonY, width, roadH);
+        ctx.clip();
+        ctx.globalAlpha = clamp(0.22 - wet * 0.09, 0.08, 0.24);
+        ctx.translate((roadOffset * 26) % 96, 0);
+        ctx.fillStyle = asphaltPattern;
+        ctx.fillRect(-96, horizonY, width + 192, roadH);
+        ctx.restore();
+      }
+
+      // 4. Road shoulder lines, lane dashes, winter shoulder snowbanks & wet reflective puddles
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, horizonY, width, roadH);
+      ctx.clip();
+
+      const vpX = width * 0.16;
+      const vpY = horizonY + 1;
+
+      // Grounded roadside earth/grass verge along far upper highway shoulder (smoothly frosts in snow)
+      {
+        const vR = Math.round(clamp(12 + dayLit * 14 + snow * 165, 6, 224));
+        const vG = Math.round(clamp(20 + dayLit * 26 + snow * 175, 10, 236));
+        const vB = Math.round(clamp(24 + dayLit * 16 + snow * 195, 14, 250));
+        const vergeGrad = ctx.createLinearGradient(vpX, vpY, width, horizonY + roadH * 0.34);
+        vergeGrad.addColorStop(0, `rgba(${vR}, ${vG}, ${vB}, ${(0.42 + snow * 0.25).toFixed(3)})`);
+        vergeGrad.addColorStop(1, `rgba(${Math.round(vR * 0.78)}, ${Math.round(vG * 0.82)}, ${Math.round(vB * 0.86)}, ${(0.68 + snow * 0.22).toFixed(3)})`);
+        ctx.fillStyle = vergeGrad;
+        ctx.beginPath();
+        ctx.moveTo(vpX, vpY);
+        ctx.lineTo(width * 1.08, horizonY + roadH * 0.34);
+        ctx.lineTo(width * 1.08, horizonY - 2);
+        ctx.lineTo(vpX, horizonY - 2);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      // Perspective shoulder lines
+      const shoulderAlpha = (0.14 + dayLit * 0.10 + wet * 0.05) * (1 - cur.fog * 0.58);
+      ctx.strokeStyle = `rgba(220, 232, 246, ${shoulderAlpha.toFixed(3)})`;
+      ctx.lineWidth = 1.35;
+      ctx.beginPath();
+      ctx.moveTo(vpX, vpY);
+      ctx.lineTo(width * 1.08, horizonY + roadH * 0.34);
+      ctx.moveTo(vpX - width * 0.08, vpY);
+      ctx.lineTo(width * 0.62, height + 10);
+      ctx.stroke();
+
+      // Perspective highway lane dashes synchronized precisely with roadOffset
+      const dashCycleM = 12;
+      const phaseFrac = (((roadOffset % dashCycleM) + dashCycleM) % dashCycleM) / dashCycleM;
+      const dashCount = 7;
+      for (let i = 0; i < dashCount; i++) {
+        const z0 = (i + phaseFrac) / dashCount;
+        const z1 = Math.min(1, z0 + 0.056);
+        if (z0 <= 0.02 || z0 >= 0.98) continue;
+        const p0 = Math.pow(z0, 1.85);
+        const p1 = Math.pow(z1, 1.85);
+        const x0 = lerp(vpX - width * 0.02, width * 1.06, p0);
+        const y0 = lerp(vpY + 4, horizonY + roadH * 0.78, p0);
+        const x1 = lerp(vpX - width * 0.02, width * 1.06, p1);
+        const y1 = lerp(vpY + 4, horizonY + roadH * 0.78, p1);
+        const fade = Math.sin(z0 * Math.PI) * (0.20 + dayLit * 0.12 + wet * 0.06) * (1 - cur.fog * 0.52);
+        ctx.strokeStyle = `rgba(232, 240, 248, ${fade.toFixed(3)})`;
+        ctx.lineWidth = 1.15 + p0 * 2.6;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(x0, y0);
+        ctx.lineTo(x1, y1);
+        ctx.stroke();
+      }
+
+      // Wet road Fresnel sheen + organic sky-reflecting puddles (persists smoothly during gradual drying!)
+      if (wet > 0.03) {
+        const wetSheen = ctx.createLinearGradient(0, horizonY, 0, height);
+        const flashBoost = lightningFlash * 0.22;
+        wetSheen.addColorStop(0, `rgba(${envLight.r}, ${envLight.g}, ${envLight.b}, ${(wet * 0.17 + flashBoost).toFixed(3)})`);
+        wetSheen.addColorStop(0.55, `rgba(${envLight.r}, ${envLight.g}, ${envLight.b}, ${(wet * 0.075 + flashBoost * 0.45).toFixed(3)})`);
+        wetSheen.addColorStop(1, "rgba(0, 0, 0, 0)");
+        ctx.fillStyle = wetSheen;
+        ctx.fillRect(0, horizonY, width, roadH);
+
+        if (quality.puddles && wet > 0.10) {
+          const puddleCycleM = 28;
+          const pFrac = (((roadOffset % puddleCycleM) + puddleCycleM) % puddleCycleM) / puddleCycleM;
+          for (let i = 0; i < puddles.length; i++) {
+            const pd = puddles[i];
+            const z = (pd.phaseOffset + pFrac) % 1;
+            if (z < 0.14 || z > 0.94) continue;
+            const depth = Math.pow(z, 1.7);
+            const px = lerp(vpX + width * 0.02, width * 0.96, depth) + (pd.laneFrac - 0.5) * width * 0.34 * depth;
+            const py = lerp(horizonY + 8, height - 16, depth);
+            const rx = width * pd.rxScale * (0.45 + depth * 0.95);
+            const ry = roadH * pd.ryScale * (0.45 + depth * 1.15);
+            const pa = Math.sin(z * Math.PI) * wet * (0.14 + lightningFlash * 0.20 + cur.sunGlow * 0.08);
+            const pg = ctx.createRadialGradient(px, py, 1, px, py, rx);
+            pg.addColorStop(0, `rgba(${envLight.r}, ${envLight.g}, ${envLight.b}, ${pa.toFixed(3)})`);
+            pg.addColorStop(0.65, `rgba(${Math.round(cur.hR)}, ${Math.round(cur.hG)}, ${Math.round(cur.hB)}, ${(pa * 0.42).toFixed(3)})`);
+            pg.addColorStop(1, "rgba(0, 0, 0, 0)");
+            ctx.save();
+            ctx.translate(px, py);
+            ctx.scale(1, ry / Math.max(1, rx));
+            ctx.fillStyle = pg;
+            ctx.beginPath();
+            ctx.arc(0, 0, rx, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+      }
+
+      // Subtle frosty snow sheen across road when snowCover > 0.08
+      if (snow > 0.08 && quality.snowAccumulation) {
+        const frost = ctx.createLinearGradient(0, horizonY, 0, height);
+        frost.addColorStop(0, `rgba(216, 234, 252, ${(snow * 0.14).toFixed(3)})`);
+        frost.addColorStop(0.6, `rgba(196, 220, 246, ${(snow * 0.07).toFixed(3)})`);
+        frost.addColorStop(1, "rgba(180, 208, 240, 0)");
+        ctx.fillStyle = frost;
+        ctx.fillRect(0, horizonY, width, roadH);
+      }
+
+      ctx.restore();
+    }
+
+    function drawBackFog(width, height, horizonY, cur, clockSec) {
+      if (cur.fog <= 0.03 || !fogSprite) return;
+      const d1 = Math.sin(clockSec * 0.19) * width * 0.068;
+      ctx.globalAlpha = Math.min(0.60, cur.fog * 0.56);
+      ctx.drawImage(fogSprite, -width * 0.10 + d1, horizonY - height * 0.22, width * 0.78, height * 0.36);
+      ctx.drawImage(fogSprite, width * 0.26 - d1 * 0.85, horizonY - height * 0.16, width * 0.82, height * 0.34);
+      ctx.globalAlpha = 1;
+    }
+
+    function drawFrontFog(width, height, horizonY, cur, clockSec) {
+      if (cur.fog <= 0.04 || !fogSprite) return;
+      const roadH = Math.max(10, height - horizonY);
+      const d2 = Math.cos(clockSec * 0.16) * width * 0.065;
+      ctx.globalAlpha = Math.min(0.32, cur.fog * 0.30);
+      ctx.drawImage(fogSprite, width * 0.02 - d2, horizonY + roadH * 0.14, width * 0.96, roadH * 0.58);
+      ctx.globalAlpha = 1;
+    }
+
+    return Object.freeze({
+      drawSkyAndCelestials,
+      drawParallaxNature,
+      drawRoadSurface,
+      drawRoadsideForeground,
+      drawBackFog,
+      drawFrontFog,
+    });
+  }
+
+  global.OmodaSceneLandscape = Object.freeze({ createLandscape });
+})(globalThis);
+
+;
+/* === MODULE: cockpit/scene-particles.js === */
+/* ==========================================================================
+   OMODA C5 LUXURY — ZERO-GC POOLED 3D WEATHER & ROAD PARTICLE ENGINE
+   - Strictly pre-allocated object pools (zero per-frame allocations / GC).
+   - Scales cleanly with OmodaSceneQuality.particleScale ("high"|"medium"|"low").
+   - Non-conflicting weather harmonization:
+       * 3-depth perspective Rain + road ripples & micro-splash crowns
+       * 3-depth perspective Snowfall + low road-surface drifting snow wisps
+       * Wind-driven organic leaves & fine dry dust (suppressed in rain/snow)
+       * Vehicle-coupled wet tire water spray vs dry road dust & gravel flecks
+       * Subtle windshield raindrop beads in High quality when raining
+   ========================================================================== */
+(function (global) {
+  "use strict";
+
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const smoothstep = (e0, e1, x) => {
+    const t = clamp((x - e0) / Math.max(0.0001, e1 - e0), 0, 1);
+    return t * t * (3 - 2 * t);
+  };
+
+  function createParticleSystem(ctx) {
+    // 1. 3-Depth Perspective Rain Pools
+    const farRain = Array.from({ length: 58 }, (_, i) => ({
+      x: ((i * 53 + 7) % 100) / 100,
+      y: ((i * 37 + 19) % 100) / 100,
+      len: 7 + (i % 4) * 2.2,
+      spd: 0.68 + (i % 5) * 0.08,
+      alpha: 0.55 + (i % 4) * 0.12,
+    }));
+
+    const midRain = Array.from({ length: 60 }, (_, i) => ({
+      x: ((i * 43 + 23) % 100) / 100,
+      y: ((i * 59 + 11) % 100) / 100,
+      len: 12 + (i % 5) * 2.8,
+      spd: 0.85 + (i % 4) * 0.11,
+      alpha: 0.60 + (i % 5) * 0.09,
+    }));
+
+    const nearRain = Array.from({ length: 56 }, (_, i) => ({
+      x: ((i * 67 + 13) % 100) / 100,
+      y: ((i * 29 + 31) % 100) / 100,
+      len: 19 + (i % 5) * 4.2,
+      spd: 1.06 + (i % 4) * 0.15,
+      alpha: 0.52 + (i % 4) * 0.14,
+    }));
+
+    // 2. Road Impact Ripples & Micro-Splashes
+    const ripples = Array.from({ length: 26 }, (_, i) => ({
+      x: 0.06 + ((i * 31) % 88) / 100,
+      y: 0.66 + ((i * 19) % 28) / 100,
+      t: i / 26,
+      dur: 0.78 + (i % 5) * 0.18,
+    }));
+
+    // 3. 3-Depth Perspective Snow Pools (Far tiny / Mid swaying / Near soft bokeh clear of center car)
+    const farSnow = Array.from({ length: 42 }, (_, i) => ({
+      x: ((i * 61 + 11) % 100) / 100,
+      y: ((i * 29 + 5) % 100) / 100,
+      r: 0.7 + (i % 3) * 0.3,
+      sway: (i * 1.1) % (Math.PI * 2),
+      spd: 0.55 + (i % 4) * 0.12,
+    }));
+
+    const midSnow = Array.from({ length: 36 }, (_, i) => ({
+      x: ((i * 47 + 23) % 100) / 100,
+      y: ((i * 37 + 13) % 100) / 100,
+      r: 1.25 + (i % 3) * 0.45,
+      sway: (i * 0.85) % (Math.PI * 2),
+      spd: 0.82 + (i % 4) * 0.14,
+    }));
+
+    const nearSnow = Array.from({ length: 22 }, (_, i) => ({
+      x: ((i * 71 + 17) % 100) / 100,
+      y: ((i * 43 + 7) % 100) / 100,
+      r: 2.2 + (i % 3) * 0.75,
+      sway: (i * 1.45) % (Math.PI * 2),
+      spd: 1.12 + (i % 4) * 0.18,
+    }));
+
+    const groundSnowWisps = Array.from({ length: 16 }, (_, i) => ({
+      x: ((i * 59 + 13) % 100) / 100,
+      y: 0.72 + ((i * 17) % 24) / 100,
+      len: 18 + (i % 4) * 11,
+      spd: 0.75 + (i % 5) * 0.16,
+      phase: (i * 1.3) % (Math.PI * 2),
+    }));
+
+    // 4. Vehicle-Coupled Tire Spray / Dry Road Dust / Wake (0: near-front, 1: near-rear, 2: far-front, 3: rear wake)
+    const tireParticles = Array.from({ length: 44 }, (_, i) => ({
+      src: i % 4,
+      t: (i / 44) % 1,
+      vx: 0.62 + ((i * 19) % 10) * 0.072,
+      vy: 0.24 + ((i * 13) % 10) * 0.062,
+      rate: 1.1 + (i % 5) * 0.26,
+      sz: 0.72 + (i % 4) * 0.34,
+    }));
+
+    // Tiny road gravel flecks kicked up behind tires at high dry speed
+    const gravelSpecks = Array.from({ length: 18 }, (_, i) => ({
+      src: i % 2, // 0: near-front, 1: near-rear
+      t: (i / 18) % 1,
+      vx: 0.85 + ((i * 17) % 9) * 0.09,
+      vy: 0.45 + ((i * 23) % 8) * 0.08,
+      rate: 1.65 + (i % 4) * 0.38,
+      r: 0.75 + (i % 3) * 0.35,
+    }));
+
+    // 5. Wind-Driven Organic Leaves & Atmospheric Dust
+    const windLeaves = Array.from({ length: 14 }, (_, i) => ({
+      x: ((i * 67 + 9) % 100) / 100,
+      y: 0.26 + ((i * 29) % 58) / 100,
+      rot: (i * 0.9) % (Math.PI * 2),
+      spin: (i % 2 === 0 ? 1 : -1) * (1.8 + (i % 4) * 0.8),
+      sz: 2.4 + (i % 3) * 0.9,
+      spd: 0.72 + (i % 5) * 0.16,
+      phase: (i * 1.6) % (Math.PI * 2),
+      hue: i % 3, // warm amber / muted olive / dry brown
+    }));
+
+    const airDust = Array.from({ length: 24 }, (_, i) => ({
+      x: ((i * 47 + 11) % 100) / 100,
+      y: 0.18 + ((i * 23) % 68) / 100,
+      r: 0.6 + (i % 3) * 0.38,
+      phase: (i * 1.7) % (Math.PI * 2),
+      spd: 0.48 + (i % 5) * 0.16,
+    }));
+
+    // 6. Subtle Windshield Raindrop Beads (normalized to OMODA C5 windshield region!)
+    const windshieldDrops = Array.from({ length: 16 }, (_, i) => ({
+      nx: 0.43 + ((i * 19) % 21) / 100, // windshield zone: 0.43..0.64
+      ny: 0.16 + ((i * 13) % 14) / 100, // windshield zone: 0.16..0.30
+      r: 0.75 + (i % 3) * 0.35,
+      t: (i / 16) % 1,
+      spd: 0.18 + (i % 4) * 0.08,
+    }));
+
+    function advanceVehicleParticles(dt, speedKmh) {
+      const rateBoost = 0.65 + speedKmh / 44;
+      for (let i = 0; i < tireParticles.length; i++) {
+        const p = tireParticles[i];
+        p.t = (p.t + dt * p.rate * rateBoost) % 1;
+      }
+      const gravelBoost = 0.6 + speedKmh / 50;
+      for (let i = 0; i < gravelSpecks.length; i++) {
+        const g = gravelSpecks[i];
+        g.t = (g.t + dt * g.rate * gravelBoost) % 1;
+      }
+    }
+
+    function drawRoadRipples(width, height, horizonY, cur, roadWetness, dt, quality) {
+      // Ripples ONLY while actively raining (when rain stops, puddles stay glossy & dry gradually without ripples!)
+      if (cur.rain <= 0.03 || cur.snow > 0.35) return;
+      const roadH = Math.max(10, height - horizonY);
+      const scale = quality.particleScale;
+      const ripCount = Math.round(ripples.length * scale * (0.35 + cur.rain * 0.65));
+      for (let i = 0; i < ripCount; i++) {
+        const rp = ripples[i];
+        rp.t += dt / rp.dur;
+        if (rp.t >= 1) rp.t -= 1;
+        const rpx = rp.x * width;
+        const rpy = horizonY + ((rp.y - 0.64) / 0.36) * roadH;
+        const rx = (2.0 + rp.t * 11.0) * (0.75 + cur.rain * 0.45);
+        const ry = rx * 0.24;
+        const ra = (1 - rp.t) * Math.max(cur.rain, roadWetness * 0.6) * 0.25;
+        ctx.strokeStyle = `rgba(196, 224, 248, ${ra.toFixed(3)})`;
+        ctx.lineWidth = 0.8;
+        ctx.beginPath();
+        ctx.ellipse(rpx, rpy, rx, ry, 0, 0, Math.PI * 2);
+        ctx.stroke();
+
+        if (rp.t < 0.28 && quality.name !== "low") {
+          const su = rp.t / 0.28;
+          const sa = (1 - su) * cur.rain * 0.34;
+          const sh = Math.sin(su * Math.PI) * (3.2 + cur.rain * 2.6);
+          ctx.fillStyle = `rgba(214, 236, 255, ${sa.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(rpx - su * 2.8, rpy - sh, 0.85, 0, Math.PI * 2);
+          ctx.arc(rpx + su * 2.8, rpy - sh * 0.85, 0.75, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+
+    function drawBackWeatherParticles(width, height, box, cur, roadWetness, relAirX, gustRainMul, clockSec, dt, quality) {
+      const scale = quality.particleScale;
+
+      // 1. Far & Mid Rain Layers (behind the vehicle!)
+      if (cur.rain > 0.015 && cur.snow < 0.45) {
+        const tiltFar = clamp(relAirX * 0.22, -18, 30);
+        const fallFar = (310 + cur.rain * 195 + cur.speedKmh * 1.35) * gustRainMul;
+        const cntFar = Math.round(farRain.length * scale * (0.3 + cur.rain * 0.7));
+        ctx.strokeStyle = `rgba(182, 208, 234, ${(0.08 + cur.rain * 0.13).toFixed(3)})`;
+        ctx.lineWidth = 0.75;
+        ctx.beginPath();
+        for (let i = 0; i < cntFar; i++) {
+          const d = farRain[i];
+          d.y += ((fallFar * d.spd) / Math.max(240, height)) * dt;
+          d.x += ((tiltFar * 5.8 * d.spd) / Math.max(300, width)) * dt;
+          if (d.y > 0.90) { d.y = -0.05; d.x = ((d.x % 1) + 1) % 1; }
+          const px = (((d.x % 1) + 1) % 1) * width;
+          const py = d.y * height;
+          ctx.moveTo(px, py);
+          ctx.lineTo(px + tiltFar * 0.42, py + d.len);
+        }
+        ctx.stroke();
+
+        const tiltMid = clamp(relAirX * 0.30, -22, 38);
+        const fallMid = (395 + cur.rain * 255 + cur.speedKmh * 1.95) * gustRainMul;
+        const cntMid = Math.round(midRain.length * scale * (0.32 + cur.rain * 0.68));
+        ctx.strokeStyle = `rgba(196, 222, 246, ${(0.12 + cur.rain * 0.18).toFixed(3)})`;
+        ctx.lineWidth = 0.95;
+        ctx.beginPath();
+        for (let i = 0; i < cntMid; i++) {
+          const d = midRain[i];
+          d.y += ((fallMid * d.spd) / Math.max(240, height)) * dt;
+          d.x += ((tiltMid * 6.8 * d.spd) / Math.max(300, width)) * dt;
+          if (d.y > 0.96) { d.y = -0.05; d.x = ((d.x % 1) + 1) % 1; }
+          const px = (((d.x % 1) + 1) % 1) * width;
+          const py = d.y * height;
+          ctx.moveTo(px, py);
+          ctx.lineTo(px + tiltMid * 0.50, py + d.len);
+        }
+        ctx.stroke();
+      }
+
+      // 2. Far & Mid Depth Snowfall (behind the vehicle!)
+      if (cur.snow > 0.02) {
+        const cntFarSn = Math.round(farSnow.length * scale * (0.4 + cur.snow * 0.6));
+        ctx.fillStyle = `rgba(220, 236, 255, ${(cur.snow * 0.36).toFixed(3)})`;
+        for (let i = 0; i < cntFarSn; i++) {
+          const f = farSnow[i];
+          f.y += ((24 * f.spd) / Math.max(240, height)) * dt;
+          f.x += ((Math.sin(clockSec * 0.9 + f.sway) * 7 + relAirX * 0.22) / Math.max(300, width)) * dt;
+          if (f.y > 0.88) f.y = -0.03;
+          const px = (((f.x % 1) + 1) % 1) * width;
+          ctx.beginPath();
+          ctx.arc(px, f.y * height, f.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        const cntMidSn = Math.round(midSnow.length * scale * (0.4 + cur.snow * 0.6));
+        ctx.fillStyle = `rgba(232, 244, 255, ${(cur.snow * 0.52).toFixed(3)})`;
+        for (let i = 0; i < cntMidSn; i++) {
+          const f = midSnow[i];
+          f.y += ((38 * f.spd) / Math.max(240, height)) * dt;
+          f.x += ((Math.sin(clockSec * 1.25 + f.sway) * 12 + relAirX * 0.34) / Math.max(300, width)) * dt;
+          if (f.y > 0.94) f.y = -0.04;
+          const px = (((f.x % 1) + 1) % 1) * width;
+          ctx.beginPath();
+          ctx.arc(px, f.y * height, f.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // 3. Rear Aerodynamic Wake behind OMODA C5 tail (wet mist in rain/fog, OR soft dry road dust when fast on dry road)
+      const wakeStrength = smoothstep(7, 65, cur.speedKmh);
+      if (wakeStrength > 0.02 && quality.tireDebris) {
+        const isWetWake = roadWetness >= 0.14 || cur.fog > 0.22;
+        const wakeAlphaBase = isWetWake
+          ? Math.max(roadWetness * 0.22, cur.fog * 0.14)
+          : (cur.snow < 0.1 ? 0.11 + clamp(cur.windSpeed / 60, 0, 0.08) : 0.08);
+        const col = isWetWake ? "196, 220, 240" : cur.snow > 0.1 ? "216, 234, 252" : "186, 174, 158";
+        for (let i = 0; i < tireParticles.length; i++) {
+          const p = tireParticles[i];
+          if (p.src !== 3) continue;
+          const life = p.t;
+          const ox = box.x + box.w * 0.95;
+          const oy = box.y + box.h * (isWetWake ? 0.74 : 0.80);
+          const px = ox + life * box.w * 0.26 * p.vx;
+          const py = oy - life * box.h * (isWetWake ? 0.075 : 0.045) * p.vy + Math.sin(clockSec * 2.8 + life * 5) * 1.8;
+          const rad = (4 + life * 15.5) * p.sz * (box.w / 460);
+          const a = (1 - life) * wakeStrength * wakeAlphaBase;
+          ctx.fillStyle = `rgba(${col}, ${a.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(px, py, rad, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+
+    function drawWindshieldRaindrops(box, cur, dt, quality) {
+      if (!quality.windshieldDrops || cur.rain <= 0.14 || cur.snow > 0.35) return;
+      const alphaBase = clamp((cur.rain - 0.12) * 0.42, 0, 0.34);
+      for (let i = 0; i < windshieldDrops.length; i++) {
+        const d = windshieldDrops[i];
+        d.t = (d.t + dt * d.spd * (0.6 + cur.rain * 0.9 + cur.speedKmh * 0.012)) % 1;
+        // Droplets slowly creep slightly back/upward along sloped windshield under airflow
+        const px = box.x + (d.nx + d.t * 0.032) * box.w;
+        const py = box.y + (d.ny - d.t * 0.014) * box.h;
+        const lifeA = Math.sin(d.t * Math.PI) * alphaBase;
+        ctx.fillStyle = `rgba(226, 242, 255, ${lifeA.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(px, py, d.r * (box.w / 480), 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function drawForegroundWeatherAndTireFX(width, height, box, nearWheels, farFrontWheel, cur, roadWetness, snowCover, relAirX, gustRainMul, clockSec, dt, quality) {
+      const scale = quality.particleScale;
+
+      // 1. Vehicle-Coupled Tire FX behind ALL 3 Grounded Wheels:
+      //    - Wet asphalt (roadWetness >= 0.14): fine water mist spray arcing back & outward
+      //    - Dry fast driving (roadWetness < 0.14 & speed > 10): low dust plume + tiny kicked-up road gravel!
+      const movePower = smoothstep(3, 55, cur.speedKmh);
+      if (movePower > 0.02 && quality.tireDebris) {
+        const sprayOrigins = [
+          { x: nearWheels[0].contactX + nearWheels[0].rx * 0.52, y: nearWheels[0].contactY - 0.015, scale: 1.0 },
+          { x: nearWheels[1].contactX + nearWheels[1].rx * 0.52, y: nearWheels[1].contactY - 0.012, scale: 0.78 },
+          { x: farFrontWheel.contactX + farFrontWheel.rx * 0.45, y: farFrontWheel.contactY - 0.012, scale: 0.65 },
+        ];
+        const wetSprayPower = movePower * smoothstep(0.10, 0.36, roadWetness);
+        const dryDustPower = movePower * smoothstep(10, 52, cur.speedKmh) * (1 - smoothstep(0.08, 0.25, roadWetness));
+
+        if (wetSprayPower > 0.02 || dryDustPower > 0.02) {
+          const isWet = wetSprayPower >= dryDustPower;
+          const power = isWet ? wetSprayPower : dryDustPower;
+          const col = isWet ? "204, 228, 248" : snowCover > 0.15 ? "220, 236, 252" : "188, 174, 156";
+          const alphaMul = isWet ? 0.28 : 0.16;
+
+          for (let i = 0; i < tireParticles.length; i++) {
+            const p = tireParticles[i];
+            if (p.src >= 3) continue;
+            const origPt = sprayOrigins[p.src];
+            const life = p.t;
+            const ox = box.x + origPt.x * box.w;
+            const oy = box.y + origPt.y * box.h;
+            const dx = life * box.w * (isWet ? 0.12 : 0.145) * p.vx;
+            const dy = -life * box.h * (isWet ? 0.095 : 0.055) * p.vy + life * life * box.h * 0.068;
+            const rad = (1.6 + life * (isWet ? 7.8 : 9.2)) * origPt.scale * (box.w / 440);
+            const a = (1 - life) * power * alphaMul;
+            ctx.fillStyle = `rgba(${col}, ${a.toFixed(3)})`;
+            ctx.beginPath();
+            ctx.arc(ox + dx, oy + dy, rad, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // Tiny road gravel flecks kicked up behind near wheels on dry fast roads
+        if (dryDustPower > 0.08 && snowCover < 0.2) {
+          const gCount = Math.round(gravelSpecks.length * scale);
+          ctx.fillStyle = `rgba(176, 166, 152, ${(dryDustPower * 0.42).toFixed(3)})`;
+          for (let i = 0; i < gCount; i++) {
+            const g = gravelSpecks[i];
+            const orig = sprayOrigins[g.src];
+            const life = g.t;
+            const ox = box.x + orig.x * box.w;
+            const oy = box.y + orig.y * box.h;
+            const gx = ox + life * box.w * 0.16 * g.vx;
+            const gy = oy - life * box.h * 0.11 * g.vy + life * life * box.h * 0.13;
+            ctx.beginPath();
+            ctx.arc(gx, gy, g.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+
+      // 2. Near Foreground Motion-Blurred Slanted Rain
+      if (cur.rain > 0.015 && cur.snow < 0.45) {
+        const tiltNear = clamp(relAirX * 0.36, -24, 44);
+        const fallNear = (485 + cur.rain * 325 + cur.speedKmh * 2.55) * gustRainMul;
+        const cntNear = Math.round(nearRain.length * scale * (0.32 + cur.rain * 0.68));
+        ctx.lineWidth = 1.15;
+        ctx.lineCap = "round";
+        for (let i = 0; i < cntNear; i++) {
+          const d = nearRain[i];
+          d.y += ((fallNear * d.spd) / Math.max(240, height)) * dt;
+          d.x += ((tiltNear * 7.5 * d.spd) / Math.max(300, width)) * dt;
+          if (d.y > 1.04) { d.y = -0.06; d.x = ((d.x % 1) + 1) % 1; }
+          const px = (((d.x % 1) + 1) % 1) * width;
+          const py = d.y * height;
+          const a = (0.12 + cur.rain * 0.22) * d.alpha;
+          ctx.strokeStyle = `rgba(210, 234, 255, ${a.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.moveTo(px, py);
+          ctx.lineTo(px + tiltNear * 0.58, py + d.len);
+          ctx.stroke();
+        }
+      }
+
+      // 3. Near Foreground Bokeh Snowflakes (kept gently clear of center OMODA C5 grille/body!) + Low Drifting Road Snow
+      if (cur.snow > 0.02) {
+        const cntNearSn = Math.round(nearSnow.length * scale * (0.35 + cur.snow * 0.65));
+        for (let i = 0; i < cntNearSn; i++) {
+          const f = nearSnow[i];
+          f.y += ((54 * f.spd) / Math.max(240, height)) * dt;
+          f.x += ((Math.sin(clockSec * 1.45 + f.sway) * 16 + relAirX * 0.44) / Math.max(300, width)) * dt;
+          if (f.y > 1.03) f.y = -0.04;
+          const px = (((f.x % 1) + 1) % 1) * width;
+          const py = f.y * height;
+          // Fade foreground bokeh snowflakes subtly over center of vehicle so OMODA C5 details stay crisp
+          const overCar = px > box.x + box.w * 0.12 && px < box.x + box.w * 0.88 && py > box.y + box.h * 0.15 && py < box.y + box.h * 0.86;
+          const fa = cur.snow * (overCar ? 0.18 : 0.54);
+          ctx.fillStyle = `rgba(236, 246, 255, ${fa.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(px, py, f.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Low drifting snow wisps skimming close to the road surface in wind
+        const wispCount = Math.round(groundSnowWisps.length * scale);
+        ctx.strokeStyle = `rgba(226, 242, 255, ${(cur.snow * 0.22).toFixed(3)})`;
+        ctx.lineWidth = 1.4;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        for (let i = 0; i < wispCount; i++) {
+          const w = groundSnowWisps[i];
+          const wVel = (relAirX * 0.72 + cur.windDirSign * 26) * w.spd;
+          w.x += (wVel / Math.max(320, width)) * dt;
+          const px = (((w.x % 1) + 1) % 1) * width;
+          const py = w.y * height + Math.sin(clockSec * 2.4 + w.phase) * 2.5;
+          ctx.moveTo(px, py);
+          ctx.lineTo(px + w.len * (wVel >= 0 ? 1 : -1), py - 1.5);
+        }
+        ctx.stroke();
+      }
+
+      // 4. Wind-Driven Organic Leaves & Atmospheric Dust (High Wind / Storm Gusts / Dry Air — zero conflict with heavy snow!)
+      const windyStrength = clamp((cur.windSpeed - 14) / 28 + cur.storm * 0.45 + smoothstep(35, 110, cur.speedKmh) * 0.25, 0, 1);
+      if (windyStrength > 0.08 && cur.snow < 0.25 && quality.name !== "low") {
+        const lCount = Math.round(windLeaves.length * scale * (0.35 + windyStrength * 0.65));
+        const leafColors = [
+          "186, 134, 78",
+          "136, 146, 98",
+          "158, 108, 72",
+        ];
+        for (let i = 0; i < lCount; i++) {
+          const lf = windLeaves[i];
+          const vx = (relAirX * 1.15 + cur.windDirSign * 38) * lf.spd;
+          lf.x += (vx / Math.max(320, width)) * dt;
+          lf.y += ((Math.sin(clockSec * 2.3 + lf.phase) * 18 + 14) / Math.max(240, height)) * dt;
+          lf.rot += lf.spin * (1 + windyStrength) * dt;
+          if (lf.y > 0.96) lf.y = 0.22;
+          if (lf.x > 1.06) lf.x = -0.06;
+          else if (lf.x < -0.06) lf.x = 1.06;
+          const px = lf.x * width;
+          const py = lf.y * height;
+          const la = windyStrength * (0.28 + cur.isDay * 0.22) * (1 - cur.fog * 0.5);
+          ctx.save();
+          ctx.translate(px, py);
+          ctx.rotate(lf.rot);
+          ctx.fillStyle = `rgba(${leafColors[lf.hue]}, ${la.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, lf.sz, lf.sz * 0.44, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      // 5. Fine Organic Dry-Air Dust Specks (suppressed cleanly during rain/fog/snow!)
+      if (cur.rain < 0.06 && cur.snow < 0.08 && cur.fog < 0.20 && (cur.isDay > 0.35 || windyStrength > 0.25)) {
+        const dustAlpha = (0.045 + cur.sunGlow * 0.055 + windyStrength * 0.07) * (1 - cur.rain * 10);
+        ctx.fillStyle = `rgba(232, 224, 210, ${clamp(dustAlpha, 0, 0.22).toFixed(3)})`;
+        const cnt = Math.round(airDust.length * scale);
+        for (let i = 0; i < cnt; i++) {
+          const dp = airDust[i];
+          dp.x += ((relAirX * 0.0052 * dp.spd + Math.sin(clockSec * 0.7 + dp.phase) * 0.004) / Math.max(1, width / 600)) * dt;
+          dp.y += (Math.cos(clockSec * 0.55 + dp.phase) * 0.008) * dt;
+          if (dp.x > 1.05) dp.x = -0.05;
+          else if (dp.x < -0.05) dp.x = 1.05;
+          if (dp.y > 0.88) dp.y = 0.20;
+          else if (dp.y < 0.15) dp.y = 0.84;
+          ctx.beginPath();
+          ctx.arc(dp.x * width, dp.y * height, dp.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+
+    return Object.freeze({
+      advanceVehicleParticles,
+      drawRoadRipples,
+      drawBackWeatherParticles,
+      drawWindshieldRaindrops,
+      drawForegroundWeatherAndTireFX,
+    });
+  }
+
+  global.OmodaSceneParticles = Object.freeze({ createParticleSystem });
+})(globalThis);
+
+;
+/* === MODULE: cockpit/automotive-scene.js === */
+/* ==========================================================================
+   OMODA C5 LUXURY — UNIFIED 3D CINEMATIC DRIVING ENVIRONMENT ORCHESTRATOR (v26)
+   - Single centralized delta-time requestAnimationFrame loop (zero redundant rAFs).
+   - Composes modular layers in exact physical depth order:
+       1. OmodaSceneQuality   (Adaptive High / Medium / Low FPS controller)
+       2. OmodaSceneLandscape (Celestial Sun/Moon/Stars, fBm Clouds, Lightning,
+                               3-layer Parallax Mountains/Forest/Roadside Trees,
+                               Wet/Snowy Perspective Asphalt Road & Puddles)
+       3. OmodaSceneParticles (Zero-GC Pooled 3-Depth Rain/Snow/Leaves/Dust,
+                               Road Ripples, Tire Water Spray vs Dry Dust/Gravel,
+                               Windshield Raindrops)
+       4. Layered OMODA C5 Luxury Renderer:
+          - Synchronized 3-wheel rotation (near-front, near-rear, far-front),
+            tire sidewall + 5-spoke alloy lockstep, stationary brake caliper,
+            smooth RPM motion blur, inertial coast-to-zero exact stop lock.
+          - Spring-damper suspension + braking nose-dive + acceleration squat.
+          - Physically unified paint & glass lighting (sun/twilight/moon/wet/
+            frost/fog/storm lightning) + dynamic shadow + Fresnel reflection.
+          - Signature OMODA LED DRL eyes, volumetric Tyndall headlights & brake light.
+   - Zero extra UI. Preserves right-side YouTube player & all existing controls.
+   ========================================================================== */
+(function (global) {
+  "use strict";
+
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const smoothstep = (e0, e1, x) => {
+    const t = clamp((x - e0) / Math.max(0.0001, e1 - e0), 0, 1);
+    return t * t * (3 - 2 * t);
+  };
+
+  // Native aspect ratio of omoda-c5-body.webp / omoda-c5-3d.webp (1024 x 499)
+  const CAR_ASPECT = 1024 / 499;
+  // Harmonious ~15% reduction so vehicle integrates naturally with 3D landscape & gauges
+  const CAR_SCALE = 0.85;
+  const WHEEL_RADIUS_M = 0.34;
+
+  // Calibrated rotating near-side wheel hubs for 1024x499 omoda-c5-body.webp
+  const NEAR_WHEELS = [
+    {
+      cx: 543.0 / 1024,
+      cy: 384.5 / 499,
+      rx: 48.5 / 1024,
+      ry: 80.5 / 499,
+      tireRx: 64.5 / 1024,
+      tireRy: 105.0 / 499,
+      tilt: -0.038,
+      contactX: 514.0 / 1024,
+      contactY: 492.0 / 499,
+      front: true,
+    },
+    {
+      cx: 940.0 / 1024,
+      cy: 333.0 / 499,
+      rx: 33.5 / 1024,
+      ry: 68.0 / 499,
+      tireRx: 46.5 / 1024,
+      tireRy: 89.0 / 499,
+      tilt: -0.025,
+      contactX: 925.0 / 1024,
+      contactY: 421.0 / 499,
+      front: false,
+    },
+  ];
+
+  // Restored 3rd visible wheel (far-front-right tire beneath front bumper & plate 99B-346.02)
+  const FAR_FRONT_WHEEL = {
+    cx: 147.0 / 1024,
+    cy: 416.0 / 499,
+    rx: 68.0 / 1024,
+    ry: 42.0 / 499,
+    contactX: 149.0 / 1024,
+    contactY: 457.0 / 499,
+  };
+
+  // Silent inspection presets (strictly DevTools-only via OmodaCockpitInspect.setTestWeather)
+  const INSPECT_WEATHER_PRESETS = Object.freeze({
+    sunny: { solarPhase: "day", solarElevation: 0.82, sunProgress: 0.36, isDay: true, kind: "clear", cloudRatio: 0.08, rainIntensity: 0, fogDensity: 0, isStorm: false, isSnow: false, windSpeed: 8, windGusts: 11, windDirection: 70, temp: 29 },
+    dawn: { solarPhase: "dawn", solarElevation: 0.14, sunProgress: 0.06, isDay: true, kind: "clear", cloudRatio: 0.32, rainIntensity: 0, fogDensity: 0.12, isStorm: false, isSnow: false, windSpeed: 7, windGusts: 10, windDirection: 80, temp: 21 },
+    dusk: { solarPhase: "dusk", solarElevation: 0.12, sunProgress: 0.92, isDay: false, kind: "cloudy", cloudRatio: 0.42, rainIntensity: 0, fogDensity: 0.08, isStorm: false, isSnow: false, windSpeed: 10, windGusts: 14, windDirection: 65, temp: 24 },
+    night: { solarPhase: "night", solarElevation: 0, sunProgress: 0.5, isDay: false, kind: "clear", cloudRatio: 0.10, rainIntensity: 0, fogDensity: 0, isStorm: false, isSnow: false, windSpeed: 6, windGusts: 8, windDirection: 60, temp: 18 },
+    cloudy: { solarPhase: "day", solarElevation: 0.58, sunProgress: 0.48, isDay: true, kind: "cloudy", cloudRatio: 0.86, rainIntensity: 0, fogDensity: 0.14, isStorm: false, isSnow: false, windSpeed: 16, windGusts: 24, windDirection: 75, temp: 22 },
+    fog: { solarPhase: "day", solarElevation: 0.32, sunProgress: 0.22, isDay: true, kind: "fog", cloudRatio: 0.78, rainIntensity: 0, fogDensity: 0.84, isStorm: false, isSnow: false, windSpeed: 5, windGusts: 8, windDirection: 55, temp: 15 },
+    rain: { solarPhase: "day", solarElevation: 0.44, sunProgress: 0.52, isDay: true, kind: "rain", cloudRatio: 0.92, rainIntensity: 0.74, fogDensity: 0.22, isStorm: false, isSnow: false, windSpeed: 22, windGusts: 34, windDirection: 70, temp: 20 },
+    storm: { solarPhase: "night", solarElevation: 0, sunProgress: 0.5, isDay: false, kind: "thunder", cloudRatio: 0.98, rainIntensity: 0.95, fogDensity: 0.28, isStorm: true, isSnow: false, windSpeed: 42, windGusts: 68, windDirection: 78, temp: 19 },
+    snow: { solarPhase: "day", solarElevation: 0.38, sunProgress: 0.42, isDay: true, kind: "snow", cloudRatio: 0.76, rainIntensity: 0, fogDensity: 0.20, isStorm: false, isSnow: true, windSpeed: 18, windGusts: 28, windDirection: 65, temp: -2 },
+    windy: { solarPhase: "day", solarElevation: 0.62, sunProgress: 0.66, isDay: true, kind: "cloudy", cloudRatio: 0.45, rainIntensity: 0, fogDensity: 0.04, isStorm: false, isSnow: false, windSpeed: 46, windGusts: 64, windDirection: 75, temp: 25 },
+  });
+
   /* Continuous Physically Grounded Sky Color Temperature from Solar Elevation & Real Weather */
-  function getSkyPalette(solarPhase, solarElev, sunProgress, kind, rain, cloudRatio, isStorm) {
+  function getSkyPalette(solarPhase, solarElev, sunProgress, kind, rain, cloudRatio, isStorm, isSnow) {
     if (isStorm) {
       return solarPhase === "night"
-        ? { tR: 4, tG: 7, tB: 15, mR: 9, mG: 14, mB: 25, hR: 15, hG: 23, hB: 36, envR: 118, envG: 148, envB: 186 }
-        : { tR: 13, tG: 19, tB: 30, mR: 22, mG: 30, mB: 44, hR: 34, hG: 44, hB: 58, envR: 148, envG: 168, envB: 192 };
+        ? { tR: 4, tG: 7, tB: 15, mR: 9, mG: 14, mB: 26, hR: 16, hG: 24, hB: 38, envR: 122, envG: 152, envB: 192 }
+        : { tR: 12, tG: 18, tB: 30, mR: 22, mG: 30, mB: 45, hR: 34, hG: 45, hB: 60, envR: 150, envG: 170, envB: 196 };
     }
     if (solarPhase === "dawn") {
-      return { tR: 13, tG: 22, tB: 42, mR: 48, mG: 44, mB: 66, hR: 124, hG: 86, hB: 74, envR: 248, envG: 192, envB: 146 };
+      return { tR: 14, tG: 24, tB: 48, mR: 62, mG: 48, mB: 78, hR: 166, hG: 102, hB: 78, envR: 252, envG: 196, envB: 148 };
     }
     if (solarPhase === "dusk") {
-      return { tR: 14, tG: 16, tB: 38, mR: 54, mG: 36, mB: 62, hR: 120, hG: 66, hB: 60, envR: 242, envG: 148, envB: 122 };
+      return { tR: 15, tG: 18, tB: 44, mR: 72, mG: 40, mB: 74, hR: 164, hG: 82, hB: 66, envR: 248, envG: 154, envB: 120 };
     }
     if (solarPhase === "day") {
       if (kind === "fog") {
-        return { tR: 28, tG: 38, tB: 50, mR: 46, mG: 58, mB: 72, hR: 68, hG: 80, hB: 94, envR: 196, envG: 210, envB: 224 };
+        return { tR: 30, tG: 40, tB: 54, mR: 50, mG: 62, mB: 76, hR: 74, hG: 86, hB: 100, envR: 198, envG: 212, envB: 226 };
       }
-      // Smooth daylight color temperature: early morning/late afternoon warm-soft vs midday neutral-clear
+      if (isSnow) {
+        return { tR: 24, tG: 36, tB: 54, mR: 42, mG: 56, mB: 76, hR: 68, hG: 82, hB: 102, envR: 210, envG: 228, envB: 246 };
+      }
       const elev = clamp(solarElev ?? 0.65, 0, 1);
       const overcastMix = clamp(Math.max(cloudRatio * 0.85, rain * 0.9), 0, 1);
       const lateWarm = sunProgress > 0.72 ? smoothstep(0.72, 0.98, sunProgress) : 0;
       const earlyCool = sunProgress < 0.25 ? smoothstep(0.25, 0.02, sunProgress) : 0;
 
-      const clearT = [13 + elev * 7, 32 + elev * 18, 64 + elev * 24];
-      const clearM = [24 + elev * 10 + lateWarm * 14, 54 + elev * 22 + earlyCool * 6, 94 + elev * 26 - lateWarm * 12];
-      const clearH = [44 + elev * 14 + lateWarm * 42, 78 + elev * 24 + lateWarm * 8, 118 + elev * 22 - lateWarm * 26];
+      const clearT = [20 + elev * 10, 48 + elev * 26, 94 + elev * 34];
+      const clearM = [38 + elev * 16 + lateWarm * 18, 78 + elev * 30 + earlyCool * 8, 134 + elev * 34 - lateWarm * 14];
+      const clearH = [78 + elev * 24 + lateWarm * 48, 122 + elev * 30 + lateWarm * 12, 168 + elev * 28 - lateWarm * 26];
 
-      const overT = [17, 26, 40];
-      const overM = [27, 40, 58];
-      const overH = [43, 58, 76];
+      const overT = [24, 38, 56];
+      const overM = [44, 62, 84];
+      const overH = [82, 102, 124];
 
       return {
         tR: lerp(clearT[0], overT[0], overcastMix),
@@ -8789,19 +10302,18 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
         hR: lerp(clearH[0], overH[0], overcastMix),
         hG: lerp(clearH[1], overH[1], overcastMix),
         hB: lerp(clearH[2], overH[2], overcastMix),
-        envR: lerp(252 - earlyCool * 12, 188, overcastMix),
-        envG: lerp(244 - lateWarm * 24, 202, overcastMix),
-        envB: lerp(226 - lateWarm * 48 + earlyCool * 18, 218, overcastMix),
+        envR: lerp(254 - earlyCool * 12, 198, overcastMix),
+        envG: lerp(246 - lateWarm * 22, 212, overcastMix),
+        envB: lerp(228 - lateWarm * 46 + earlyCool * 18, 228, overcastMix),
       };
     }
-    // Natural night
+    // Natural astronomical night
     return rain > 0.35
-      ? { tR: 4, tG: 8, tB: 18, mR: 9, mG: 16, mB: 29, hR: 15, hG: 25, hB: 40, envR: 126, envG: 162, envB: 205 }
-      : { tR: 4, tG: 9, tB: 19, mR: 8, mG: 16, mB: 31, hR: 14, hG: 24, hB: 42, envR: 138, envG: 178, envB: 222 };
+      ? { tR: 4, tG: 8, tB: 18, mR: 9, mG: 16, mB: 29, hR: 15, hG: 25, hB: 40, envR: 126, envG: 162, envB: 206 }
+      : { tR: 4, tG: 9, tB: 20, mR: 8, mG: 16, mB: 32, hR: 15, hG: 26, hB: 45, envR: 148, envG: 186, envB: 230 };
   }
 
-  /* Compute Safe Unclipped Car Bounding Box (~15% smaller for harmonious breathing room around
-     nose headlight beams, tail, roof, all 3 grounded wheels, underbody shadow & weather effects) */
+  /* Compute Safe Unclipped Car Bounding Box (~15% reduced for balanced scenic integration) */
   function computeSafeCarBox(w, h, stageRect) {
     const minSidePad = Math.max(18, w * 0.105);
     const minBottomClear = Math.max(24, h * 0.13);
@@ -8821,7 +10333,6 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
         cw = ch * CAR_ASPECT;
       }
 
-      // Apply ~15% harmonious downscale so vehicle breathes gracefully between gauges & effects
       cw *= CAR_SCALE;
       ch *= CAR_SCALE;
 
@@ -8847,7 +10358,6 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
       };
     }
 
-    // Standalone safe geometry fallback (~15% harmoniously reduced)
     const bottomDockH = Math.max(68, Math.min(94, h * 0.15));
     const topPad = Math.max(20, h * 0.07);
     const usableH = Math.max(110, h - bottomDockH - topPad);
@@ -8887,9 +10397,8 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
     const R = ry;
     const squashX = rx / Math.max(1, ry);
 
-    // Smooth linear RPM motion blur (0 at 0..8 km/h -> 1 by 85 km/h; zero abrupt jump)
-    const rpmBlur = clamp((speedKmh - 8) / 77, 0, 1);
-    const spokeOpacity = 1 - rpmBlur * 0.72;
+    const rpmBlur = clamp((speedKmh - 10) / 75, 0, 1);
+    const spokeOpacity = 1 - rpmBlur * 0.74;
     const dimMul = 1 - ambientDim * 0.42;
 
     ctx.save();
@@ -8925,10 +10434,10 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
     ctx.arc(0, 0, R * 0.62, 0, Math.PI * 2);
     ctx.stroke();
 
-    // Stationary performance brake caliper
+    // Stationary performance red brake caliper
     const calA0 = wh.front ? -0.42 : Math.PI - 0.55;
     const calA1 = wh.front ? 0.42 : Math.PI + 0.35;
-    ctx.fillStyle = `rgba(154, 24, 38, ${(0.78 * dimMul).toFixed(3)})`;
+    ctx.fillStyle = `rgba(158, 24, 40, ${(0.80 * dimMul).toFixed(3)})`;
     ctx.beginPath();
     ctx.arc(0, 0, R * 0.7, calA0, calA1);
     ctx.arc(0, 0, R * 0.42, calA1, calA0, true);
@@ -8976,7 +10485,7 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
         ctx.closePath();
         ctx.fill();
 
-        // Fine secondary sport spoke accent
+        // Secondary sport spoke accent
         ctx.strokeStyle = `rgba(206, 218, 232, ${(0.52 * spokeOpacity * dimMul).toFixed(3)})`;
         ctx.lineWidth = Math.max(1.0, R * 0.026);
         ctx.beginPath();
@@ -8995,13 +10504,13 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
       ctx.restore();
     }
 
-    // Smooth radial RPM motion-blur sheen & spinning alloy specular streaks
+    // Smooth radial RPM motion-blur sheen & spinning alloy streaks at speed
     if (rpmBlur > 0.02) {
       const blurGrad = ctx.createRadialGradient(0, 0, R * 0.16, 0, 0, R * 0.96);
       blurGrad.addColorStop(0, "rgba(18, 24, 34, 0)");
       blurGrad.addColorStop(0.28, `rgba(176, 192, 212, ${(rpmBlur * 0.22 * dimMul).toFixed(3)})`);
-      blurGrad.addColorStop(0.68, `rgba(218, 228, 240, ${(rpmBlur * 0.34 * dimMul).toFixed(3)})`);
-      blurGrad.addColorStop(0.92, `rgba(232, 240, 250, ${(rpmBlur * 0.42 * dimMul).toFixed(3)})`);
+      blurGrad.addColorStop(0.68, `rgba(218, 228, 240, ${(rpmBlur * 0.36 * dimMul).toFixed(3)})`);
+      blurGrad.addColorStop(0.92, `rgba(232, 240, 250, ${(rpmBlur * 0.44 * dimMul).toFixed(3)})`);
       blurGrad.addColorStop(1, "rgba(148, 163, 184, 0)");
       ctx.fillStyle = blurGrad;
       ctx.beginPath();
@@ -9011,8 +10520,8 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
       for (let i = 0; i < 6; i++) {
         const rad = R * (0.34 + i * 0.105);
         const a0 = angleRad * (1.2 + i * 0.15) + i * 1.1;
-        const span = 0.55 + rpmBlur * 1.35;
-        ctx.strokeStyle = `rgba(236, 244, 252, ${(rpmBlur * 0.20 * dimMul).toFixed(3)})`;
+        const span = 0.55 + rpmBlur * 1.45;
+        ctx.strokeStyle = `rgba(236, 244, 252, ${(rpmBlur * 0.22 * dimMul).toFixed(3)})`;
         ctx.lineWidth = Math.max(1, R * 0.036);
         ctx.beginPath();
         ctx.arc(0, 0, rad, a0, a0 + span);
@@ -9022,7 +10531,7 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
 
     // Physically unified environmental light & shadow across rim
     const sheen = ctx.createLinearGradient(-R * 0.7, -R * 0.85, R * 0.7, R * 0.85);
-    sheen.addColorStop(0, `rgba(${envLight.r}, ${envLight.g}, ${envLight.b}, ${(0.16 * dimMul + Math.sin(clockSec * 0.8) * 0.015).toFixed(3)})`);
+    sheen.addColorStop(0, `rgba(${envLight.r}, ${envLight.g}, ${envLight.b}, ${(0.16 * dimMul + Math.sin(clockSec * 0.8) * 0.014).toFixed(3)})`);
     sheen.addColorStop(0.4, "rgba(255, 255, 255, 0)");
     sheen.addColorStop(0.65, "rgba(0, 0, 0, 0)");
     sheen.addColorStop(1, `rgba(4, 7, 14, ${(0.36 + ambientDim * 0.24).toFixed(3)})`);
@@ -9044,20 +10553,59 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
     ctx.restore();
   }
 
-  /* Mount Unified 60fps Full-Bleed Automotive Scene */
+  /* Subtle Tire Sidewall Rotation Cue in Lockstep with Alloy Rim (so rubber & spokes visually turn as 1 unit!) */
+  function drawTireSidewallCue(ctx, box, wh, angleRad, speedKmh, ambientDim) {
+    if (speedKmh <= 0.25) return;
+    const cx = box.x + wh.cx * box.w;
+    const cy = box.y + wh.cy * box.h;
+    const innerR = wh.ry * box.h;
+    const outerR = wh.tireRy * box.h;
+    const squashX = wh.rx / Math.max(0.001, wh.ry);
+    const rpmBlur = clamp((speedKmh - 12) / 80, 0, 1);
+    const a = (0.14 - rpmBlur * 0.06) * (1 - ambientDim * 0.45);
+    if (a <= 0.015) return;
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(wh.tilt);
+    ctx.scale(squashX, 1);
+    ctx.rotate(angleRad);
+    ctx.strokeStyle = `rgba(194, 206, 220, ${a.toFixed(3)})`;
+    ctx.lineWidth = Math.max(1.0, (outerR - innerR) * 0.16);
+    ctx.lineCap = "round";
+    const midR = innerR + (outerR - innerR) * 0.45;
+    for (let i = 0; i < 6; i++) {
+      const a0 = (i * Math.PI * 2) / 6;
+      ctx.beginPath();
+      ctx.arc(0, 0, midR, a0, a0 + 0.18 + rpmBlur * 0.45);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  /* Mount Unified 60fps Full-Bleed 3D Cinematic Driving Scene */
   function mount(canvas, initialOpts = {}) {
     if (!canvas || typeof canvas.getContext !== "function") return null;
     const ctx = canvas.getContext("2d", { alpha: false });
     if (!ctx) return null;
 
     const reduceMotion = global.matchMedia?.("(prefers-reduced-motion: reduce)");
-    const cloudSpriteA = makeProceduralCloudSprite(11, 256, 112);
-    const cloudSpriteB = makeProceduralCloudSprite(47, 256, 112);
-    const fogSprite = makeProceduralFogSprite(83, 256, 84);
-    const asphaltPattern = makeAsphaltPattern(ctx);
+    const qualityCtl = global.OmodaSceneQuality?.createController?.(false) || {
+      getProfile: () => ({
+        name: "high", dprCap: 2, particleScale: 1, cloudCount: 10, landscapeDetail: 2,
+        reflectionBlur: true, volumetricRays: true, puddles: true, windshieldDrops: true,
+        lightningBolts: true, tireDebris: true, snowAccumulation: true, starCount: 68,
+      }),
+      recordFrame: () => false,
+      setTier: () => {},
+      getDiagnostics: () => ({ tier: "high", mode: "auto", fps: 60 }),
+    };
 
-    // Pre-allocated offscreen compositing buffer for physically unified vehicle lighting (zero per-frame alloc!)
-    const litCanvas = typeof document !== "undefined" ? document.createElement("canvas") : null;
+    const landscape = global.OmodaSceneLandscape?.createLandscape?.(ctx) || null;
+    const particles = global.OmodaSceneParticles?.createParticleSystem?.(ctx) || null;
+
+    // Pre-allocated offscreen compositing buffer for physically unified vehicle lighting
+    const litCanvas = typeof global.document !== "undefined" ? global.document.createElement("canvas") : null;
     const litCtx = litCanvas ? litCanvas.getContext("2d") : null;
 
     const bodyImg = new global.Image();
@@ -9080,7 +10628,7 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
     let lastTs = 0;
     let clockSec = 0;
 
-    // Continuous physical state (dt clamped <= 0.05s)
+    // Physical vehicle kinematics & gradual surface memory
     let roadOffset = 0;
     let wheelAngle = 0;
     let prevCurSpeed = 0;
@@ -9089,12 +10637,21 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
     let suspY = 0;
     let suspVel = 0;
     let brakeLightLevel = 0;
+    let roadWetness = 0;   // Gradual wetting (3.5s) & slow natural drying (18s)
+    let snowCover = 0;     // Gradual snow accumulation (6s) & gentle melting (20s)
     let lastAtmoInput = null;
     let liveSpeedInput = 0;
-    let consoleTestSpeedKmh = null; // Strictly null by default; set ONLY via DevTools OmodaCockpitInspect
+    let consoleTestSpeedKmh = null;
+    let consoleTestWeather = null;
     let lastBox = null;
 
-    const initPal = getSkyPalette("night", 0, 0.5, "cloudy", 0, 0.35, false);
+    // Rate-limited storm lightning state (natural, never strobing)
+    let nextLightningAt = 5.5;
+    let lightningTimer = -1;
+    let lightningFlash = 0;
+    let lightningSeed = 1;
+
+    const initPal = getSkyPalette("night", 0, 0.5, "cloudy", 0, 0.35, false, false);
     const target = {
       ...initPal,
       stars: 0.38,
@@ -9117,99 +10674,17 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
     };
     const cur = { ...target };
 
-    // Pre-allocated object pools (zero GC churn during long drives)
-    const stars = Array.from({ length: 58 }, (_, i) => ({
-      x: ((i * 73 + 19) % 100) / 100,
-      y: ((i * 41 + 7) % 52) / 100,
-      r: 0.5 + ((i * 13) % 10) * 0.085,
-      phase: (i * 1.37) % (Math.PI * 2),
-      speed: 0.55 + (i % 5) * 0.2,
-    }));
-
-    const clouds = Array.from({ length: 9 }, (_, i) => ({
-      x: (i / 9) * 1.38 - 0.16,
-      y: 0.03 + (i % 3) * 0.135 + ((i * 7) % 5) * 0.014,
-      scale: 0.88 + (i % 3) * 0.44,
-      layer: 0.38 + (i % 3) * 0.31,
-      variant: i % 2,
-    }));
-
-    // 3 TRUE DEPTH LAYERS OF RAIN (far / mid / near)
-    const farRain = Array.from({ length: 56 }, (_, i) => ({
-      x: ((i * 53 + 7) % 100) / 100,
-      y: ((i * 37 + 19) % 100) / 100,
-      len: 7 + (i % 4) * 2.2,
-      spd: 0.68 + (i % 5) * 0.08,
-      alpha: 0.55 + (i % 4) * 0.12,
-    }));
-
-    const midRain = Array.from({ length: 58 }, (_, i) => ({
-      x: ((i * 43 + 23) % 100) / 100,
-      y: ((i * 59 + 11) % 100) / 100,
-      len: 12 + (i % 5) * 2.8,
-      spd: 0.85 + (i % 4) * 0.11,
-      alpha: 0.6 + (i % 5) * 0.09,
-    }));
-
-    const nearRain = Array.from({ length: 54 }, (_, i) => ({
-      x: ((i * 67 + 13) % 100) / 100,
-      y: ((i * 29 + 31) % 100) / 100,
-      len: 18 + (i % 5) * 4.0,
-      spd: 1.05 + (i % 4) * 0.15,
-      alpha: 0.52 + (i % 4) * 0.14,
-    }));
-
-    // Road impact ripples + micro-splash droplets
-    const ripples = Array.from({ length: 24 }, (_, i) => ({
-      x: 0.06 + ((i * 31) % 88) / 100,
-      y: 0.66 + ((i * 19) % 28) / 100,
-      t: i / 24,
-      dur: 0.78 + (i % 5) * 0.18,
-    }));
-
-    // Tire mist/water spray anchored behind ALL 3 tires (0: near-front, 1: near-rear, 2: far-front, 3: rear wake)
-    const tireParticles = Array.from({ length: 40 }, (_, i) => ({
-      src: i % 4,
-      t: (i / 40) % 1,
-      vx: 0.62 + ((i * 19) % 10) * 0.072,
-      vy: 0.24 + ((i * 13) % 10) * 0.062,
-      rate: 1.1 + (i % 5) * 0.26,
-      sz: 0.72 + (i % 4) * 0.34,
-    }));
-
-    // Ultra-sparse organic daytime air dust specks (turbulent sinuous drift, never mechanical lines)
-    const airDust = Array.from({ length: 18 }, (_, i) => ({
-      x: ((i * 47 + 11) % 100) / 100,
-      y: 0.18 + ((i * 23) % 66) / 100,
-      r: 0.6 + (i % 3) * 0.35,
-      phase: (i * 1.7) % (Math.PI * 2),
-      spd: 0.45 + (i % 5) * 0.14,
-    }));
-
-    const snowFlakes = Array.from({ length: 42 }, (_, i) => ({
-      x: ((i * 61 + 17) % 100) / 100,
-      y: ((i * 29 + 5) % 100) / 100,
-      r: 0.95 + (i % 3) * 0.55,
-      sway: (i * 0.9) % (Math.PI * 2),
-    }));
-
-    let nextLightningAt = 6.5;
-    let lightningTimer = -1;
-    let lightningFlash = 0;
-
-    function updateTargets(atmo, speedKmh) {
-      const a = atmo || {};
-      lastAtmoInput = a;
-      liveSpeedInput = Number.isFinite(speedKmh) && speedKmh > 0.35 ? clamp(speedKmh, 0, 220) : 0;
-
+    function applyAtmoToTargets(a) {
       const solar = a.solarPhase || "night";
       const solarElev = clamp(a.solarElevation ?? (solar === "day" ? 0.65 : 0), 0, 1);
       const sunProgress = clamp(a.sunProgress ?? 0.5, 0, 1);
       const kind = a.kind || "cloudy";
-      const rainVal = clamp(a.rainIntensity ?? 0, 0, 1);
+      const isSnow = Boolean(a.isSnow || kind === "snow");
+      // Strictly avoid rain + heavy snow fighting simultaneously
+      const rainVal = isSnow ? 0 : clamp(a.rainIntensity ?? 0, 0, 1);
       const cloudVal = clamp(a.cloudRatio ?? (kind === "clear" ? 0.08 : 0.55), 0, 1);
-      const isStorm = Boolean(a.isStorm);
-      const pal = getSkyPalette(solar, solarElev, sunProgress, kind, rainVal, cloudVal, isStorm);
+      const isStorm = Boolean(a.isStorm || kind === "thunder");
+      const pal = getSkyPalette(solar, solarElev, sunProgress, kind, rainVal, cloudVal, isStorm, isSnow);
 
       Object.assign(target, pal);
       target.isDay = a.isDay ? 1 : 0;
@@ -9218,41 +10693,47 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
       target.isOvercast = kind === "clear" ? 0 : clamp(cloudVal, 0.25, 1);
       target.stars =
         solar === "night" && kind === "clear"
-          ? 0.80
+          ? 0.85
           : solar === "night"
-            ? Math.max(0.03, 0.38 * (1 - cloudVal))
+            ? Math.max(0.03, 0.40 * (1 - cloudVal))
             : 0;
-      target.sunGlow = solar === "day" && !a.isNeutralFallback && (kind === "clear" || cloudVal < 0.45)
-        ? clamp((1 - cloudVal * 1.45) * (0.45 + solarElev * 0.55), 0, 0.82)
+      target.sunGlow = solar === "day" && !a.isNeutralFallback && !isSnow && (kind === "clear" || cloudVal < 0.48)
+        ? clamp((1 - cloudVal * 1.45) * (0.45 + solarElev * 0.55), 0, 0.88)
         : 0;
-      target.twilightGlow = solar === "dawn" || solar === "dusk" ? 0.72 : 0;
+      target.twilightGlow = solar === "dawn" || solar === "dusk" ? 0.78 : 0;
       target.clouds = cloudVal;
       target.fog = clamp(a.fogDensity ?? 0, 0, 1);
       target.rain = rainVal;
-      target.snow = a.isSnow ? 0.72 : 0;
+      target.snow = isSnow ? clamp(Number.isFinite(a.snowIntensity) && a.snowIntensity > 0 ? a.snowIntensity : 0.78, 0.25, 1) : 0;
       target.storm = isStorm ? 1 : 0;
 
-      // Physically unified body ambient darkening (0 = bright midday sun -> 0.46 = dark storm night)
       if (solar === "night") {
-        target.ambientDim = 0.38 + (isStorm ? 0.08 : rainVal * 0.05);
+        target.ambientDim = 0.36 + (isStorm ? 0.10 : rainVal * 0.06);
       } else if (solar === "dusk" || solar === "dawn") {
-        target.ambientDim = 0.24 + cloudVal * 0.08 + rainVal * 0.08;
+        target.ambientDim = 0.22 + cloudVal * 0.08 + rainVal * 0.08;
       } else {
         target.ambientDim = clamp(
-          cloudVal * 0.16 + rainVal * 0.16 + (isStorm ? 0.14 : 0) + (1 - solarElev) * 0.08,
+          cloudVal * 0.15 + rainVal * 0.16 + (isStorm ? 0.15 : 0) + (1 - solarElev) * 0.08,
           0,
           0.38
         );
       }
 
       const windSpd = Number.isFinite(a.windSpeed) ? Math.max(0, a.windSpeed) : 6;
-      const windGusts = Number.isFinite(a.windGusts) ? Math.max(windSpd, a.windGusts) : windSpd;
+      const windGusts = Number.isFinite(a.windGusts) ? Math.max(windSpd, a.windGusts) : windSpeedFallback(windSpd);
       const windRad = ((Number.isFinite(a.windDirection) ? a.windDirection : 65) * Math.PI) / 180;
       target.windSpeed = clamp(windSpd, 0, 80);
       target.windGusts = clamp(windGusts, 0, 110);
       target.windDirSign = Math.sin(windRad) >= -0.15 ? 1 : -1;
       target.speedKmh = consoleTestSpeedKmh !== null ? consoleTestSpeedKmh : liveSpeedInput;
+    }
 
+    function windSpeedFallback(v) { return v; }
+
+    function updateTargets(atmo, speedKmh) {
+      lastAtmoInput = atmo || {};
+      liveSpeedInput = Number.isFinite(speedKmh) && speedKmh > 0.35 ? clamp(speedKmh, 0, 220) : 0;
+      applyAtmoToTargets(consoleTestWeather || lastAtmoInput);
       ensureLoop();
     }
 
@@ -9281,7 +10762,8 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
       height = Math.max(1, Math.round(rect.height || 240));
       measureStage(rect);
       isCompact = width < 520 || height < 360;
-      dpr = Math.min(global.devicePixelRatio || 1, isCompact ? 1.5 : 2);
+      const qProf = qualityCtl.getProfile(isCompact);
+      dpr = Math.min(global.devicePixelRatio || 1, qProf.dprCap);
       const pw = Math.round(width * dpr);
       const ph = Math.round(height * dpr);
       if (canvas.width !== pw || canvas.height !== ph) {
@@ -9306,12 +10788,16 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
         lastTs = 0;
         return;
       }
-      const dt = lastTs ? Math.min(0.05, Math.max(0.004, (ts - lastTs) / 1000)) : 0.016;
+      const rawDt = lastTs ? (ts - lastTs) / 1000 : 0.016;
       lastTs = ts;
+      if (qualityCtl.recordFrame(rawDt, isCompact)) {
+        resize();
+      }
+      const dt = Math.min(0.05, Math.max(0.004, rawDt));
       renderFrame(dt, false);
     }
 
-    /* Physically Unified Car Paint & Environmental Lighting Compositor (zero "stuck-on noon" look!) */
+    /* Physically Unified Car Paint & Environmental Lighting Compositor */
     function drawPhysicallyLitBody(box, envLight, flashAmt) {
       const srcImg = bodyImg.complete && bodyImg.naturalWidth > 0
         ? bodyImg
@@ -9338,67 +10824,82 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
       litCtx.globalCompositeOperation = "source-over";
       litCtx.drawImage(srcImg, 0, 0, bw, bh);
 
-      // 1. Unified environmental illumination darkening (night / storm / dusk / overcast)
+      // 1. Unified environmental ambient darkening (night / storm / dusk / overcast)
       if (cur.ambientDim > 0.01) {
         litCtx.globalCompositeOperation = "source-atop";
         const ambGrad = litCtx.createLinearGradient(0, 0, 0, bh);
-        // Upper surfaces receive subtle sky fill; lower flanks fall deeper into ambient darkness
-        const topAlpha = cur.ambientDim * 0.62;
-        const botAlpha = cur.ambientDim * 1.05;
+        const topAlpha = cur.ambientDim * 0.60;
+        const botAlpha = cur.ambientDim * 1.04;
         const tR = Math.round(lerp(8, 22, cur.isDay));
         const tG = Math.round(lerp(13, 28, cur.isDay));
         const tB = Math.round(lerp(24, 38, cur.isDay));
         ambGrad.addColorStop(0, `rgba(${tR}, ${tG}, ${tB}, ${topAlpha.toFixed(3)})`);
-        ambGrad.addColorStop(0.55, `rgba(${tR}, ${tG}, ${tB}, ${(cur.ambientDim * 0.82).toFixed(3)})`);
+        ambGrad.addColorStop(0.55, `rgba(${tR}, ${tG}, ${tB}, ${(cur.ambientDim * 0.80).toFixed(3)})`);
         ambGrad.addColorStop(1, `rgba(4, 8, 16, ${Math.min(0.68, botAlpha).toFixed(3)})`);
         litCtx.fillStyle = ambGrad;
         litCtx.fillRect(0, 0, bw, bh);
       }
 
-      // 2. Twilight warm-horizon rim kiss on front nose/hood OR subtle overcast/wet sky reflection on roof
       litCtx.globalCompositeOperation = "source-atop";
+      // 2. Solar / Twilight / Moonlight / Wet / Snow environmental specular reflection on paint & glass
       if (cur.twilightGlow > 0.04) {
-        const twRim = litCtx.createLinearGradient(0, bh * 0.15, bw * 0.72, bh * 0.68);
-        twRim.addColorStop(0, `rgba(248, 152, 108, ${(cur.twilightGlow * 0.15).toFixed(3)})`);
-        twRim.addColorStop(0.45, `rgba(186, 98, 128, ${(cur.twilightGlow * 0.06).toFixed(3)})`);
+        const twRim = litCtx.createLinearGradient(0, bh * 0.14, bw * 0.76, bh * 0.68);
+        twRim.addColorStop(0, `rgba(252, 158, 102, ${(cur.twilightGlow * 0.18).toFixed(3)})`);
+        twRim.addColorStop(0.45, `rgba(192, 98, 128, ${(cur.twilightGlow * 0.07).toFixed(3)})`);
         twRim.addColorStop(1, "rgba(20, 28, 52, 0)");
         litCtx.fillStyle = twRim;
         litCtx.fillRect(0, 0, bw, bh);
       } else if (cur.sunGlow > 0.04) {
-        // Subtle natural moving sunlight specular glide aligned to real solar azimuth
-        const sunNormX = lerp(0.76, 0.24, cur.sunProgress) + Math.sin(clockSec * 0.32) * 0.06;
+        const sunNormX = lerp(0.76, 0.24, cur.sunProgress) + Math.sin(clockSec * 0.32) * 0.05;
         const gx = bw * sunNormX;
-        const gy = bh * 0.26;
-        const gr = bw * 0.24;
+        const gy = bh * 0.25;
+        const gr = bw * 0.25;
         const sg = litCtx.createRadialGradient(gx, gy, 1, gx, gy, gr);
-        sg.addColorStop(0, `rgba(${envLight.r}, ${envLight.g}, ${envLight.b}, ${(cur.sunGlow * 0.17).toFixed(3)})`);
-        sg.addColorStop(0.55, `rgba(${envLight.r}, ${envLight.g}, ${envLight.b}, ${(cur.sunGlow * 0.06).toFixed(3)})`);
+        sg.addColorStop(0, `rgba(${envLight.r}, ${envLight.g}, ${envLight.b}, ${(cur.sunGlow * 0.19).toFixed(3)})`);
+        sg.addColorStop(0.55, `rgba(${envLight.r}, ${envLight.g}, ${envLight.b}, ${(cur.sunGlow * 0.07).toFixed(3)})`);
         sg.addColorStop(1, "rgba(255, 255, 255, 0)");
         litCtx.fillStyle = sg;
         litCtx.fillRect(0, 0, bw, bh);
-      } else if (cur.rain > 0.1 || cur.isOvercast > 0.4) {
-        // Cool wet/overcast top sky reflection along windshield & roof edge
+      } else if (cur.isDay < 0.2 && cur.stars > 0.2 && cur.storm < 0.2) {
+        // Soft silver-blue moonlight reflection on roof, hood & glass on clear nights
+        const moonGlint = litCtx.createLinearGradient(bw * 0.78, 0, bw * 0.24, bh * 0.56);
+        const ma = clamp(cur.stars * 0.13, 0, 0.12);
+        moonGlint.addColorStop(0, `rgba(206, 228, 255, ${ma.toFixed(3)})`);
+        moonGlint.addColorStop(0.55, `rgba(156, 192, 236, ${(ma * 0.38).toFixed(3)})`);
+        moonGlint.addColorStop(1, "rgba(120, 160, 220, 0)");
+        litCtx.fillStyle = moonGlint;
+        litCtx.fillRect(0, 0, bw, bh * 0.62);
+      } else if (roadWetness > 0.10 || cur.isOvercast > 0.4) {
         const wetTop = litCtx.createLinearGradient(0, 0, 0, bh * 0.48);
-        const wa = 0.04 + cur.rain * 0.07;
+        const wa = 0.04 + roadWetness * 0.08;
         wetTop.addColorStop(0, `rgba(${envLight.r}, ${envLight.g}, ${envLight.b}, ${wa.toFixed(3)})`);
         wetTop.addColorStop(1, "rgba(180, 205, 230, 0)");
         litCtx.fillStyle = wetTop;
         litCtx.fillRect(0, 0, bw, bh * 0.5);
       }
 
-      // 3. Natural sheet-lightning specular flash on windshield & roof during thunderstorm
-      if (flashAmt > 0.01) {
-        const lg = litCtx.createLinearGradient(bw * 0.2, 0, bw * 0.78, bh * 0.52);
-        lg.addColorStop(0, `rgba(220, 238, 255, ${(flashAmt * 0.34).toFixed(3)})`);
-        lg.addColorStop(0.45, `rgba(196, 224, 255, ${(flashAmt * 0.18).toFixed(3)})`);
-        lg.addColorStop(1, "rgba(160, 200, 245, 0)");
-        litCtx.fillStyle = lg;
-        litCtx.fillRect(0, 0, bw, bh * 0.62);
+      // 3. Subtle winter snow/frost cool top sheen when snowing
+      if (snowCover > 0.08) {
+        const frostTop = litCtx.createLinearGradient(0, 0, 0, bh * 0.36);
+        frostTop.addColorStop(0, `rgba(226, 240, 255, ${(snowCover * 0.14).toFixed(3)})`);
+        frostTop.addColorStop(1, "rgba(200, 224, 248, 0)");
+        litCtx.fillStyle = frostTop;
+        litCtx.fillRect(0, 0, bw, bh * 0.38);
       }
 
-      // 4. Aerial perspective cool mist veil in Fog / high humidity
+      // 4. Synchronized lightning specular glint across roof, windshield & flanks
+      if (flashAmt > 0.01) {
+        const lg = litCtx.createLinearGradient(bw * 0.2, 0, bw * 0.78, bh * 0.56);
+        lg.addColorStop(0, `rgba(226, 242, 255, ${(flashAmt * 0.38).toFixed(3)})`);
+        lg.addColorStop(0.45, `rgba(196, 224, 255, ${(flashAmt * 0.20).toFixed(3)})`);
+        lg.addColorStop(1, "rgba(160, 200, 245, 0)");
+        litCtx.fillStyle = lg;
+        litCtx.fillRect(0, 0, bw, bh * 0.66);
+      }
+
+      // 5. Aerial perspective cool mist veil in Fog
       if (cur.fog > 0.05) {
-        litCtx.fillStyle = `rgba(196, 210, 226, ${(cur.fog * 0.20).toFixed(3)})`;
+        litCtx.fillStyle = `rgba(196, 210, 226, ${(cur.fog * 0.22).toFixed(3)})`;
         litCtx.fillRect(0, 0, bw, bh);
       }
 
@@ -9408,44 +10909,76 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
 
     function renderFrame(dt, singleStaticFrame) {
       clockSec += dt;
+      const quality = qualityCtl.getProfile(isCompact);
 
-      // Smooth exponential crossfade for all atmosphere & speed transitions (never abrupt)
-      const atmoBlend = singleStaticFrame ? 1 : 1 - Math.exp(-dt / 0.65);
-      // Natural coast-to-stop deceleration smoothing (0.34s time constant)
-      const spdBlend = singleStaticFrame ? 1 : 1 - Math.exp(-dt / 0.34);
+      // 1. Smooth exponential crossfades (zero sudden weather or speed snapping!)
+      const atmoBlend = singleStaticFrame ? 1 : 1 - Math.exp(-dt / 0.85);
+      // Natural inertial acceleration (0.42s) vs coast-to-stop braking (0.34s)
       target.speedKmh = consoleTestSpeedKmh !== null ? consoleTestSpeedKmh : liveSpeedInput;
+      const spdTau = target.speedKmh < cur.speedKmh ? 0.34 : 0.42;
+      const spdBlend = singleStaticFrame ? 1 : 1 - Math.exp(-dt / spdTau);
 
       for (const k of Object.keys(target)) {
         const b = k === "speedKmh" ? spdBlend : atmoBlend;
         cur[k] += (target[k] - cur[k]) * b;
         if (Math.abs(target[k] - cur[k]) < 0.001) cur[k] = target[k];
       }
+      // Static friction lock: when stopped (target=0 & speed < 0.12 km/h), wheels & road freeze dead-still!
+      if (target.speedKmh === 0 && cur.speedKmh < 0.12) {
+        cur.speedKmh = 0;
+      }
 
-      // Physical kinematics
+      // 2. Gradual Surface Memory: roadWetness (wets fast in rain, dries slowly over ~18s!) & snowCover
+      const targetWet = cur.rain > 0.02 ? clamp(cur.rain * 1.08, 0, 1) : 0;
+      if (singleStaticFrame) {
+        roadWetness = targetWet;
+        snowCover = cur.snow;
+      } else {
+        const wetTau = targetWet > roadWetness ? 3.5 : lerp(19.0, 9.5, clamp(cur.sunGlow + cur.windSpeed / 50, 0, 1));
+        roadWetness += (targetWet - roadWetness) * (1 - Math.exp(-dt / wetTau));
+        if (roadWetness < 0.002 && targetWet === 0) roadWetness = 0;
+
+        const snowTau = cur.snow > snowCover ? 5.5 : 18.0;
+        snowCover += (cur.snow - snowCover) * (1 - Math.exp(-dt / snowTau));
+        if (snowCover < 0.002 && cur.snow === 0) snowCover = 0;
+      }
+
+      // 3. Synchronized Physical Kinematics (Wheels, Road Parallax, Suspension & Braking Pitch)
       const speedMs = cur.speedKmh / 3.6;
-      const accelMs2 = clamp((speedMs - prevCurSpeed / 3.6) / Math.max(0.016, dt), -5.5, 5.5);
+      const accelMs2 = clamp((speedMs - prevCurSpeed / 3.6) / Math.max(0.016, dt), -6.0, 6.0);
       prevCurSpeed = cur.speedKmh;
 
-      // Continuous angular & road integration (zero angle jump when stopping or changing speed!)
-      roadOffset += speedMs * dt;
-      wheelAngle = (wheelAngle - (speedMs / WHEEL_RADIUS_M) * dt) % (Math.PI * 2);
+      if (cur.speedKmh > 0) {
+        roadOffset += speedMs * dt;
+        // Forward rolling for left-facing vehicle = counter-clockwise (-=)
+        wheelAngle = (wheelAngle - (speedMs / WHEEL_RADIUS_M) * dt) % (Math.PI * 2);
+      }
 
-      // Subtle brake light response when decelerating smoothly
-      const wantBrake = accelMs2 < -0.35 && cur.speedKmh > 1.5 ? clamp(-accelMs2 / 2.2, 0.25, 1) : 0;
-      brakeLightLevel += (wantBrake - brakeLightLevel) * (1 - Math.exp(-dt / 0.16));
+      // Responsive LED brake light when actively decelerating/braking
+      const wantBrake = accelMs2 < -0.35 && cur.speedKmh > 1.2 ? clamp(-accelMs2 / 2.0, 0.28, 1) : 0;
+      brakeLightLevel += (wantBrake - brakeLightLevel) * (1 - Math.exp(-dt / 0.14));
 
-      // Spring-damper micro-suspension (subtle 0.45-1.5px road ripple + damped pitch)
+      // Spring-damper micro-suspension + braking nose-dive (-pitch) & acceleration squat (+pitch)
       const moveFactor = smoothstep(0.6, 26, cur.speedKmh);
       const targetSusp =
         moveFactor *
-        (Math.sin(clockSec * (5.6 + cur.speedKmh * 0.08)) * 0.85 +
-          Math.sin(clockSec * (11.4 + cur.speedKmh * 0.11)) * 0.38);
+          (Math.sin(clockSec * (5.6 + cur.speedKmh * 0.08)) * 0.85 +
+            Math.sin(clockSec * (11.4 + cur.speedKmh * 0.11)) * 0.38) +
+        clamp(-accelMs2 * 0.24, -0.55, 0.85);
       suspVel += (48 * (targetSusp - suspY) - 11.8 * suspVel) * dt;
-      suspY = clamp(suspY + suspVel * dt, -1.8, 1.8);
+      suspY = clamp(suspY + suspVel * dt, -2.0, 2.2);
+      if (cur.speedKmh === 0 && Math.abs(suspY) < 0.02 && Math.abs(suspVel) < 0.05) {
+        suspY = 0;
+        suspVel = 0;
+      }
 
-      const targetPitch = clamp(accelMs2 * 0.17, -0.72, 0.72);
+      const targetPitch = clamp(accelMs2 * 0.22, -0.95, 0.82);
       pitchVel += (26 * (targetPitch - pitchDeg) - 8.8 * pitchVel) * dt;
-      pitchDeg = clamp(pitchDeg + pitchVel * dt, -0.78, 0.78);
+      pitchDeg = clamp(pitchDeg + pitchVel * dt, -1.0, 0.88);
+      if (cur.speedKmh === 0 && Math.abs(pitchDeg) < 0.015 && Math.abs(pitchVel) < 0.05) {
+        pitchDeg = 0;
+        pitchVel = 0;
+      }
 
       const box = computeSafeCarBox(width, height, stageRect);
       lastBox = box;
@@ -9456,30 +10989,30 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
         b: Math.round(cur.envB),
       };
 
-      // Organic storm wind-gust surge (real wind_gusts_10m vs wind_speed_10m)
+      // Wind & relative airflow vectors
       const gustExcess = Math.max(0, cur.windGusts - cur.windSpeed);
       const gustWave = 0.5 + 0.5 * Math.sin(clockSec * 0.62) * Math.cos(clockSec * 0.27);
       const liveWindKmh = cur.windSpeed + gustExcess * gustWave * (0.45 + cur.storm * 0.55);
       const windVx = cur.windDirSign * liveWindKmh * 0.92;
-      // Combined relative airflow vector (wind + forward travel to left -> airflow streams right +X)
       const relAirX = windVx + cur.speedKmh * 0.56;
+      const gustRainMul = 1 + (cur.storm > 0.1 ? gustWave * 0.38 : gustWave * 0.12);
 
-      // Storm sheet lightning pulse (ONLY when Open-Meteo reports thunderstorm WMO >= 95)
+      // Storm Lightning Scheduler (natural spacing 7.5s..16s, double-flicker sheet + bolt, NEVER strobing!)
       lightningFlash = 0;
       if (cur.storm > 0.08) {
         nextLightningAt -= dt;
         if (nextLightningAt <= 0) {
           lightningTimer = 0;
+          lightningSeed += 1;
           nextLightningAt = 7.5 + Math.random() * 8.5;
         }
         if (lightningTimer >= 0) {
           lightningTimer += dt;
           const dur = 0.46;
           if (lightningTimer <= dur) {
-            // Natural double-flicker sheet envelope
             const u = lightningTimer / dur;
-            const p1 = Math.exp(-Math.pow((u - 0.22) / 0.11, 2));
-            const p2 = 0.68 * Math.exp(-Math.pow((u - 0.58) / 0.16, 2));
+            const p1 = Math.exp(-Math.pow((u - 0.20) / 0.10, 2));
+            const p2 = 0.68 * Math.exp(-Math.pow((u - 0.56) / 0.15, 2));
             lightningFlash = clamp((p1 + p2) * cur.storm, 0, 1);
           } else {
             lightningTimer = -1;
@@ -9489,312 +11022,35 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
         lightningTimer = -1;
       }
 
-      const particleRateBoost = 0.65 + cur.speedKmh / 44;
-      for (const p of tireParticles) {
-        p.t = (p.t + dt * p.rate * particleRateBoost) % 1;
-      }
+      particles?.advanceVehicleParticles(dt, cur.speedKmh);
 
       ctx.save();
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      /* ====================================================================
-       * LAYER 1: SKY COLOR TEMPERATURE, AMBIENT SCATTER & PROCEDURAL CLOUDS
-       * ==================================================================== */
-      const skyGrad = ctx.createLinearGradient(0, 0, 0, horizonY + height * 0.05);
-      skyGrad.addColorStop(0, `rgb(${Math.round(cur.tR)}, ${Math.round(cur.tG)}, ${Math.round(cur.tB)})`);
-      skyGrad.addColorStop(0.56, `rgb(${Math.round(cur.mR)}, ${Math.round(cur.mG)}, ${Math.round(cur.mB)})`);
-      skyGrad.addColorStop(1, `rgb(${Math.round(cur.hR)}, ${Math.round(cur.hG)}, ${Math.round(cur.hB)})`);
-      ctx.fillStyle = skyGrad;
-      ctx.fillRect(0, 0, width, horizonY + height * 0.05);
+      /* LAYER 1: CELESTIAL SKY (SUN / MOON / STARS / CLOUDS / LIGHTNING) */
+      landscape?.drawSkyAndCelestials(width, height, horizonY, cur, envLight, windVx, dt, clockSec, lightningFlash, lightningSeed, quality);
 
-      // Subtle stars on clear night (no clipart moon)
-      if (cur.stars > 0.02) {
-        const count = isCompact ? 30 : stars.length;
-        for (let i = 0; i < count; i++) {
-          const s = stars[i];
-          const tw = 0.45 + 0.55 * Math.sin(clockSec * s.speed + s.phase);
-          ctx.fillStyle = `rgba(216, 232, 252, ${(cur.stars * tw * 0.56).toFixed(3)})`;
-          ctx.beginPath();
-          ctx.arc(s.x * width, s.y * height, s.r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
+      /* LAYER 2: MULTI-LAYER 3D PARALLAX NATURE (MOUNTAINS / FOREST / ROADSIDE TREES & POSTS) */
+      landscape?.drawParallaxNature(width, height, horizonY, roadOffset, cur, envLight, liveWindKmh, clockSec, lightningFlash, snowCover, quality);
 
-      // Natural atmospheric sunlight scatter & ultra-thin angled rays (NO drawn fake sun disc!)
-      const sunX = width * lerp(0.84, 0.16, cur.sunProgress);
-      const sunY = height * lerp(0.28, 0.02, cur.solarElevation);
-      if (cur.sunGlow > 0.02) {
-        const scatter = ctx.createRadialGradient(sunX, sunY, 8, sunX, sunY, width * 0.62);
-        scatter.addColorStop(0, `rgba(${envLight.r}, ${envLight.g}, ${envLight.b}, ${(cur.sunGlow * 0.24).toFixed(3)})`);
-        scatter.addColorStop(0.38, `rgba(${envLight.r}, ${envLight.g}, ${envLight.b}, ${(cur.sunGlow * 0.09).toFixed(3)})`);
-        scatter.addColorStop(1, "rgba(180, 215, 248, 0)");
-        ctx.fillStyle = scatter;
-        ctx.fillRect(0, 0, width, horizonY + height * 0.08);
+      /* LAYER 3: 3D PERSPECTIVE ASPHALT ROAD, WET PUDDLES, SNOW VERGE & RAIN RIPPLES */
+      landscape?.drawRoadSurface(width, height, horizonY, roadOffset, cur, envLight, roadWetness, snowCover, lightningFlash, quality);
+      particles?.drawRoadRipples(width, height, horizonY, cur, roadWetness, dt, quality);
 
-        ctx.save();
-        ctx.globalCompositeOperation = "screen";
-        const raySpread = sunX > width * 0.5 ? -1 : 1;
-        for (let i = 0; i < 2; i++) {
-          const ox = sunX + (i - 0.5) * width * 0.08;
-          const tx = ox + raySpread * width * (0.34 + i * 0.14);
-          const w0 = width * (0.045 + i * 0.015);
-          const w1 = width * (0.16 + i * 0.04);
-          const dr = Math.sin(clockSec * 0.2 + i * 1.6) * width * 0.015;
-          const rg = ctx.createLinearGradient(ox + dr, 0, tx + dr, horizonY);
-          rg.addColorStop(0, `rgba(${envLight.r}, ${envLight.g}, ${envLight.b}, ${(cur.sunGlow * (0.042 - i * 0.01)).toFixed(3)})`);
-          rg.addColorStop(0.65, `rgba(${envLight.r}, ${envLight.g}, ${envLight.b}, ${(cur.sunGlow * 0.014).toFixed(3)})`);
-          rg.addColorStop(1, "rgba(255, 255, 255, 0)");
-          ctx.fillStyle = rg;
-          ctx.beginPath();
-          ctx.moveTo(ox + dr - w0 * 0.5, -8);
-          ctx.lineTo(ox + dr + w0 * 0.5, -8);
-          ctx.lineTo(tx + dr + w1 * 0.5, horizonY + 14);
-          ctx.lineTo(tx + dr - w1 * 0.5, horizonY + 14);
-          ctx.closePath();
-          ctx.fill();
-        }
-        ctx.restore();
-      }
+      /* LAYER 3B: ROADSIDE EVERGREEN TREES & GLOWING CAT'S-EYE HIGHWAY POSTS (ABOVE ROAD VERGE) */
+      landscape?.drawRoadsideForeground(width, height, horizonY, roadOffset, cur, envLight, liveWindKmh, clockSec, lightningFlash, snowCover, quality);
 
-      // Natural Dawn / Dusk Horizon Warmth
-      if (cur.twilightGlow > 0.02) {
-        const twg = ctx.createRadialGradient(width * 0.46, horizonY * 0.96, 12, width * 0.46, horizonY * 0.96, width * 0.66);
-        twg.addColorStop(0, `rgba(246, 158, 96, ${(cur.twilightGlow * 0.22).toFixed(3)})`);
-        twg.addColorStop(0.45, `rgba(204, 74, 96, ${(cur.twilightGlow * 0.09).toFixed(3)})`);
-        twg.addColorStop(1, "rgba(15, 23, 42, 0)");
-        ctx.fillStyle = twg;
-        ctx.fillRect(0, 0, width, horizonY + height * 0.14);
-      }
+      /* LAYER 4: BACK FOG + FAR/MID RAIN & SNOW + REAR AERODYNAMIC WAKE */
+      landscape?.drawBackFog(width, height, horizonY, cur, clockSec);
+      particles?.drawBackWeatherParticles(width, height, box, cur, roadWetness, relAirX, gustRainMul, clockSec, dt, quality);
 
-      // Multi-Layer Procedural fBm Drifting Clouds (parallax velocity driven by real wind)
-      if (cur.clouds > 0.02 && cloudSpriteA && cloudSpriteB) {
-        const count = isCompact ? 6 : clouds.length;
-        for (let i = 0; i < count; i++) {
-          const c = clouds[i];
-          c.x += ((windVx * c.layer * 0.54) / Math.max(320, width)) * dt;
-          if (c.x > 1.38) c.x = -0.38;
-          else if (c.x < -0.40) c.x = 1.34;
-          const cw = 290 * c.scale * (width / 640 + 0.52);
-          const ch = 128 * c.scale * (height / 460 + 0.44);
-          const sprite = c.variant === 0 ? cloudSpriteA : cloudSpriteB;
-          const cloudAlpha = Math.min(0.68, cur.clouds * (0.44 + cur.storm * 0.18) * c.layer);
-          ctx.globalAlpha = cloudAlpha;
-          ctx.drawImage(sprite, c.x * width - cw * 0.5, c.y * height - ch * 0.34, cw, ch);
-        }
-        ctx.globalAlpha = 1;
-      }
-
-      // Diffused Internal Cloud Sheet Lightning ONLY (ZERO cartoon zig-zag lines!)
-      if (lightningFlash > 0.01) {
-        const lx = width * 0.60;
-        const ly = height * 0.16;
-        const sheet = ctx.createRadialGradient(lx, ly, 10, lx, ly, width * 0.58);
-        sheet.addColorStop(0, `rgba(218, 236, 255, ${(lightningFlash * 0.20).toFixed(3)})`);
-        sheet.addColorStop(0.45, `rgba(164, 198, 245, ${(lightningFlash * 0.09).toFixed(3)})`);
-        sheet.addColorStop(1, "rgba(120, 160, 220, 0)");
-        ctx.fillStyle = sheet;
-        ctx.fillRect(0, 0, width, horizonY + height * 0.06);
-      }
-
-      /* ====================================================================
-       * LAYER 2: REALISTIC 3D PERSPECTIVE ASPHALT ROAD & WET FRESNEL SHEEN
-       * ==================================================================== */
-      const roadH = Math.max(10, height - horizonY);
-      const wet = cur.rain;
-      const roadGrad = ctx.createLinearGradient(0, horizonY, 0, height);
-      const dayLit = cur.isDay * (1 - wet * 0.55) * (1 - cur.storm * 0.45);
-      roadGrad.addColorStop(0, `rgb(${Math.round(17 + dayLit * 16)}, ${Math.round(22 + dayLit * 18)}, ${Math.round(32 + dayLit * 20)})`);
-      roadGrad.addColorStop(0.28, `rgb(${Math.round(12 + dayLit * 9 - wet * 4)}, ${Math.round(16 + dayLit * 10 - wet * 4)}, ${Math.round(23 + dayLit * 11 - wet * 3)})`);
-      roadGrad.addColorStop(1, `rgb(${Math.round(6 + dayLit * 4 - wet * 2)}, ${Math.round(9 + dayLit * 5 - wet * 2)}, ${Math.round(14 + dayLit * 5 - wet * 2)})`);
-      ctx.fillStyle = roadGrad;
-      ctx.fillRect(0, horizonY, width, roadH);
-
-      // Smooth atmospheric horizon blend
-      const hBlend = ctx.createLinearGradient(0, horizonY - 14, 0, horizonY + 28);
-      hBlend.addColorStop(0, `rgba(${Math.round(cur.hR)}, ${Math.round(cur.hG)}, ${Math.round(cur.hB)}, 0)`);
-      hBlend.addColorStop(0.46, `rgba(${Math.round(cur.hR)}, ${Math.round(cur.hG)}, ${Math.round(cur.hB)}, 0.46)`);
-      hBlend.addColorStop(1, "rgba(10, 14, 22, 0)");
-      ctx.fillStyle = hBlend;
-      ctx.fillRect(0, horizonY - 14, width, 42);
-
-      // Matte asphalt aggregate grain scrolling continuously opposite vehicle motion
-      if (asphaltPattern) {
-        ctx.save();
-        ctx.beginPath();
-        ctx.rect(0, horizonY, width, roadH);
-        ctx.clip();
-        ctx.globalAlpha = 0.22 - wet * 0.09;
-        ctx.translate((roadOffset * 26) % 96, 0);
-        ctx.fillStyle = asphaltPattern;
-        ctx.fillRect(-96, horizonY, width + 192, roadH);
-        ctx.restore();
-      }
-
-      // Perspective road shoulder lines & highway lane dashes synced to roadOffset
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(0, horizonY, width, roadH);
-      ctx.clip();
-
-      const vpX = width * 0.16;
-      const vpY = horizonY + 1;
-      const shoulderAlpha = (0.075 + dayLit * 0.055 + wet * 0.04) * (1 - cur.fog * 0.65);
-      ctx.strokeStyle = `rgba(210, 222, 236, ${shoulderAlpha.toFixed(3)})`;
-      ctx.lineWidth = 1.15;
-      ctx.beginPath();
-      ctx.moveTo(vpX, vpY);
-      ctx.lineTo(width * 1.08, horizonY + roadH * 0.34);
-      ctx.moveTo(vpX - width * 0.08, vpY);
-      ctx.lineTo(width * 0.62, height + 10);
-      ctx.stroke();
-
-      const dashCycleM = 12;
-      const phaseFrac = (((roadOffset % dashCycleM) + dashCycleM) % dashCycleM) / dashCycleM;
-      const dashCount = 7;
-      for (let i = 0; i < dashCount; i++) {
-        const z0 = (i + phaseFrac) / dashCount;
-        const z1 = Math.min(1, z0 + 0.055);
-        if (z0 <= 0.02 || z0 >= 0.98) continue;
-        const p0 = Math.pow(z0, 1.85);
-        const p1 = Math.pow(z1, 1.85);
-        const x0 = lerp(vpX - width * 0.02, width * 1.06, p0);
-        const y0 = lerp(vpY + 4, horizonY + roadH * 0.78, p0);
-        const x1 = lerp(vpX - width * 0.02, width * 1.06, p1);
-        const y1 = lerp(vpY + 4, horizonY + roadH * 0.78, p1);
-        const fade = Math.sin(z0 * Math.PI) * (0.13 + dayLit * 0.08 + wet * 0.05) * (1 - cur.fog * 0.55);
-        ctx.strokeStyle = `rgba(220, 228, 238, ${fade.toFixed(3)})`;
-        ctx.lineWidth = 1.0 + p0 * 2.3;
-        ctx.lineCap = "round";
-        ctx.beginPath();
-        ctx.moveTo(x0, y0);
-        ctx.lineTo(x1, y1);
-        ctx.stroke();
-      }
-
-      // Wet asphalt Fresnel sky sheen + lightning road reflection + raindrop ripples & micro-splashes
-      if (wet > 0.03) {
-        const wetSheen = ctx.createLinearGradient(0, horizonY, 0, height);
-        const flashBoost = lightningFlash * 0.16;
-        wetSheen.addColorStop(0, `rgba(${envLight.r}, ${envLight.g}, ${envLight.b}, ${(wet * 0.15 + flashBoost).toFixed(3)})`);
-        wetSheen.addColorStop(0.55, `rgba(${envLight.r}, ${envLight.g}, ${envLight.b}, ${(wet * 0.06 + flashBoost * 0.45).toFixed(3)})`);
-        wetSheen.addColorStop(1, "rgba(0, 0, 0, 0)");
-        ctx.fillStyle = wetSheen;
-        ctx.fillRect(0, horizonY, width, roadH);
-
-        const ripCount = Math.round((isCompact ? 12 : ripples.length) * (0.35 + wet * 0.65));
-        for (let i = 0; i < ripCount; i++) {
-          const rp = ripples[i];
-          rp.t += dt / rp.dur;
-          if (rp.t >= 1) rp.t -= 1;
-          const rpx = rp.x * width;
-          const rpy = horizonY + ((rp.y - 0.64) / 0.36) * roadH;
-          const rx = (2.0 + rp.t * 10.5) * (0.75 + wet * 0.45);
-          const ry = rx * 0.24;
-          const ra = (1 - rp.t) * wet * 0.24;
-          ctx.strokeStyle = `rgba(196, 224, 248, ${ra.toFixed(3)})`;
-          ctx.lineWidth = 0.8;
-          ctx.beginPath();
-          ctx.ellipse(rpx, rpy, rx, ry, 0, 0, Math.PI * 2);
-          ctx.stroke();
-
-          // Tiny early-frame upward micro-splash crown right when drop strikes asphalt
-          if (rp.t < 0.28) {
-            const su = rp.t / 0.28;
-            const sa = (1 - su) * wet * 0.32;
-            const sh = Math.sin(su * Math.PI) * (3.2 + wet * 2.5);
-            ctx.fillStyle = `rgba(214, 236, 255, ${sa.toFixed(3)})`;
-            ctx.beginPath();
-            ctx.arc(rpx - su * 2.8, rpy - sh, 0.85, 0, Math.PI * 2);
-            ctx.arc(rpx + su * 2.8, rpy - sh * 0.85, 0.75, 0, Math.PI * 2);
-            ctx.fill();
-          }
-        }
-      }
-      ctx.restore();
-
-      /* ====================================================================
-       * LAYER 3: FAR FOG BANDS + FAR & MID-DEPTH RAIN LAYERS + REAR WAKE
-       * ==================================================================== */
-      // Back fog layers (aerial perspective softly reducing contrast behind vehicle)
-      if (cur.fog > 0.03 && fogSprite) {
-        const d1 = Math.sin(clockSec * 0.19) * width * 0.065;
-        ctx.globalAlpha = Math.min(0.56, cur.fog * 0.52);
-        ctx.drawImage(fogSprite, -width * 0.10 + d1, horizonY - height * 0.20, width * 0.76, height * 0.34);
-        ctx.drawImage(fogSprite, width * 0.28 - d1 * 0.8, horizonY - height * 0.15, width * 0.80, height * 0.32);
-        ctx.globalAlpha = 1;
-      }
-
-      // Rain Layers 1 & 2 (Far fine mist rain + Mid angled rain)
-      const gustRainMul = 1 + (cur.storm > 0.1 ? gustWave * 0.38 : gustWave * 0.12);
-      if (cur.rain > 0.015) {
-        // Layer 3a: Far Rain (fine, pale, slower)
-        const tiltFar = clamp(relAirX * 0.20, -16, 28);
-        const fallFar = (310 + cur.rain * 190 + cur.speedKmh * 1.3) * gustRainMul;
-        const cntFar = Math.round((isCompact ? 28 : farRain.length) * (0.3 + cur.rain * 0.7));
-        ctx.strokeStyle = `rgba(182, 208, 234, ${(0.08 + cur.rain * 0.13).toFixed(3)})`;
-        ctx.lineWidth = 0.75;
-        ctx.beginPath();
-        for (let i = 0; i < cntFar; i++) {
-          const d = farRain[i];
-          d.y += ((fallFar * d.spd) / Math.max(240, height)) * dt;
-          d.x += ((tiltFar * 5.8 * d.spd) / Math.max(300, width)) * dt;
-          if (d.y > 0.90) { d.y = -0.05; d.x = ((d.x % 1) + 1) % 1; }
-          const px = (((d.x % 1) + 1) % 1) * width;
-          const py = d.y * height;
-          ctx.moveTo(px, py);
-          ctx.lineTo(px + tiltFar * 0.42, py + d.len);
-        }
-        ctx.stroke();
-
-        // Layer 3b: Mid Rain (stronger wind + vehicle velocity slant)
-        const tiltMid = clamp(relAirX * 0.29, -20, 36);
-        const fallMid = (390 + cur.rain * 250 + cur.speedKmh * 1.9) * gustRainMul;
-        const cntMid = Math.round((isCompact ? 30 : midRain.length) * (0.32 + cur.rain * 0.68));
-        ctx.strokeStyle = `rgba(196, 222, 246, ${(0.12 + cur.rain * 0.18).toFixed(3)})`;
-        ctx.lineWidth = 0.95;
-        ctx.beginPath();
-        for (let i = 0; i < cntMid; i++) {
-          const d = midRain[i];
-          d.y += ((fallMid * d.spd) / Math.max(240, height)) * dt;
-          d.x += ((tiltMid * 6.8 * d.spd) / Math.max(300, width)) * dt;
-          if (d.y > 0.96) { d.y = -0.05; d.x = ((d.x % 1) + 1) % 1; }
-          const px = (((d.x % 1) + 1) % 1) * width;
-          const py = d.y * height;
-          ctx.moveTo(px, py);
-          ctx.lineTo(px + tiltMid * 0.50, py + d.len);
-        }
-        ctx.stroke();
-      }
-
-      // Rear aerodynamic wet mist wake behind tail when moving on wet asphalt / fog
-      const wakeStrength = smoothstep(6, 65, cur.speedKmh);
-      if (wakeStrength > 0.02 && (cur.rain > 0.08 || cur.fog > 0.22)) {
-        for (const p of tireParticles) {
-          if (p.src !== 3) continue;
-          const life = p.t;
-          const ox = box.x + box.w * 0.95;
-          const oy = box.y + box.h * 0.74;
-          const px = ox + life * box.w * 0.24 * p.vx;
-          const py = oy - life * box.h * 0.07 * p.vy + Math.sin(clockSec * 2.8 + life * 5) * 1.8;
-          const rad = (4 + life * 15) * p.sz * (box.w / 460);
-          const a = (1 - life) * wakeStrength * Math.max(cur.rain * 0.20, cur.fog * 0.14);
-          ctx.fillStyle = `rgba(194, 218, 238, ${a.toFixed(3)})`;
-          ctx.beginPath();
-          ctx.arc(px, py, rad, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-
-      /* ====================================================================
-       * LAYER 4: WET FRESNEL REFLECTION, PENUMBRA UNDERBODY SHADOW & 3-TIRE AO
-       * ==================================================================== */
+      /* LAYER 5: ROAD FRESNEL REFLECTION, DYNAMIC SHADOW & 3-TIRE CONTACT AO */
       const fConX = box.x + NEAR_WHEELS[0].contactX * box.w;
       const fConY = box.y + NEAR_WHEELS[0].contactY * box.h;
       const rConX = box.x + NEAR_WHEELS[1].contactX * box.w;
       const rConY = box.y + NEAR_WHEELS[1].contactY * box.h;
       const groundAngle = Math.atan2(rConY - fConY, rConX - fConX);
 
-      // Elongated shimmering Fresnel reflection on road strictly BELOW tire contact plane
       if (reflectImg.complete && reflectImg.naturalWidth > 0) {
         ctx.save();
         ctx.beginPath();
@@ -9805,20 +11061,20 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
         ctx.closePath();
         ctx.clip();
 
-        // Subtle dry matte sheen -> vivid elongated wet Fresnel reflection in rain!
-        const reflAlpha = (0.11 + wet * 0.28) * (1 - cur.ambientDim * 0.25);
-        const reflStretch = 0.46 + wet * 0.22;
+        const reflAlpha = (0.10 + roadWetness * 0.30 + snowCover * 0.08) * (1 - cur.ambientDim * 0.24);
+        const reflStretch = 0.45 + roadWetness * 0.24;
         ctx.globalAlpha = reflAlpha;
-        ctx.filter = `blur(${(3.4 - wet * 1.6).toFixed(1)}px)`;
+        if (quality.reflectionBlur) {
+          ctx.filter = `blur(${(3.4 - roadWetness * 1.6).toFixed(1)}px)`;
+        }
         ctx.translate(box.x, fConY * 2 - box.y - box.h * 0.03);
         ctx.scale(1, -reflStretch);
         ctx.drawImage(reflectImg, 0, 0, box.w, box.h);
         ctx.filter = "none";
 
-        // Subtle horizontal water-shimmer scan ripples when asphalt is wet
-        if (wet > 0.12) {
+        if (roadWetness > 0.12 && quality.name !== "low") {
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          ctx.globalAlpha = wet * 0.14;
+          ctx.globalAlpha = roadWetness * 0.15;
           ctx.fillStyle = "rgba(18, 28, 44, 0.55)";
           for (let i = 0; i < 6; i++) {
             const sy = fConY + 6 + i * 7 + Math.sin(clockSec * 3.2 + i * 1.4) * 1.8;
@@ -9828,9 +11084,9 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
         ctx.restore();
       }
 
-      // Unified underbody shadow with crisp dark core + soft penumbra (shifts subtly opposite sun & softens in clouds/fog)
+      // Dynamic solar-angle underbody shadow + ambient occlusion
       const shadowSoftness = clamp(cur.isOvercast * 0.55 + cur.fog * 0.5 + (1 - cur.isDay) * 0.35, 0, 1);
-      const sunShiftX = cur.sunGlow > 0.05 ? (cur.sunProgress - 0.5) * box.w * 0.045 : 0;
+      const sunShiftX = (cur.sunGlow > 0.05 || cur.twilightGlow > 0.1) ? (cur.sunProgress - 0.5) * box.w * 0.075 : 0;
       const suspShadowScale = 1 - suspY * 0.015;
 
       ctx.save();
@@ -9852,7 +11108,7 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
       ctx.fill();
       ctx.restore();
 
-      // Tight dark contact AO ellipses hugging directly beneath ALL 3 GROUNDED WHEELS!
+      // Tight dark contact AO ellipses hugging directly beneath ALL 3 GROUNDED WHEELS
       const allContacts = [
         { x: FAR_FRONT_WHEEL.contactX, y: FAR_FRONT_WHEEL.contactY, rx: 0.095, ry: 0.032 },
         { x: NEAR_WHEELS[0].contactX, y: NEAR_WHEELS[0].contactY, rx: 0.088, ry: 0.032 },
@@ -9877,9 +11133,7 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
         ctx.restore();
       }
 
-      /* ====================================================================
-       * LAYERS 5, 6, 7, 8 — VEHICLE GROUP (ALL 3 WHEELS, LIT BODY, DRL/BEAMS)
-       * ==================================================================== */
+      /* LAYERS 6, 7, 8: LAYERED OMODA C5 VEHICLE GROUP (WHEELS, LIT BODY, SIDEWALLS, WINDSHIELD DROPS, LIGHTS) */
       const pivotX = box.x + box.w * 0.56;
       const pivotY = box.y + box.h * 0.78;
 
@@ -9888,7 +11142,7 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
       ctx.rotate((pitchDeg * Math.PI) / 180);
       ctx.translate(-pivotX, -pivotY);
 
-      // Deep obsidian wheel-well backing ovals behind near-front & near-rear rims
+      // Obsidian wheel-well backing behind near-front & near-rear rims
       for (const wh of NEAR_WHEELS) {
         const wcx = box.x + wh.cx * box.w;
         const wcy = box.y + wh.cy * box.h;
@@ -9902,16 +11156,21 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
         ctx.restore();
       }
 
-      /* LAYER 6: ALWAYS-VISIBLE FRONT & REAR 3D ROTATING ALLOY WHEELS */
+      // Synchronized Front & Rear 3D Rotating Multi-Spoke Alloy Wheels
       for (const wh of NEAR_WHEELS) {
         drawNearAlloyWheel(ctx, box, wh, wheelAngle, cur.speedKmh, envLight, cur.ambientDim, clockSec);
       }
 
-      /* LAYER 7: PHYSICALLY LIT SOUL RED METALLIC BODY SHELL (WITH RESTORED FAR-FRONT WHEEL!) */
+      // Physically Lit Soul Red Metallic OMODA C5 Body Shell
       drawPhysicallyLitBody(box, envLight, lightningFlash);
 
-      // Subtle animated tread shimmer on the restored far-front-right tire when moving
-      if (cur.speedKmh > 0.6) {
+      // Synchronized rotating tire sidewall cues on near-front & near-rear tires
+      for (const wh of NEAR_WHEELS) {
+        drawTireSidewallCue(ctx, box, wh, wheelAngle, cur.speedKmh, cur.ambientDim);
+      }
+
+      // Animated tread motion on far-front-right tire in lockstep with near wheels
+      if (cur.speedKmh > 0.25) {
         const fx = box.x + FAR_FRONT_WHEEL.cx * box.w;
         const fy = box.y + FAR_FRONT_WHEEL.cy * box.h;
         const frx = FAR_FRONT_WHEEL.rx * box.w;
@@ -9933,7 +11192,10 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
         ctx.restore();
       }
 
-      /* LAYER 8: OMODA LED DRL EYES, VOLUMETRIC TYNDALL HEADLIGHTS & TAILLIGHT */
+      // Subtle windshield rain beads when raining (High quality)
+      particles?.drawWindshieldRaindrops(box, cur, dt, quality);
+
+      // Signature OMODA LED DRL Eyes, Volumetric Tyndall Headlights & Brake/Taillight
       const dimFactor = clamp(
         (1 - cur.isDay) + cur.twilightGlow * 0.62 + cur.fog * 0.72 + cur.rain * 0.55 + cur.isOvercast * 0.25 + cur.storm * 0.45,
         0,
@@ -9953,8 +11215,8 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
       ctx.save();
       ctx.globalCompositeOperation = "screen";
 
-      // Soft multi-pass volumetric Tyndall headlight scattering beams (NO hard geometric triangles!)
       if (beamIntensity > 0.06) {
+        const passes = quality.name === "low" ? 1 : 3;
         const drawVolumetricTyndallBeam = (nx, ny, ang, lenMul, radMul, weight) => {
           const ox = box.x + nx * box.w;
           const oy = box.y + ny * box.h;
@@ -9964,8 +11226,7 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
           ctx.save();
           ctx.translate(ox, oy);
           ctx.rotate(ang);
-          // 3 overlapping soft elliptical dispersion lobes -> realistic atmospheric Tyndall falloff
-          for (let pass = 0; pass < 3; pass++) {
+          for (let pass = 0; pass < passes; pass++) {
             const dist = len * (0.24 + pass * 0.28);
             const ex = -dist;
             const erx = len * (0.34 + pass * 0.22);
@@ -9987,17 +11248,15 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
           ctx.restore();
         };
 
-        // Near-left lower main headlight pod + far-right headlight pod
         drawVolumetricTyndallBeam(0.392, 0.585, -0.20, 0.48, 0.22, 1.0);
         drawVolumetricTyndallBeam(0.052, 0.495, -0.14, 0.34, 0.16, 0.65);
 
-        // Soft shimmering headlight pool reflecting on road ahead of front bumper (intensifies on wet asphalt)
-        if (wet > 0.06 || dimFactor > 0.45) {
+        if (roadWetness > 0.06 || dimFactor > 0.45) {
           const px = box.x - box.w * 0.14;
           const py = box.y + box.h * 0.93;
-          const pr = box.w * (0.26 + wet * 0.08);
+          const pr = box.w * (0.26 + roadWetness * 0.08);
           const pg = ctx.createRadialGradient(px, py, 2, px, py, pr);
-          const pa = clamp(beamIntensity * (0.09 + wet * 0.20), 0, 0.30);
+          const pa = clamp(beamIntensity * (0.09 + roadWetness * 0.20), 0, 0.30);
           pg.addColorStop(0, `rgba(218, 238, 255, ${pa.toFixed(3)})`);
           pg.addColorStop(0.55, `rgba(164, 206, 248, ${(pa * 0.36).toFixed(3)})`);
           pg.addColorStop(1, "rgba(128, 184, 242, 0)");
@@ -10012,7 +11271,6 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
         }
       }
 
-      // Signature OMODA C5 Luxury LED DRL Eyes (đèn đề mi mắt sắc nét)
       const drawDrl = (pts, baseW, power) => {
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
@@ -10035,7 +11293,6 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
       drawDrl([[0.296, 0.422], [0.376, 0.409], [0.451, 0.393], [0.436, 0.425]], drlW, drlIntensity);
       drawDrl([[0.044, 0.417], [0.078, 0.425], [0.112, 0.429]], drlW * 0.72, drlIntensity * 0.8);
 
-      // Lower main projector headlight optical lens core bloom
       if (beamIntensity > 0.08) {
         const hx = box.x + 0.398 * box.w;
         const hy = box.y + 0.578 * box.h;
@@ -10050,15 +11307,14 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
         ctx.fill();
       }
 
-      // Subtle Red LED Rear Taillight Glow (brightens gently when braking/decelerating!)
-      const tailPower = clamp((dimFactor > 0.35 ? 0.38 + dimFactor * 0.25 : 0.10) + brakeLightLevel * 0.55, 0, 1);
+      const tailPower = clamp((dimFactor > 0.35 ? 0.38 + dimFactor * 0.25 : 0.10) + brakeLightLevel * 0.60, 0, 1);
       if (tailPower > 0.14) {
         const tx = box.x + 0.960 * box.w;
         const ty = box.y + 0.278 * box.h;
-        const tr = box.w * (0.024 + brakeLightLevel * 0.016);
+        const tr = box.w * (0.024 + brakeLightLevel * 0.018);
         const tg = ctx.createRadialGradient(tx, ty, 0.5, tx, ty, tr);
-        tg.addColorStop(0, `rgba(255, 76, 92, ${(0.72 * tailPower).toFixed(3)})`);
-        tg.addColorStop(0.45, `rgba(225, 29, 72, ${(0.28 * tailPower).toFixed(3)})`);
+        tg.addColorStop(0, `rgba(255, 76, 92, ${(0.75 * tailPower).toFixed(3)})`);
+        tg.addColorStop(0.45, `rgba(225, 29, 72, ${(0.30 * tailPower).toFixed(3)})`);
         tg.addColorStop(1, "rgba(190, 18, 60, 0)");
         ctx.fillStyle = tg;
         ctx.beginPath();
@@ -10067,101 +11323,14 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
       }
 
       ctx.restore();
-      ctx.restore(); // End vehicle suspension group
+      ctx.restore(); // End vehicle suspension & pitch group
 
-      /* ====================================================================
-       * LAYER 9: FOREGROUND WET TIRE SPRAY, NEAR RAIN, LOW FOG & SPARSE DUST
-       * ==================================================================== */
-      // Wet tire water spray behind ALL 3 tires when driving on wet asphalt (decays cleanly to 0 at 0 km/h)
-      const tireSprayPower = smoothstep(3, 55, cur.speedKmh) * smoothstep(0.06, 0.35, cur.rain);
-      if (tireSprayPower > 0.02) {
-        const sprayOrigins = [
-          { x: NEAR_WHEELS[0].contactX + NEAR_WHEELS[0].rx * 0.52, y: NEAR_WHEELS[0].contactY - 0.015, scale: 1.0 },
-          { x: NEAR_WHEELS[1].contactX + NEAR_WHEELS[1].rx * 0.52, y: NEAR_WHEELS[1].contactY - 0.012, scale: 0.78 },
-          { x: FAR_FRONT_WHEEL.contactX + FAR_FRONT_WHEEL.rx * 0.45, y: FAR_FRONT_WHEEL.contactY - 0.012, scale: 0.65 },
-        ];
-        for (const p of tireParticles) {
-          if (p.src >= 3) continue;
-          const origPt = sprayOrigins[p.src];
-          const life = p.t;
-          const ox = box.x + origPt.x * box.w;
-          const oy = box.y + origPt.y * box.h;
-          const dx = life * box.w * 0.115 * p.vx;
-          const dy = -life * box.h * 0.095 * p.vy + life * life * box.h * 0.068;
-          const rad = (1.6 + life * 7.8) * origPt.scale * (box.w / 440);
-          const a = (1 - life) * tireSprayPower * 0.26;
-          ctx.fillStyle = `rgba(202, 226, 246, ${a.toFixed(3)})`;
-          ctx.beginPath();
-          ctx.arc(ox + dx, oy + dy, rad, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-
-      // Layer 3c: Near Foreground Motion-Blurred Slanted Rain
-      if (cur.rain > 0.015) {
-        const tiltNear = clamp(relAirX * 0.36, -24, 44);
-        const fallNear = (480 + cur.rain * 320 + cur.speedKmh * 2.5) * gustRainMul;
-        const cntNear = Math.round((isCompact ? 26 : nearRain.length) * (0.32 + cur.rain * 0.68));
-        ctx.lineWidth = 1.15;
-        ctx.lineCap = "round";
-        for (let i = 0; i < cntNear; i++) {
-          const d = nearRain[i];
-          d.y += ((fallNear * d.spd) / Math.max(240, height)) * dt;
-          d.x += ((tiltNear * 7.5 * d.spd) / Math.max(300, width)) * dt;
-          if (d.y > 1.04) { d.y = -0.06; d.x = ((d.x % 1) + 1) % 1; }
-          const px = (((d.x % 1) + 1) % 1) * width;
-          const py = d.y * height;
-          const a = (0.12 + cur.rain * 0.22) * d.alpha;
-          ctx.strokeStyle = `rgba(210, 234, 255, ${a.toFixed(3)})`;
-          ctx.beginPath();
-          ctx.moveTo(px, py);
-          ctx.lineTo(px + tiltNear * 0.58, py + d.len);
-          ctx.stroke();
-        }
-      }
-
-      // Foreground drifting low mist band in Fog / high humidity
-      if (cur.fog > 0.04 && fogSprite) {
-        const d2 = Math.cos(clockSec * 0.16) * width * 0.06;
-        ctx.globalAlpha = Math.min(0.30, cur.fog * 0.28);
-        ctx.drawImage(fogSprite, width * 0.04 - d2, horizonY + roadH * 0.16, width * 0.92, roadH * 0.58);
-        ctx.globalAlpha = 1;
-      }
-
-      // Ultra-sparse, near-transparent organic daytime air dust (turbulent drift, suppressed in rain/fog/night)
-      if (cur.isDay > 0.45 && cur.rain < 0.06 && cur.fog < 0.18) {
-        const dustAlpha = (0.045 + cur.sunGlow * 0.055) * (1 - cur.rain * 10);
-        ctx.fillStyle = `rgba(232, 224, 210, ${dustAlpha.toFixed(3)})`;
-        const cnt = isCompact ? 10 : airDust.length;
-        for (let i = 0; i < cnt; i++) {
-          const dp = airDust[i];
-          dp.x += ((relAirX * 0.0045 * dp.spd + Math.sin(clockSec * 0.7 + dp.phase) * 0.004) / Math.max(1, width / 600)) * dt;
-          dp.y += (Math.cos(clockSec * 0.55 + dp.phase) * 0.008) * dt;
-          if (dp.x > 1.05) dp.x = -0.05;
-          else if (dp.x < -0.05) dp.x = 1.05;
-          if (dp.y > 0.88) dp.y = 0.20;
-          else if (dp.y < 0.15) dp.y = 0.84;
-          ctx.beginPath();
-          ctx.arc(dp.x * width, dp.y * height, dp.r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-
-      // Snowfall (WMO 71-77, 85-86)
-      if (cur.snow > 0.02) {
-        const snCount = isCompact ? 20 : snowFlakes.length;
-        ctx.fillStyle = `rgba(226, 240, 255, ${(cur.snow * 0.54).toFixed(3)})`;
-        for (let i = 0; i < snCount; i++) {
-          const f = snowFlakes[i];
-          f.y += (36 / Math.max(240, height)) * dt;
-          f.x += ((Math.sin(clockSec * 1.1 + f.sway) * 10 + relAirX * 0.28) / Math.max(300, width)) * dt;
-          if (f.y > 0.96) f.y = -0.03;
-          const px = (((f.x % 1) + 1) % 1) * width;
-          ctx.beginPath();
-          ctx.arc(px, f.y * height, f.r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
+      /* LAYER 9: FOREGROUND TIRE SPRAY / DRY DUST / GRAVEL, NEAR RAIN/SNOW, LEAVES & LOW FOG */
+      particles?.drawForegroundWeatherAndTireFX(
+        width, height, box, NEAR_WHEELS, FAR_FRONT_WHEEL,
+        cur, roadWetness, snowCover, relAirX, gustRainMul, clockSec, dt, quality
+      );
+      landscape?.drawFrontFog(width, height, horizonY, cur, clockSec);
 
       ctx.restore();
       if (!singleStaticFrame && !isPaused()) {
@@ -10209,7 +11378,7 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
     reduceMotion?.addEventListener?.("change", onVis);
     ensureLoop();
 
-    // Silent Zero-UI DevTools Console Inspection & Verification Hook (NEVER creates any DOM/UI!)
+    // Silent Zero-UI DevTools Verification Hook (NEVER creates any visible DOM/UI!)
     const inspectApi = Object.freeze({
       setTestSpeed(kmh) {
         if (kmh === null || kmh === undefined) {
@@ -10229,19 +11398,48 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
           currentSpeedKmh: Number(cur.speedKmh.toFixed(1)),
         };
       },
+      setTestWeather(presetOrObj) {
+        if (presetOrObj === null || presetOrObj === undefined) {
+          consoleTestWeather = null;
+          applyAtmoToTargets(lastAtmoInput || {});
+        } else if (typeof presetOrObj === "string" && INSPECT_WEATHER_PRESETS[presetOrObj]) {
+          consoleTestWeather = { ...INSPECT_WEATHER_PRESETS[presetOrObj] };
+          applyAtmoToTargets(consoleTestWeather);
+        } else if (typeof presetOrObj === "object") {
+          consoleTestWeather = { ...presetOrObj };
+          applyAtmoToTargets(consoleTestWeather);
+        }
+        ensureLoop();
+        return {
+          weatherMode: consoleTestWeather ? "CONSOLE_VERIFY" : "LIVE_OPEN_METEO",
+          activePreset: typeof presetOrObj === "string" ? presetOrObj : consoleTestWeather?.kind || "live",
+        };
+      },
+      setQuality(tier) {
+        const p = qualityCtl.setTier(tier);
+        resize();
+        return { quality: p?.name || "high", diagnostics: qualityCtl.getDiagnostics(isCompact) };
+      },
       getState() {
         return {
           speedSource: consoleTestSpeedKmh === null ? "LIVE_GPS" : "CONSOLE_VERIFY",
+          weatherSource: consoleTestWeather === null ? "LIVE_OPEN_METEO" : "CONSOLE_VERIFY",
+          quality: qualityCtl.getDiagnostics(isCompact),
           liveSpeedKmh: liveSpeedInput,
           currentSpeedKmh: Number(cur.speedKmh.toFixed(2)),
           wheelAngleRad: Number(wheelAngle.toFixed(3)),
           roadOffsetM: Number(roadOffset.toFixed(2)),
+          pitchDeg: Number(pitchDeg.toFixed(3)),
+          suspY: Number(suspY.toFixed(3)),
+          roadWetness: Number(roadWetness.toFixed(3)),
+          snowCover: Number(snowCover.toFixed(3)),
           carScale: CAR_SCALE,
           carBox: lastBox ? { ...lastBox } : null,
           wheels: { near: NEAR_WHEELS, farFront: FAR_FRONT_WHEEL },
-          atmosphereInput: lastAtmoInput ? { ...lastAtmoInput } : null,
+          atmosphereInput: consoleTestWeather || (lastAtmoInput ? { ...lastAtmoInput } : null),
           renderedParams: {
             rain: Number(cur.rain.toFixed(2)),
+            snow: Number(cur.snow.toFixed(2)),
             fog: Number(cur.fog.toFixed(2)),
             clouds: Number(cur.clouds.toFixed(2)),
             storm: Number(cur.storm.toFixed(2)),
@@ -10249,6 +11447,7 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
             windGusts: Number(cur.windGusts.toFixed(1)),
             ambientDim: Number(cur.ambientDim.toFixed(2)),
             sunGlow: Number(cur.sunGlow.toFixed(2)),
+            twilightGlow: Number(cur.twilightGlow.toFixed(2)),
           },
         };
       },
@@ -10275,7 +11474,7 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
     };
   }
 
-  global.OmodaAutomotiveScene = Object.freeze({ mount, computeSafeCarBox, CAR_SCALE });
+  global.OmodaAutomotiveScene = Object.freeze({ mount, computeSafeCarBox, CAR_SCALE, INSPECT_WEATHER_PRESETS });
 })(globalThis);
 
 ;
@@ -10596,9 +11795,18 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
 
     const wx = weatherModel?.data;
     const finite = Number.isFinite;
-    const wxTime = finite(wx?.at)
-      ? new Intl.DateTimeFormat("vi-VN", { hour: "2-digit", minute: "2-digit" }).format(wx.at)
-      : null;
+    let wxTime = null;
+    if (finite(wx?.at)) {
+      try {
+        wxTime = new Intl.DateTimeFormat("vi-VN", {
+          hour: "2-digit",
+          minute: "2-digit",
+          timeZone: wx?.timezone || "Asia/Ho_Chi_Minh",
+        }).format(wx.at);
+      } catch {
+        wxTime = new Intl.DateTimeFormat("vi-VN", { hour: "2-digit", minute: "2-digit" }).format(wx.at);
+      }
+    }
     const isStaleWx = weatherModel?.status === "stale" || weatherModel?.status === "error";
     const wmoText = wx
       ? global.OmodaWeatherEngine?.wmoLabel
@@ -10641,11 +11849,13 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
 
     const gpsSubState = isLiveGps
       ? "GPS thực tế"
-      : isGpsLost
-        ? "Tạm mất GPS · Giữ dữ liệu gần nhất"
-        : isGpsDenied
-          ? "Chưa có quyền định vị"
-          : "Đang chờ cập nhật GPS";
+      : place?.isFallback
+        ? "Vị trí mặc định · Chờ GPS"
+        : isGpsLost
+          ? "Tạm mất GPS · Giữ dữ liệu gần nhất"
+          : isGpsDenied
+            ? "Chưa có quyền định vị"
+            : "Đang chờ cập nhật GPS";
 
     const sourceLabel = wx
       ? "Open-Meteo" + (wxTime ? " · " + wxTime : "") + (isStaleWx ? " · Dữ liệu cũ" : "")
@@ -10792,14 +12002,15 @@ globalThis.OMODA_C5_3D_ART="data:image/webp;base64,UklGRhR2AQBXRUJQVlA4WAoAAAAQA
     );
 
     const telemetry = React.useMemo(() => {
+      const realGpsSpd = (isAccurateGps || isLiveGps) && Number.isFinite(speed) ? speed : null;
       if (vehicleState?.resolveTelemetry) {
-        return vehicleState.resolveTelemetry(isAccurateGps ? speed : null, isLiveGps);
+        return vehicleState.resolveTelemetry(realGpsSpd, isLiveGps);
       }
       return {
-        speed: isAccurateGps ? speed : null,
-        source: isAccurateGps && speed !== null ? "GPS SPEED" : "UNAVAILABLE",
-        mode: isAccurateGps && speed !== null ? (speed > 2 ? "DRIVE MODE" : "STOP MODE") : "STANDBY",
-        reliable: Boolean(isAccurateGps && speed !== null),
+        speed: realGpsSpd,
+        source: realGpsSpd !== null ? "GPS SPEED" : "UNAVAILABLE",
+        mode: realGpsSpd !== null ? (realGpsSpd > 1.2 ? "DRIVE MODE" : "STOP MODE") : "STANDBY",
+        reliable: Boolean(realGpsSpd !== null),
       };
     }, [vehicleSnap, speed, isAccurateGps, isLiveGps]);
 
