@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b0f19">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-/QHZR0/tFV8XYcXfMAZO+hn2GMvcZ1JahG8rNI4Zdbc=&#x27; https://maps.googleapis.com https://maps.gstatic.com https://www.youtube.com https://s.ytimg.com https://www.youtube-nocookie.com; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://fonts.googleapis.com; font-src &#x27;self&#x27; data: https://fonts.gstatic.com; img-src &#x27;self&#x27; data: blob: https://i.ytimg.com https://i1.ytimg.com https://i2.ytimg.com https://i3.ytimg.com https://i4.ytimg.com https://maps.googleapis.com https://maps.gstatic.com https://tile.openstreetmap.org; connect-src &#x27;self&#x27; https:; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://vtvgo.vn; media-src &#x27;self&#x27; data: blob: https:; manifest-src &#x27;self&#x27;; worker-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-00V8/XM4btNLCqy8s+Vfh8lyqYB5uaBwANtJDDsBuUI=&#x27; https://maps.googleapis.com https://maps.gstatic.com https://www.youtube.com https://s.ytimg.com https://www.youtube-nocookie.com; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://fonts.googleapis.com; font-src &#x27;self&#x27; data: https://fonts.gstatic.com; img-src &#x27;self&#x27; data: blob: https://i.ytimg.com https://i1.ytimg.com https://i2.ytimg.com https://i3.ytimg.com https://i4.ytimg.com https://maps.googleapis.com https://maps.gstatic.com https://tile.openstreetmap.org; connect-src &#x27;self&#x27; https:; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://vtvgo.vn; media-src &#x27;self&#x27; data: blob: https:; manifest-src &#x27;self&#x27;; worker-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
 <title>PHAN ĐẠI VƯƠNG • Omoda C5 Luxury</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMxMTE1MWQiLz48cGF0aCBkPSJNMTQgMTUgMzIgNDkgNTAgMTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmNDA1NSIgc3Ryb2tlLXdpZHRoPSI5Ii8+PC9zdmc+">
 <style>/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */
@@ -20538,6 +20538,80 @@ globalThis.OMODA_ARCHON_ATLASES = {"venti":{"atlas":"data:image/webp;base64,UklG
           tgt.frontArmZ = 0.20 * pProg;
           tgt.headZ = 0.06 * pProg;
           tgt.updraftLift = 0.32 * pProg;
+        } else if (state === "COMBAT_PREP" || state === "INTERACT_ORBIT") {
+          // Attentive face-off readiness & graceful orbital observation
+          const dir = ch.facingSign || 1;
+          const poise = Math.sin(clockSec * 2.8 + i) * 0.03;
+          tgt.torsoZ = -dir * 0.055 + poise;
+          tgt.headZ = dir * 0.055;
+          tgt.headY = dir * 0.08;
+          tgt.frontArmZ = 0.16 + poise * 2.2;
+          tgt.frontLegZ = -0.08;
+          tgt.backLegZ = 0.08;
+          tgt.updraftLift = 0.16;
+        } else if (state === "COMBAT_APPROACH" || state === "POSITION_SWAP" || state === "COMBAT_RETREAT") {
+          // Dynamic aerodynamic dash / curved position-exchange lean with trailing hair & cape inertia!
+          const dirX = Math.sign(ch.velocity?.x || ch.facingSign || 1);
+          const lean = -dirX * (state === "COMBAT_APPROACH" ? 0.11 : 0.095);
+          tgt.torsoZ = lean;
+          tgt.torsoX = 0.06;
+          tgt.headZ = -lean * 0.45;
+          tgt.headY = dirX * 0.08;
+          tgt.frontArmZ = state === "COMBAT_APPROACH" ? -0.14 : 0.20 + strideSin * 0.12;
+          tgt.frontLegZ = bodyType === "wolf" ? strideSin * 0.26 : -0.14 + strideSin * 0.10;
+          tgt.backLegZ = bodyType === "wolf" ? -strideSin * 0.26 : 0.16 - strideSin * 0.10;
+          tgt.updraftLift = 0.24;
+        } else if (state === "COMBAT_ATTACK" || state === "COMBAT_COUNTER") {
+          // Crisp anticipation windup -> decisive forward weapon/catalyst strike!
+          const dir = ch.facingSign || 1;
+          const swing = Math.sin(pProg * Math.PI);
+          const windup = pProg < 0.30 ? -1 : 1;
+          tgt.torsoZ = -dir * (windup < 0 ? -0.06 : 0.11 * swing);
+          tgt.headZ = dir * 0.06 * swing;
+          tgt.frontArmZ = windup < 0 ? -0.22 : 0.38 * swing;
+          tgt.frontLegZ = -0.16 * swing;
+          tgt.backLegZ = 0.18 * swing;
+          tgt.updraftLift = 0.30 + swing * 0.14;
+        } else if (state === "COMBAT_DODGE") {
+          // Agile evasive back-tilt & tucked-knee aerial dash dodge!
+          const dir = ch.facingSign || 1;
+          const arc = Math.sin(pProg * Math.PI);
+          tgt.torsoZ = dir * 0.11 * arc;
+          tgt.torsoX = -0.06 * arc;
+          tgt.headZ = -dir * 0.08 * arc;
+          tgt.frontArmZ = -0.18 * arc;
+          tgt.frontLegZ = -0.20 * arc;
+          tgt.backLegZ = 0.14 * arc;
+          tgt.updraftLift = 0.34 * arc;
+        } else if (state === "COMBAT_DEFEND") {
+          // Grounded braced elemental guard stance before counterattack!
+          const dir = ch.facingSign || 1;
+          tgt.torsoZ = dir * 0.06;
+          tgt.headZ = -dir * 0.04;
+          tgt.frontArmZ = 0.28;
+          tgt.frontLegZ = -0.10;
+          tgt.backLegZ = 0.12;
+          tgt.updraftLift = 0.18;
+        } else if (state === "COMBAT_CLASH" || state === "COMBO_SYNC") {
+          // High-energy dual-channeling peak pose harmonized with Elemental Clash VFX!
+          evalShowcasePose(ch, "CLIMAX_PEAK", pProg, clockSec, i, tgt);
+          tgt.frontArmZ = clamp(tgt.frontArmZ + 0.10, -0.34, 0.42);
+          tgt.updraftLift = 0.46;
+        } else if (state === "COMBAT_AERIAL") {
+          // Buoyant elevated sky-duel poise with sweeping wind-whipped cape/hair!
+          const wave = Math.sin(clockSec * 3.2 + i);
+          tgt.torsoZ = wave * 0.055;
+          tgt.headZ = -wave * 0.06;
+          tgt.frontArmZ = 0.24 + wave * 0.10;
+          tgt.frontLegZ = -0.14 + wave * 0.05;
+          tgt.backLegZ = 0.15 - wave * 0.05;
+          tgt.updraftLift = 0.40;
+        } else if (state === "COMBAT_RETURN") {
+          const rem = 1 - pProg;
+          tgt.torsoZ = breathSin * 0.02 * rem;
+          tgt.frontArmZ = 0.12 * rem;
+          tgt.headZ = 0.03 * rem;
+          tgt.updraftLift = 0.12 * rem;
         } else if (
           state === "SKILL_PREPARE" ||
           state === "SKILL_POSE_OPEN" ||
@@ -20664,8 +20738,12 @@ globalThis.OMODA_ARCHON_ATLASES = {"venti":{"atlas":"data:image/webp;base64,UklG
           state === "SKILL_GATHER" ||
           state === "SKILL_ACTIVATE" ||
           state === "SKILL_SHOWCASE" ||
-          state === "SKILL_FINALE_POSE"
-            ? pwr.weaponGlint * clamp(ch.skillIntensity || 0, 0.2, 1.0)
+          state === "SKILL_FINALE_POSE" ||
+          state === "COMBAT_ATTACK" ||
+          state === "COMBAT_COUNTER" ||
+          state === "COMBAT_CLASH" ||
+          state === "COMBO_SYNC"
+            ? pwr.weaponGlint * clamp(ch.skillIntensity || 0, 0.3, 1.0)
             : 0.0;
       }
     }
@@ -20761,6 +20839,31 @@ globalThis.OMODA_ARCHON_ATLASES = {"venti":{"atlas":"data:image/webp;base64,UklG
     "TRANSITION_IDLE",
   ]);
 
+  const DEPTH_CROSS_STATES = new Set([
+    "POSITION_SWAP",
+    "COMBAT_RETREAT",
+    "COMBAT_RETURN",
+    "INTERACT_ORBIT",
+    "COMBAT_APPROACH",
+    "COMBAT_AERIAL",
+  ]);
+
+  const DIRECTOR_ACTIVE_STATES = new Set([
+    "COMBAT_PREP",
+    "COMBAT_APPROACH",
+    "COMBAT_ATTACK",
+    "COMBAT_DODGE",
+    "COMBAT_DEFEND",
+    "COMBAT_COUNTER",
+    "COMBAT_CLASH",
+    "COMBAT_AERIAL",
+    "COMBAT_RETREAT",
+    "COMBAT_RETURN",
+    "INTERACT_ORBIT",
+    "COMBO_SYNC",
+    "POSITION_SWAP",
+  ]);
+
   const MAX_AUTO_YAW = 0.42; // ±24° safe volumetric 2.5D relief framing
   const MAX_DRAG_YAW = 0.58; // ±33° interactive parallax inspection tilt
 
@@ -20824,6 +20927,7 @@ globalThis.OMODA_ARCHON_ATLASES = {"venti":{"atlas":"data:image/webp;base64,UklG
           pos: new this.THREE.Vector3(),
           vel: new this.THREE.Vector3(),
           showcaseAnchor: new this.THREE.Vector3(),
+          directorOverride: null,
         };
       });
 
@@ -20835,6 +20939,40 @@ globalThis.OMODA_ARCHON_ATLASES = {"venti":{"atlas":"data:image/webp;base64,UklG
 
     setSlotRotateCallback(fn) {
       this._onSlotRotateReady = typeof fn === "function" ? fn : null;
+    }
+
+    /**
+     * Updates a slot's dynamic formation target smoothly without snapping, enabling
+     * all 7 Dynamic Formations and persistent swapped slot orders!
+     */
+    setAgentFormationHome(slotIndex, homeX, homeY, homeZ, immediate = false) {
+      const ag = this.agents[slotIndex];
+      if (!ag) return;
+      const boundX = this.radii.rx * 0.94;
+      ag.homeX = clamp(homeX, -boundX, boundX);
+      ag.homeY = clamp(homeY, 0.03, 0.42);
+      ag.homeZ = clamp(homeZ, -this.radii.rz * 0.85, this.radii.rz * 0.85);
+      if (immediate && ag.state === "ENTRANCE") {
+        ag.pos.x = ag.homeX;
+        ag.p0.x = ag.homeX;
+        ag.p3.set(ag.homeX, ag.homeY, ag.homeZ);
+        ag.ch.root.position.set(ag.pos.x, 0, ag.pos.z);
+      }
+    }
+
+    setDirectorOverride(slotIndex, cmd) {
+      const ag = this.agents[slotIndex];
+      if (!ag || !cmd) return;
+      ag.directorOverride = cmd;
+    }
+
+    clearDirectorOverride(slotIndex) {
+      const ag = this.agents[slotIndex];
+      if (!ag) return;
+      ag.directorOverride = null;
+      if (ag.state !== "ENTRANCE" && ag.state !== "EXIT" && ag.state !== "ROTATE_EXIT") {
+        this._enterIdle(ag);
+      }
     }
 
     _snapAgentsToInitialHomes() {
@@ -20852,13 +20990,16 @@ globalThis.OMODA_ARCHON_ATLASES = {"venti":{"atlas":"data:image/webp;base64,UklG
     }
 
     rebuildCurve(radii) {
+      const prevRx = this.radii?.rx || 32.0;
       const rx = Math.max(5.8, radii?.rx || 32.0);
       const rz = clamp(radii?.rz || 1.05, 0.72, 1.32);
       this.radii = { rx, rz };
 
       const usableHalfW = rx * 0.94;
       const sectorW = (usableHalfW * 2) / Math.max(1, this.count);
-      this.minSafeGap = Math.min(5.2, Math.max(1.05, sectorW * 0.68));
+      this.minSafeGap = Math.min(4.8, Math.max(1.05, sectorW * 0.56));
+      const scaleRatio = rx / Math.max(1, prevRx);
+      const widthChanged = Math.abs(scaleRatio - 1) > 0.04;
 
       for (let i = 0; i < this.agents.length; i++) {
         const ag = this.agents[i];
@@ -20870,8 +21011,18 @@ globalThis.OMODA_ARCHON_ATLASES = {"venti":{"atlas":"data:image/webp;base64,UklG
         ag.homeZ = clamp(zPattern[i % zPattern.length] * rz, -rz * 0.75, rz * 0.75);
         ag.sectorHalfW = Math.max(0.42, sectorW * 0.34 * mp.movement.ampX);
 
-        if (Math.abs(ag.pos.x - ag.homeX) > sectorW * 0.65 || ag.state === "ENTRANCE") {
-          ag.pos.x = clamp(ag.homeX + (ag.pos.x - ag.homeX) * 0.15, ag.homeX - ag.sectorHalfW, ag.homeX + ag.sectorHalfW);
+        if (widthChanged) {
+          ag.pos.x = clamp(ag.pos.x * scaleRatio, -usableHalfW, usableHalfW);
+          ag.p0.x = clamp(ag.p0.x * scaleRatio, -usableHalfW, usableHalfW);
+          ag.p1.x = clamp(ag.p1.x * scaleRatio, -usableHalfW, usableHalfW);
+          ag.p2.x = clamp(ag.p2.x * scaleRatio, -usableHalfW, usableHalfW);
+          ag.p3.x = clamp(ag.p3.x * scaleRatio, -usableHalfW, usableHalfW);
+          ag.showcaseAnchor.x = clamp(ag.showcaseAnchor.x * scaleRatio, -usableHalfW, usableHalfW);
+          ag.ch.root.position.set(ag.pos.x, 0, ag.pos.z);
+        }
+
+        if (ag.state === "ENTRANCE") {
+          ag.pos.x = ag.homeX;
           ag.pos.z = clamp(ag.pos.z, -rz, rz);
           ag.p0.copy(ag.pos);
           ag.p1.copy(ag.pos);
@@ -20934,7 +21085,7 @@ globalThis.OMODA_ARCHON_ATLASES = {"venti":{"atlas":"data:image/webp;base64,UklG
      */
     triggerSlotRotation(slotIndex, forcedNextId = null) {
       const ag = this.agents[slotIndex];
-      if (!ag || ag.ch.isPrioritySpotlight) return false;
+      if (!ag || ag.ch.isPrioritySpotlight || ag.directorOverride) return false;
       if (ag.state === "ROTATE_EXIT" || ag.state === "EXIT" || ag.state === "ENTRANCE") return false;
       if (SKILL_STATES.has(ag.state)) return false;
       ag.pendingNextId = forcedNextId || null;
@@ -20956,10 +21107,10 @@ globalThis.OMODA_ARCHON_ATLASES = {"venti":{"atlas":"data:image/webp;base64,UklG
       if (existing) {
         return this.triggerSkill(charId, true);
       }
-      // Pick longest-tenured non-spotlight slot that is not currently exiting
+      // Pick longest-tenured non-spotlight slot that is not currently exiting or in combat
       let best = null;
       for (const ag of this.agents) {
-        if (ag.ch.isPrioritySpotlight) continue;
+        if (ag.ch.isPrioritySpotlight || ag.directorOverride) continue;
         if (ag.state === "ROTATE_EXIT" || ag.state === "EXIT") continue;
         if (!best || ag.tenureSec > best.tenureSec) best = ag;
       }
@@ -20987,10 +21138,10 @@ globalThis.OMODA_ARCHON_ATLASES = {"venti":{"atlas":"data:image/webp;base64,UklG
         }
       }
 
-      // Select longest-tenured eligible slot (NEVER Slot 7 / priority spotlight Columbina!)
+      // Select longest-tenured eligible slot (NEVER Slot 7 / priority spotlight Columbina or active combatants!)
       let candidate = null;
       for (const ag of this.agents) {
-        if (ag.ch.isPrioritySpotlight) continue;
+        if (ag.ch.isPrioritySpotlight || ag.directorOverride) continue;
         if (ag.state !== "IDLE" && ag.state !== "FLOAT_GLIDE") continue;
         if (ag.isUserDragging) continue;
         if (!candidate || ag.tenureSec > candidate.tenureSec) {
@@ -21015,10 +21166,10 @@ globalThis.OMODA_ARCHON_ATLASES = {"venti":{"atlas":"data:image/webp;base64,UklG
 
       const sideBias = ag.pos.x > ag.homeX ? -1 : 1;
       const targetX = ag.homeX + sideBias * (0.35 + rng() * 0.65) * ag.sectorHalfW;
-      const targetY = clamp(fl.baseY + (rng() * 2 - 1) * mv.ampY, 0.03, 0.40);
-      const depthBias = ag.pos.z > 0 ? -1 : 1;
+      const targetY = clamp(ag.homeY + (rng() * 2 - 1) * mv.ampY, 0.03, 0.40);
+      const depthBias = ag.pos.z > ag.homeZ ? -1 : 1;
       const targetZ = clamp(
-        ag.homeZ * 0.35 + depthBias * (0.30 + rng() * 0.65) * this.radii.rz * mv.ampZ,
+        ag.homeZ * 0.55 + depthBias * (0.25 + rng() * 0.55) * this.radii.rz * mv.ampZ,
         -this.radii.rz * 0.90,
         this.radii.rz * 0.90
       );
@@ -21027,15 +21178,15 @@ globalThis.OMODA_ARCHON_ATLASES = {"venti":{"atlas":"data:image/webp;base64,UklG
       const dx = targetX - ag.p0.x;
       const dz = targetZ - ag.p0.z;
       const arcLift = (fl.isAirborne ? 0.08 : 0.03) * (0.6 + rng() * 0.8);
-      const midZSwing = (rng() * 2 - 1) * this.radii.rz * 0.30;
+      const midZSwing = (rng() * 2 - 1) * this.radii.rz * 0.28;
 
       ag.p1.set(
-        clamp(ag.p0.x + dx * 0.32 + ag.vel.x * 0.16, ag.homeX - ag.sectorHalfW, ag.homeX + ag.sectorHalfW),
+        clamp(ag.p0.x + dx * 0.32 + ag.vel.x * 0.16, -this.radii.rx * 0.92, this.radii.rx * 0.92),
         clamp(lerp(ag.p0.y, targetY, 0.35) + arcLift, 0.03, 0.42),
         clamp(ag.p0.z + dz * 0.35 + midZSwing, -this.radii.rz, this.radii.rz)
       );
       ag.p2.set(
-        clamp(ag.p0.x + dx * 0.72, ag.homeX - ag.sectorHalfW, ag.homeX + ag.sectorHalfW),
+        clamp(ag.p0.x + dx * 0.72, -this.radii.rx * 0.92, this.radii.rx * 0.92),
         clamp(lerp(ag.p0.y, targetY, 0.72) + arcLift * 0.55, 0.03, 0.42),
         clamp(ag.p0.z + dz * 0.75 - midZSwing * 0.4, -this.radii.rz, this.radii.rz)
       );
@@ -21069,13 +21220,14 @@ globalThis.OMODA_ARCHON_ATLASES = {"venti":{"atlas":"data:image/webp;base64,UklG
     triggerSkill(charId, force = false) {
       const ag = this.agents.find((a) => a.ch.id === charId);
       if (!ag) return false;
+      if (ag.directorOverride) return false;
       if (ag.state === "ENTRANCE" || ag.state === "EXIT" || ag.state === "ROTATE_EXIT") return false;
       if (SKILL_STATES.has(ag.state)) return false;
 
       if (!force) {
         for (const other of this.agents) {
           if (other === ag) continue;
-          if (SKILL_STATES.has(other.state) && Math.abs(other.idx - ag.idx) <= 1) {
+          if (SKILL_STATES.has(other.state) && Math.abs(other.pos.x - ag.pos.x) < this.minSafeGap * 2.2) {
             return false;
           }
         }
@@ -21087,8 +21239,8 @@ globalThis.OMODA_ARCHON_ATLASES = {"venti":{"atlas":"data:image/webp;base64,UklG
       ag.stateDuration = sk.prepDur;
 
       ag.showcaseAnchor.set(
-        clamp(lerp(ag.pos.x, ag.homeX, 0.45), ag.homeX - ag.sectorHalfW * 0.65, ag.homeX + ag.sectorHalfW * 0.65),
-        clamp(ag.ch.spec.motionProfile.floating.baseY + sk.liftY, 0.12, 0.42),
+        clamp(lerp(ag.pos.x, ag.homeX, 0.45), -this.radii.rx * 0.90, this.radii.rx * 0.90),
+        clamp(ag.homeY + sk.liftY, 0.12, 0.42),
         clamp(Math.max(ag.pos.z, 0.24 * this.radii.rz), -this.radii.rz * 0.3, this.radii.rz * 0.80)
       );
       ag.ch.skillPhase = "PREPARE";
@@ -21100,6 +21252,7 @@ globalThis.OMODA_ARCHON_ATLASES = {"venti":{"atlas":"data:image/webp;base64,UklG
     triggerExit(charId) {
       const ag = this.agents.find((a) => a.ch.id === charId);
       if (!ag) return false;
+      ag.directorOverride = null;
       ag.state = "EXIT";
       ag.stateElapsed = 0;
       ag.stateDuration = 0.85;
@@ -21110,9 +21263,16 @@ globalThis.OMODA_ARCHON_ATLASES = {"venti":{"atlas":"data:image/webp;base64,UklG
       this._globalSkillCooldown -= dt;
       if (this._globalSkillCooldown > 0) return;
 
+      // Pause autonomous solo skills while a multi-character combat/combo duel is running (prevents clutter!)
+      let directorActive = 0;
       const activeIndices = [];
       for (const ag of this.agents) {
+        if (ag.directorOverride) directorActive++;
         if (SKILL_STATES.has(ag.state)) activeIndices.push(ag.idx);
+      }
+      if (directorActive > 0) {
+        this._globalSkillCooldown = 1.6;
+        return;
       }
       const maxConcurrent = this.radii.rx >= 20 ? 2 : 1;
       if (activeIndices.length >= maxConcurrent) return;
@@ -21137,12 +21297,12 @@ globalThis.OMODA_ARCHON_ATLASES = {"venti":{"atlas":"data:image/webp;base64,UklG
         }
 
         const ag = this.agents[candidateIdx];
-        if (!ag || ag.skillCooldown > 0) continue;
+        if (!ag || ag.skillCooldown > 0 || ag.directorOverride) continue;
         if (ag.state !== "IDLE" && ag.state !== "FLOAT_GLIDE") continue;
 
         let tooClose = false;
         for (const ai of activeIndices) {
-          if (Math.abs(ai - candidateIdx) <= 2) {
+          if (Math.abs(this.agents[ai].pos.x - ag.pos.x) < this.minSafeGap * 2.2) {
             tooClose = true;
             break;
           }
@@ -21150,7 +21310,7 @@ globalThis.OMODA_ARCHON_ATLASES = {"venti":{"atlas":"data:image/webp;base64,UklG
         if (tooClose) continue;
 
         if (this.triggerSkill(ag.ch.id, false)) {
-          this._globalSkillCooldown = maxConcurrent === 2 ? 2.6 + this._globalRng() * 1.6 : 4.2 + this._globalRng() * 1.8;
+          this._globalSkillCooldown = maxConcurrent === 2 ? 2.8 + this._globalRng() * 1.6 : 4.2 + this._globalRng() * 1.8;
           return;
         }
       }
@@ -21174,7 +21334,7 @@ globalThis.OMODA_ARCHON_ATLASES = {"venti":{"atlas":"data:image/webp;base64,UklG
         ag.skillCooldown = Math.max(0, ag.skillCooldown - effDt);
         ag.tenureSec += effDt;
         ag.stateElapsed += effDt;
-        const pNorm = clamp(ag.stateElapsed / Math.max(0.05, ag.stateDuration), 0, 1);
+        let pNorm = clamp(ag.stateElapsed / Math.max(0.05, ag.stateDuration), 0, 1);
 
         // Smooth interactive parallax tilt damping (clamped ±MAX_DRAG_YAW)
         if (!ag.isUserDragging) {
@@ -21198,7 +21358,24 @@ globalThis.OMODA_ARCHON_ATLASES = {"venti":{"atlas":"data:image/webp;base64,UklG
         let targetBank = 0;
         let targetPitch = 0;
 
-        if (ag.state === "ENTRANCE") {
+        if (ag.directorOverride && ag.state !== "ENTRANCE" && ag.state !== "EXIT" && ag.state !== "ROTATE_EXIT") {
+          // Smooth InteractionCombatDirector guidance (zero abrupt snaps or teleportation!)
+          const cmd = ag.directorOverride;
+          const blendPos = 1 - Math.exp(-effDt / 0.09);
+          ch.entranceAlpha = 1;
+          ag.state = cmd.state || "COMBAT_PREP";
+          ag.pos.x = lerp(ag.pos.x, cmd.x, blendPos);
+          ag.pos.y = lerp(ag.pos.y, cmd.y, blendPos);
+          ag.pos.z = lerp(ag.pos.z, cmd.z, blendPos);
+          targetYaw = Number.isFinite(cmd.yaw) ? cmd.yaw : targetYaw;
+          targetBank = Number.isFinite(cmd.bank) ? cmd.bank : 0;
+          targetPitch = Number.isFinite(cmd.pitch) ? cmd.pitch : 0;
+          ch.skillPhase = cmd.skillPhase || "NONE";
+          ch.skillSubStage = cmd.skillSubStage || "NONE";
+          ch.skillPhaseProgress = clamp(cmd.skillProgress || 0, 0, 1);
+          ch.skillIntensity = clamp(cmd.skillIntensity || 0, 0, 1.2);
+          pNorm = clamp(cmd.skillProgress || 0, 0, 1);
+        } else if (ag.state === "ENTRANCE") {
           if (ag.stateElapsed < ag.entranceDelay) {
             ch.entranceAlpha = 0;
             ch.skillPhase = "NONE";
@@ -21211,7 +21388,7 @@ globalThis.OMODA_ARCHON_ATLASES = {"venti":{"atlas":"data:image/webp;base64,UklG
             ag.pos.x = ag.homeX;
             ag.pos.y = lerp(ag.homeY + mp.entrance.fromY * 0.42, ag.homeY, ease);
             ag.pos.z = lerp(clamp(ag.homeZ + mp.entrance.fromZ * 0.40, -this.radii.rz, this.radii.rz), ag.homeZ, ease);
-            targetYaw = i < Math.floor(this.count / 2) ? 0.16 : -0.16;
+            targetYaw = ag.homeX < 0 ? 0.16 : -0.16;
             if (eNorm >= 1) {
               ch.entranceAlpha = 1;
               if (i % 2 === 0) this._planNextBezierGlide(ag);
@@ -21256,16 +21433,16 @@ globalThis.OMODA_ARCHON_ATLASES = {"venti":{"atlas":"data:image/webp;base64,UklG
           ch.entranceAlpha = 1;
           const fl = mp.floating;
           const hoverY =
-            fl.baseY +
+            ag.homeY +
             Math.sin(clockSec * fl.waveFreq + i * 1.7) * fl.waveAmp +
             Math.cos(clockSec * fl.waveFreq * 0.58 + i * 2.9) * fl.secondaryAmp;
-          const gentleX = ag.pos.x + Math.sin(clockSec * 0.58 + i * 2.1) * 0.03 * effDt;
-          const gentleZ = ag.pos.z + Math.cos(clockSec * 0.48 + i * 1.4) * 0.025 * effDt;
-          ag.pos.x = clamp(gentleX, ag.homeX - ag.sectorHalfW, ag.homeX + ag.sectorHalfW);
+          const targetIdleX = ag.homeX + Math.sin(clockSec * 0.58 + i * 2.1) * Math.min(0.24, ag.sectorHalfW * 0.35);
+          const targetIdleZ = clamp(ag.homeZ + Math.cos(clockSec * 0.48 + i * 1.4) * 0.12, -this.radii.rz * 0.88, this.radii.rz * 0.88);
+          ag.pos.x = lerp(ag.pos.x, targetIdleX, 1 - Math.exp(-effDt / 0.65));
           ag.pos.y = lerp(ag.pos.y, hoverY, 1 - Math.exp(-effDt / 0.35));
-          ag.pos.z = clamp(gentleZ, -this.radii.rz * 0.90, this.radii.rz * 0.90);
+          ag.pos.z = lerp(ag.pos.z, targetIdleZ, 1 - Math.exp(-effDt / 0.55));
 
-          const baseYaw = i < Math.floor(this.count / 2) ? 0.14 : -0.14;
+          const baseYaw = ag.homeX < 0 ? 0.14 : -0.14;
           targetYaw = baseYaw + Math.sin(clockSec * 0.55 + i * 1.9) * 0.10;
           ch.skillPhase = "NONE";
           ch.skillSubStage = "NONE";
@@ -21477,17 +21654,60 @@ globalThis.OMODA_ARCHON_ATLASES = {"venti":{"atlas":"data:image/webp;base64,UklG
         ch.stateProgress = pNorm;
       }
 
-      // Hard pairwise spatial separation barrier (guarantees ZERO character overlap!)
+      // True Order-Independent 3D Pairwise Collision-Avoidance Barrier
+      // Supports smooth left/right position exchange & foreground/background 3D lane crossings
+      // while guaranteeing ZERO visual overlap/clipping across all unordered pairs (i < j)!
       const boundX = this.radii.rx * 0.94;
+      const boundZ = this.radii.rz * 0.94;
+      const combatPlaneGap = Math.min(this.minSafeGap * 0.88, Math.max(1.05, this.radii.rx * 0.075));
+      const ambientPlaneGap = this.minSafeGap * 0.92;
+      const minCyl3DGap = Math.min(1.02, Math.max(0.88, this.minSafeGap * 0.82));
+
       for (let pass = 0; pass < 2; pass++) {
-        for (let i = 0; i < this.agents.length - 1; i++) {
-          const left = this.agents[i];
-          const right = this.agents[i + 1];
-          const gap = right.pos.x - left.pos.x;
-          if (gap < this.minSafeGap) {
-            const push = (this.minSafeGap - gap) * 0.52;
-            left.pos.x = clamp(left.pos.x - push, -boundX, boundX);
-            right.pos.x = clamp(right.pos.x + push, -boundX, boundX);
+        for (let i = 0; i < this.agents.length; i++) {
+          const a = this.agents[i];
+          for (let j = i + 1; j < this.agents.length; j++) {
+            const b = this.agents[j];
+            const dx = b.pos.x - a.pos.x;
+            const dz = b.pos.z - a.pos.z;
+            const absDx = Math.abs(dx);
+            const absDz = Math.abs(dz);
+            const eitherDirected = Boolean(
+              a.directorOverride ||
+                b.directorOverride ||
+                DEPTH_CROSS_STATES.has(a.state) ||
+                DEPTH_CROSS_STATES.has(b.state)
+            );
+
+            if (eitherDirected && absDz >= 0.30) {
+              // Separated 3D foreground/background crossing lanes: preserve smooth X crossing,
+              // enforce 3D cylindrical clearance along Z so silhouettes never clip!
+              const cylDist = Math.hypot(dx, dz * 1.65);
+              if (cylDist < minCyl3DGap) {
+                const dirZ = dz === 0 ? (i < j ? 1 : -1) : Math.sign(dz);
+                const pushZ = (minCyl3DGap - cylDist) * 0.34;
+                a.pos.z = clamp(a.pos.z - dirZ * pushZ, -boundZ, boundZ);
+                b.pos.z = clamp(b.pos.z + dirZ * pushZ, -boundZ, boundZ);
+              }
+            } else {
+              const targetGap = eitherDirected ? combatPlaneGap : ambientPlaneGap;
+              if (absDx < targetGap) {
+                if (eitherDirected && absDx < targetGap * 0.85) {
+                  // Gently open foreground/background 3D lane when a crossing god glides past a neighbor
+                  const dirZ = dz === 0 ? (a.directorOverride && !b.directorOverride ? -1 : 1) : Math.sign(dz);
+                  const laneShift = Math.min(0.24, (targetGap - absDx) * 0.22);
+                  a.pos.z = clamp(a.pos.z - dirZ * laneShift, -boundZ, boundZ);
+                  b.pos.z = clamp(b.pos.z + dirZ * laneShift, -boundZ, boundZ);
+                }
+                const newAbsDz = Math.abs(b.pos.z - a.pos.z);
+                if (!eitherDirected || newAbsDz < 0.32) {
+                  const dirX = dx === 0 ? (i < j ? 1 : -1) : Math.sign(dx);
+                  const push = (targetGap - absDx) * 0.52;
+                  a.pos.x = clamp(a.pos.x - dirX * push, -boundX, boundX);
+                  b.pos.x = clamp(b.pos.x + dirX * push, -boundX, boundX);
+                }
+              }
+            }
           }
         }
       }
@@ -21538,16 +21758,23 @@ globalThis.OMODA_ARCHON_ATLASES = {"venti":{"atlas":"data:image/webp;base64,UklG
     }
 
     getDiagnostics() {
-      let minPairWorldGap = Infinity;
+      let minPair3DGap = Infinity;
       let minPairNormGap = 1;
-      for (let i = 0; i < this.agents.length - 1; i++) {
-        const dx = this.agents[i + 1].pos.x - this.agents[i].pos.x;
-        if (dx < minPairWorldGap) minPairWorldGap = dx;
-        const dn = Math.abs(this.arcU[i + 1] - this.arcU[i]);
-        if (dn < minPairNormGap) minPairNormGap = dn;
+      for (let i = 0; i < this.agents.length; i++) {
+        const a = this.agents[i];
+        for (let j = i + 1; j < this.agents.length; j++) {
+          const b = this.agents[j];
+          const dx = b.pos.x - a.pos.x;
+          const dy = b.pos.y - a.pos.y;
+          const dz = b.pos.z - a.pos.z;
+          const gap3D = Math.hypot(dx, dz * 1.65, dy * 1.15);
+          if (gap3D < minPair3DGap) minPair3DGap = gap3D;
+          const dn = Math.hypot(this.arcU[j] - this.arcU[i], Math.abs(dz) * 0.04);
+          if (dn < minPairNormGap) minPairNormGap = dn;
+        }
       }
       const activeSkills = this.characters
-        .filter((c) => SKILL_STATES.has(c.state))
+        .filter((c) => SKILL_STATES.has(c.state) || DIRECTOR_ACTIVE_STATES.has(c.state))
         .map((c) => ({
           id: c.id,
           state: c.state,
@@ -21556,15 +21783,17 @@ globalThis.OMODA_ARCHON_ATLASES = {"venti":{"atlas":"data:image/webp;base64,UklG
           intensity: Number((c.skillIntensity || 0).toFixed(2)),
         }));
 
+      const safe3DThreshold = Math.min(0.95, Math.max(0.80, this.minSafeGap * 0.78));
+
       return {
         count: this.count,
-        mode: "multi-axis-bezier-8stage-rotating-divine-showcase-v34",
+        mode: "multi-axis-bezier-12state-combat-exchange-v35",
         autoSpinningEnabled: false,
         safeVolumetricYawClampDeg: Math.round((MAX_AUTO_YAW * 180) / Math.PI),
-        minPairGap: Number(minPairWorldGap.toFixed(3)),
+        minPairGap: Number(minPair3DGap.toFixed(3)),
         minPairNormGap: Number(minPairNormGap.toFixed(4)),
-        safeThreshold: Number(this.minSafeGap.toFixed(3)),
-        collisionFree: minPairWorldGap >= this.minSafeGap - 0.02,
+        safeThreshold: Number(safe3DThreshold.toFixed(3)),
+        collisionFree: minPair3DGap >= safe3DThreshold - 0.02,
         activeSkills,
         states: this.characters.map((c) => ({
           slot: c.slotIndex,
@@ -21583,7 +21812,7 @@ globalThis.OMODA_ARCHON_ATLASES = {"venti":{"atlas":"data:image/webp;base64,UklG
     }
   }
 
-  global.OmodaArchonsChase = Object.freeze({ ChaseController, SKILL_STATES });
+  global.OmodaArchonsChase = Object.freeze({ ChaseController, SKILL_STATES, DIRECTOR_ACTIVE_STATES });
 })(globalThis);
 
 ;
@@ -24004,6 +24233,2363 @@ globalThis.OMODA_ARCHON_ATLASES = {"venti":{"atlas":"data:image/webp;base64,UklG
 })(globalThis);
 
 ;
+/* === MODULE: cockpit/archons/elemental-clash-vfx.js === */
+/* ==========================================================================
+   OMODA C5 LUXURY — GENSHIN IMPACT: DIVINE INTERACTION & COMBAT (v35)
+   ElementalClashVFXManager — Object-Pooled 3D Elemental Clash & Reaction VFX
+   - STRICT SCOPE LOCK: Operates exclusively inside Selected Region WebGL stage.
+   - Honest Canon Classification (PHẦN V):
+       * Official Genshin Impact Elemental Reactions ("canonical-genshin-reaction"):
+           Vaporize (Pyro+Hydro), Melt (Pyro+Cryo), Electro-Charged (Electro+Hydro),
+           Overloaded (Electro+Pyro), Superconduct (Electro+Cryo), Swirl (Anemo+PEHC),
+           Bloom (Dendro+Hydro), Quicken (Dendro+Electro), Burning (Dendro+Pyro),
+           Crystallize (Geo+PEHC), Frozen (Hydro+Cryo).
+       * Illustrative Magical Convergence ("illustrative-divine-resonance"):
+           Lunar Resonance (Moonlight + any), Divine Resonance (same/non-reactive pair).
+   - 6-Stage Progression: CHARGE -> LAUNCH -> IMPACT -> REACTION_BLOOM -> DISSIPATE -> IDLE.
+   - Strictly Face-Safe: All impact halos & beams focus cleanly at the open-air
+     midpoint between combatants (`renderOrder 138..148` behind faces; sharp
+     midpoint sparks strictly away from character heads).
+   - 100% Pre-Allocated / Object-Pooled (ZERO per-frame GPU/JS allocations!).
+   ========================================================================== */
+(function (global) {
+  "use strict";
+
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+
+  const PEHC = new Set(["pyro", "hydro", "electro", "cryo"]);
+
+  function resolveElementalReaction(charA, charB) {
+    const elA = (charA?.spec?.element || "none").toLowerCase();
+    const elB = (charB?.spec?.element || "none").toLowerCase();
+    const colA = charA?.spec?.colorHex ?? 0x7dd3fc;
+    const colB = charB?.spec?.colorHex ?? 0xc4b5fd;
+    const pair = new Set([elA, elB]);
+
+    // 1. Official Genshin Impact Elemental Reactions (zero misassigned elements!)
+    if (pair.has("pyro") && pair.has("hydro")) {
+      return {
+        id: "vaporize",
+        label: "Vaporize · Bốc Hơi",
+        classification: "canonical-genshin-reaction",
+        primaryHex: 0xff7b29,
+        secondaryHex: 0x38bdf8,
+        tertiaryHex: 0xeef9ff,
+        texKind: "steam",
+        lightningArcs: false,
+        crystalShards: false,
+        swirlVortex: false,
+        bloomCores: false,
+        steamPlume: true,
+      };
+    }
+    if (pair.has("pyro") && pair.has("cryo")) {
+      return {
+        id: "melt",
+        label: "Melt · Tan Chảy",
+        classification: "canonical-genshin-reaction",
+        primaryHex: 0xff6a24,
+        secondaryHex: 0x7ee8ff,
+        tertiaryHex: 0xfff3c4,
+        texKind: "steam",
+        lightningArcs: false,
+        crystalShards: true,
+        swirlVortex: false,
+        bloomCores: false,
+        steamPlume: true,
+      };
+    }
+    if (pair.has("electro") && pair.has("hydro")) {
+      return {
+        id: "electro_charged",
+        label: "Electro-Charged · Điện Cảm",
+        classification: "canonical-genshin-reaction",
+        primaryHex: 0xb05cff,
+        secondaryHex: 0x38bdf8,
+        tertiaryHex: 0xe0f7ff,
+        texKind: "spark",
+        lightningArcs: true,
+        crystalShards: false,
+        swirlVortex: false,
+        bloomCores: false,
+        steamPlume: false,
+      };
+    }
+    if (pair.has("electro") && pair.has("pyro")) {
+      return {
+        id: "overloaded",
+        label: "Overloaded · Quá Tải",
+        classification: "canonical-genshin-reaction",
+        primaryHex: 0xff4560,
+        secondaryHex: 0xc05cff,
+        tertiaryHex: 0xffe066,
+        texKind: "spark",
+        lightningArcs: true,
+        crystalShards: false,
+        swirlVortex: false,
+        bloomCores: false,
+        steamPlume: false,
+      };
+    }
+    if (pair.has("electro") && pair.has("cryo")) {
+      return {
+        id: "superconduct",
+        label: "Superconduct · Siêu Dẫn",
+        classification: "canonical-genshin-reaction",
+        primaryHex: 0x9b7aff,
+        secondaryHex: 0x9eeeff,
+        tertiaryHex: 0xf4f9ff,
+        texKind: "crystal",
+        lightningArcs: true,
+        crystalShards: true,
+        swirlVortex: false,
+        bloomCores: false,
+        steamPlume: false,
+      };
+    }
+    if (pair.has("anemo") && (PEHC.has(elA) || PEHC.has(elB))) {
+      const infusedCol = elA === "anemo" ? colB : colA;
+      return {
+        id: "swirl",
+        label: "Swirl · Khuếch Tán",
+        classification: "canonical-genshin-reaction",
+        primaryHex: 0x34f5c5,
+        secondaryHex: infusedCol,
+        tertiaryHex: 0xd9fff4,
+        texKind: "petal",
+        lightningArcs: false,
+        crystalShards: false,
+        swirlVortex: true,
+        bloomCores: false,
+        steamPlume: false,
+      };
+    }
+    if (pair.has("dendro") && pair.has("hydro")) {
+      return {
+        id: "bloom",
+        label: "Bloom · Sum Suê",
+        classification: "canonical-genshin-reaction",
+        primaryHex: 0x6ee755,
+        secondaryHex: 0x38bdf8,
+        tertiaryHex: 0xe6ff99,
+        texKind: "petal",
+        lightningArcs: false,
+        crystalShards: false,
+        swirlVortex: false,
+        bloomCores: true,
+        steamPlume: false,
+      };
+    }
+    if (pair.has("dendro") && pair.has("electro")) {
+      return {
+        id: "quicken",
+        label: "Quicken · Sinh Trưởng",
+        classification: "canonical-genshin-reaction",
+        primaryHex: 0x86ff5c,
+        secondaryHex: 0xb05cff,
+        tertiaryHex: 0xeaffb8,
+        texKind: "spark",
+        lightningArcs: true,
+        crystalShards: false,
+        swirlVortex: false,
+        bloomCores: true,
+        steamPlume: false,
+      };
+    }
+    if (pair.has("dendro") && pair.has("pyro")) {
+      return {
+        id: "burning",
+        label: "Burning · Thiêu Đốt",
+        classification: "canonical-genshin-reaction",
+        primaryHex: 0xff5a26,
+        secondaryHex: 0x76e84e,
+        tertiaryHex: 0xffe066,
+        texKind: "spark",
+        lightningArcs: false,
+        crystalShards: false,
+        swirlVortex: true,
+        bloomCores: false,
+        steamPlume: true,
+      };
+    }
+    if (pair.has("geo") && (PEHC.has(elA) || PEHC.has(elB))) {
+      const crystalCol = elA === "geo" ? colB : colA;
+      return {
+        id: "crystallize",
+        label: "Crystallize · Kết Tinh",
+        classification: "canonical-genshin-reaction",
+        primaryHex: 0xf5b841,
+        secondaryHex: crystalCol,
+        tertiaryHex: 0xfff0b8,
+        texKind: "crystal",
+        lightningArcs: false,
+        crystalShards: true,
+        swirlVortex: false,
+        bloomCores: false,
+        steamPlume: false,
+      };
+    }
+    if (pair.has("hydro") && pair.has("cryo")) {
+      return {
+        id: "frozen",
+        label: "Frozen · Đóng Băng",
+        classification: "canonical-genshin-reaction",
+        primaryHex: 0x7ee8ff,
+        secondaryHex: 0x38bdf8,
+        tertiaryHex: 0xf0fbff,
+        texKind: "crystal",
+        lightningArcs: false,
+        crystalShards: true,
+        swirlVortex: false,
+        bloomCores: false,
+        steamPlume: false,
+      };
+    }
+
+    // 2. Illustrative Divine / Lunar Convergence (honestly distinguished from 7-element game reactions!)
+    if (pair.has("moonlight")) {
+      const otherCol = elA === "moonlight" ? colB : colA;
+      return {
+        id: "lunar_resonance",
+        label: "Lunar Convergence (Illustrative)",
+        classification: "illustrative-divine-resonance",
+        primaryHex: 0xdce8ff,
+        secondaryHex: otherCol,
+        tertiaryHex: 0xb78aff,
+        texKind: "star",
+        lightningArcs: true,
+        crystalShards: false,
+        swirlVortex: true,
+        bloomCores: false,
+        steamPlume: false,
+      };
+    }
+
+    return {
+      id: "divine_resonance",
+      label: "Divine Resonance (Illustrative)",
+      classification: "illustrative-divine-resonance",
+      primaryHex: colA,
+      secondaryHex: colB,
+      tertiaryHex: 0xf4f8ff,
+      texKind: "star",
+      lightningArcs: false,
+      crystalShards: false,
+      swirlVortex: true,
+      bloomCores: false,
+      steamPlume: false,
+    };
+  }
+
+  function makeCanvasTex(THREE, size, drawFn) {
+    const c = global.document.createElement("canvas");
+    c.width = size;
+    c.height = size;
+    const g = c.getContext("2d");
+    drawFn(g, size);
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  }
+
+  function buildClashTextures(THREE) {
+    const glowTex = makeCanvasTex(THREE, 96, (g) => {
+      const gr = g.createRadialGradient(48, 48, 2, 48, 48, 46);
+      gr.addColorStop(0, "rgba(255,255,255,1)");
+      gr.addColorStop(0.28, "rgba(255,255,255,0.85)");
+      gr.addColorStop(0.62, "rgba(255,255,255,0.24)");
+      gr.addColorStop(1, "rgba(255,255,255,0)");
+      g.fillStyle = gr;
+      g.fillRect(0, 0, 96, 96);
+    });
+
+    const shockTex = makeCanvasTex(THREE, 128, (g, s) => {
+      g.translate(s / 2, s / 2);
+      const gr = g.createRadialGradient(0, 0, 30, 0, 0, 62);
+      gr.addColorStop(0, "rgba(255,255,255,0)");
+      gr.addColorStop(0.55, "rgba(255,255,255,0.92)");
+      gr.addColorStop(0.80, "rgba(255,255,255,0.34)");
+      gr.addColorStop(1, "rgba(255,255,255,0)");
+      g.fillStyle = gr;
+      g.beginPath(); g.arc(0, 0, 62, 0, Math.PI * 2); g.fill();
+    });
+
+    const steamTex = makeCanvasTex(THREE, 64, (g) => {
+      const gr = g.createRadialGradient(32, 32, 4, 32, 32, 30);
+      gr.addColorStop(0, "rgba(255,255,255,0.82)");
+      gr.addColorStop(0.50, "rgba(220,244,255,0.44)");
+      gr.addColorStop(1, "rgba(200,235,255,0)");
+      g.fillStyle = gr;
+      g.fillRect(0, 0, 64, 64);
+    });
+
+    const sparkTex = makeCanvasTex(THREE, 64, (g, s) => {
+      g.translate(s / 2, s / 2);
+      const gr = g.createRadialGradient(0, 0, 1, 0, 0, 26);
+      gr.addColorStop(0, "rgba(255,255,255,1)");
+      gr.addColorStop(0.42, "rgba(255,255,255,0.70)");
+      gr.addColorStop(1, "rgba(255,255,255,0)");
+      g.fillStyle = gr;
+      g.fillRect(-28, -28, 56, 56);
+      g.fillStyle = "#ffffff";
+      g.beginPath();
+      g.moveTo(0, -24); g.lineTo(4, -4); g.lineTo(24, 0); g.lineTo(4, 4);
+      g.lineTo(0, 24); g.lineTo(-4, 4); g.lineTo(-24, 0); g.lineTo(-4, -4);
+      g.closePath(); g.fill();
+    });
+
+    const crystalTex = makeCanvasTex(THREE, 64, (g, s) => {
+      g.translate(s / 2, s / 2);
+      const gr = g.createLinearGradient(0, -24, 0, 24);
+      gr.addColorStop(0, "rgba(255,255,255,1)");
+      gr.addColorStop(0.55, "rgba(220,248,255,0.92)");
+      gr.addColorStop(1, "rgba(180,225,255,0.45)");
+      g.fillStyle = gr;
+      g.beginPath();
+      g.moveTo(0, -25); g.lineTo(15, 0); g.lineTo(0, 25); g.lineTo(-15, 0);
+      g.closePath(); g.fill();
+    });
+
+    const petalTex = makeCanvasTex(THREE, 64, (g, s) => {
+      g.translate(s / 2, s / 2);
+      g.rotate(-0.4);
+      g.fillStyle = "rgba(255,255,255,0.94)";
+      g.beginPath();
+      g.moveTo(-22, 0);
+      g.quadraticCurveTo(0, -14, 22, 0);
+      g.quadraticCurveTo(0, 14, -22, 0);
+      g.fill();
+    });
+
+    return { glowTex, shockTex, steamTex, sparkTex, crystalTex, petalTex, starTex: sparkTex };
+  }
+
+  // Reusable dynamic curved beam strip (zero allocations per frame!)
+  function createBeamStrip(THREE, segments, width) {
+    const positions = new Float32Array((segments + 1) * 2 * 3);
+    const colors = new Float32Array((segments + 1) * 2 * 3);
+    const indices = [];
+    for (let i = 0; i < segments; i++) {
+      const a = i * 2, b = a + 1, c = a + 2, d = a + 3;
+      indices.push(a, b, c, b, d, c);
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+    geo.setIndex(indices);
+    const mat = new THREE.MeshBasicMaterial({
+      vertexColors: true,
+      transparent: true,
+      opacity: 0,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+    });
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.visible = false;
+    mesh.frustumCulled = false;
+    mesh.renderOrder = 146; // Cleanly framed between combatants without washing out faces!
+    return { mesh, segments, width };
+  }
+
+  function updateBeamStrip(strip, pStart, pCtrl, pEnd, colorObj, widthScale, progress, clockSec) {
+    const pos = strip.mesh.geometry.getAttribute("position").array;
+    const col = strip.mesh.geometry.getAttribute("color").array;
+    const segs = strip.segments;
+    const maxT = clamp(progress, 0.02, 1.0);
+    for (let i = 0; i <= segs; i++) {
+      const f = i / segs;
+      const t = f * maxT;
+      const u = 1 - t;
+      const x = u * u * pStart.x + 2 * u * t * pCtrl.x + t * t * pEnd.x;
+      const y = u * u * pStart.y + 2 * u * t * pCtrl.y + t * t * pEnd.y + Math.sin(clockSec * 14 - f * 8) * 0.035 * Math.sin(f * Math.PI);
+      const z = u * u * pStart.z + 2 * u * t * pCtrl.z + t * t * pEnd.z;
+      const taper = Math.sin(f * Math.PI) * 0.78 + 0.22;
+      const hw = strip.width * widthScale * taper * 0.5;
+      const idx = i * 6;
+      pos[idx] = x; pos[idx + 1] = y + hw; pos[idx + 2] = z;
+      pos[idx + 3] = x; pos[idx + 4] = y - hw; pos[idx + 5] = z;
+
+      const glow = 0.55 + 0.45 * Math.sin(f * Math.PI);
+      col[idx] = colorObj.r * glow; col[idx + 1] = colorObj.g * glow; col[idx + 2] = colorObj.b * glow;
+      col[idx + 3] = colorObj.r * glow; col[idx + 4] = colorObj.g * glow; col[idx + 5] = colorObj.b * glow;
+    }
+    strip.mesh.geometry.getAttribute("position").needsUpdate = true;
+    strip.mesh.geometry.getAttribute("color").needsUpdate = true;
+  }
+
+  class ElementalClashVFXManager {
+    constructor(scene, perfManager) {
+      const THREE = global.THREE;
+      this.THREE = THREE;
+      this.scene = scene;
+      this.perf = perfManager;
+      this.tex = buildClashTextures(THREE);
+      this.disposables = [];
+
+      // Shared geometries for reaction shards / bloom cores / crystals
+      this._geoOcta = new THREE.OctahedronGeometry(0.11, 0);
+      this._geoSphere = new THREE.SphereGeometry(0.10, 10, 8);
+      this._geoPrism = new THREE.CylinderGeometry(0.055, 0.055, 0.22, 6);
+      this._shockGeo = new THREE.PlaneGeometry(2.1, 2.1);
+      this._vortexGeo = new THREE.TorusGeometry(0.62, 0.036, 8, 32, Math.PI * 1.45);
+      this.disposables.push(this._geoOcta, this._geoSphere, this._geoPrism, this._shockGeo, this._vortexGeo);
+
+      // Pooled reaction particles (84 total, shared cleanly across channels!)
+      this._maxP = 84;
+      this._pCursor = 0;
+      this._pPos = new Float32Array(this._maxP * 3);
+      this._pVel = new Float32Array(this._maxP * 3);
+      this._pCol = new Float32Array(this._maxP * 3);
+      this._pBaseCol = new Float32Array(this._maxP * 3);
+      this._pLife = new Float32Array(this._maxP);
+      this._pMaxLife = new Float32Array(this._maxP);
+      for (let i = 0; i < this._maxP; i++) this._pPos[i * 3 + 1] = -999;
+
+      const pGeo = new THREE.BufferGeometry();
+      pGeo.setAttribute("position", new THREE.BufferAttribute(this._pPos, 3));
+      pGeo.setAttribute("color", new THREE.BufferAttribute(this._pCol, 3));
+      const pMat = new THREE.PointsMaterial({
+        size: 0.28,
+        map: this.tex.sparkTex,
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.94,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+      });
+      this._pPoints = new THREE.Points(pGeo, pMat);
+      this._pPoints.frustumCulled = false;
+      this._pPoints.renderOrder = 235;
+      scene.add(this._pPoints);
+      this.disposables.push(pGeo, pMat);
+
+      // Pre-allocate 2 full simultaneous clash channels (ZERO runtime allocs!)
+      this.channels = [this._createChannel(0), this._createChannel(1)];
+
+      this._tmpA = new THREE.Vector3();
+      this._tmpB = new THREE.Vector3();
+      this._tmpC = new THREE.Vector3();
+      this._tmpMid = new THREE.Vector3();
+      this._tmpCtrlA = new THREE.Vector3();
+      this._tmpCtrlB = new THREE.Vector3();
+      this._tmpCtrlC = new THREE.Vector3();
+      this._tmpColA = new THREE.Color();
+      this._tmpColB = new THREE.Color();
+      this._tmpColC = new THREE.Color();
+
+      this.totalClashesTriggered = 0;
+      this.recentReactions = [];
+    }
+
+    _createChannel(idx) {
+      const THREE = this.THREE;
+      const root = new THREE.Group();
+      root.name = `elemental_clash_channel_${idx}`;
+      root.visible = false;
+      this.scene.add(root);
+
+      const beamA = createBeamStrip(THREE, 14, 0.22);
+      const beamB = createBeamStrip(THREE, 14, 0.22);
+      const beamC = createBeamStrip(THREE, 14, 0.20);
+      root.add(beamA.mesh, beamB.mesh, beamC.mesh);
+      this.disposables.push(
+        beamA.mesh.geometry, beamA.mesh.material,
+        beamB.mesh.geometry, beamB.mesh.material,
+        beamC.mesh.geometry, beamC.mesh.material
+      );
+
+      const makeSprite = (tex, order) => {
+        const m = new THREE.SpriteMaterial({
+          map: tex,
+          color: 0xffffff,
+          transparent: true,
+          opacity: 0,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+        });
+        this.disposables.push(m);
+        const s = new THREE.Sprite(m);
+        s.renderOrder = order;
+        s.visible = false;
+        root.add(s);
+        return s;
+      };
+
+      const orbA = makeSprite(this.tex.glowTex, 226);
+      const orbB = makeSprite(this.tex.glowTex, 226);
+      const orbC = makeSprite(this.tex.glowTex, 226);
+      const impactCore = makeSprite(this.tex.glowTex, 148);
+
+      const shockMatH = new THREE.MeshBasicMaterial({
+        map: this.tex.shockTex,
+        color: 0xffffff,
+        transparent: true,
+        opacity: 0,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+      });
+      const shockRingH = new THREE.Mesh(this._shockGeo, shockMatH);
+      shockRingH.rotation.x = -Math.PI / 2;
+      shockRingH.renderOrder = 140;
+      shockRingH.visible = false;
+      root.add(shockRingH);
+
+      const shockMatV = new THREE.MeshBasicMaterial({
+        map: this.tex.shockTex,
+        color: 0xffffff,
+        transparent: true,
+        opacity: 0,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+      });
+      const shockRingV = new THREE.Mesh(this._shockGeo, shockMatV);
+      shockRingV.renderOrder = 142;
+      shockRingV.visible = false;
+      root.add(shockRingV);
+      this.disposables.push(shockMatH, shockMatV);
+
+      const vortexMat = new THREE.MeshBasicMaterial({
+        color: 0xffffff,
+        transparent: true,
+        opacity: 0,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+      });
+      const vortexRing = new THREE.Mesh(this._vortexGeo, vortexMat);
+      vortexRing.renderOrder = 144;
+      vortexRing.visible = false;
+      root.add(vortexRing);
+      this.disposables.push(vortexMat);
+
+      // 6 Orbiting 3D Reaction Crystals / Bloom Cores / Ice Shards
+      const shardMat = new THREE.MeshBasicMaterial({
+        color: 0xffffff,
+        transparent: true,
+        opacity: 0,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+      });
+      this.disposables.push(shardMat);
+      const shards = [];
+      for (let k = 0; k < 6; k++) {
+        const m = new THREE.Mesh(this._geoOcta, shardMat);
+        m.visible = false;
+        m.renderOrder = 228;
+        root.add(m);
+        shards.push(m);
+      }
+
+      // Procedural jagged lightning / arcane reaction arcs (64 vertices)
+      const arcPos = new Float32Array(64 * 3);
+      const arcGeo = new THREE.BufferGeometry();
+      arcGeo.setAttribute("position", new THREE.BufferAttribute(arcPos, 3));
+      const arcMat = new THREE.LineBasicMaterial({
+        color: 0xe0d0ff,
+        transparent: true,
+        opacity: 0,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+      });
+      const arcLines = new THREE.LineSegments(arcGeo, arcMat);
+      arcLines.frustumCulled = false;
+      arcLines.visible = false;
+      arcLines.renderOrder = 232;
+      root.add(arcLines);
+      this.disposables.push(arcGeo, arcMat);
+
+      return {
+        idx,
+        active: false,
+        phase: "IDLE",
+        progress: 0,
+        charA: null,
+        charB: null,
+        charC: null,
+        reaction: null,
+        emitAccum: 0,
+        boltTimer: 0,
+        root,
+        beamA,
+        beamB,
+        beamC,
+        orbA,
+        orbB,
+        orbC,
+        impactCore,
+        shockRingH,
+        shockRingV,
+        vortexRing,
+        shards,
+        shardMat,
+        arcLines,
+      };
+    }
+
+    startClash(charA, charB, charC = null) {
+      const chn = this.channels.find((c) => !c.active) || this.channels[0];
+      const reaction = resolveElementalReaction(charA, charB);
+
+      chn.active = true;
+      chn.phase = "CHARGE";
+      chn.progress = 0;
+      chn.charA = charA;
+      chn.charB = charB;
+      chn.charC = charC || null;
+      chn.reaction = reaction;
+      chn.emitAccum = 0;
+      chn.boltTimer = 0;
+      chn.root.visible = true;
+
+      // Configure texture & shard geometry for this specific reaction!
+      const pTex =
+        reaction.texKind === "steam"
+          ? this.tex.steamTex
+          : reaction.texKind === "crystal"
+          ? this.tex.crystalTex
+          : reaction.texKind === "petal"
+          ? this.tex.petalTex
+          : this.tex.sparkTex;
+      this._pPoints.material.map = pTex;
+      this._pPoints.material.size = reaction.steamPlume ? 0.36 : 0.27;
+      this._pPoints.material.needsUpdate = true;
+
+      const shardGeo = reaction.bloomCores
+        ? this._geoSphere
+        : reaction.id === "frozen" || reaction.id === "superconduct"
+        ? this._geoPrism
+        : this._geoOcta;
+      chn.shardMat.color.setHex(reaction.secondaryHex);
+      for (const s of chn.shards) {
+        s.geometry = shardGeo;
+        s.visible = false;
+      }
+
+      chn.orbA.material.color.setHex(charA.colorHex);
+      chn.orbB.material.color.setHex(charB.colorHex);
+      if (charC) chn.orbC.material.color.setHex(charC.colorHex);
+      chn.impactCore.material.color.setHex(reaction.tertiaryHex);
+      chn.shockRingH.material.color.setHex(reaction.primaryHex);
+      chn.shockRingV.material.color.setHex(reaction.secondaryHex);
+      chn.vortexRing.material.color.setHex(reaction.primaryHex);
+      chn.arcLines.material.color.setHex(reaction.tertiaryHex);
+
+      this.totalClashesTriggered++;
+      this.recentReactions.push({
+        id: reaction.id,
+        label: reaction.label,
+        classification: reaction.classification,
+        pair: [charA.id, charB.id].concat(charC ? [charC.id] : []),
+      });
+      if (this.recentReactions.length > 12) this.recentReactions.shift();
+
+      return { channelIdx: chn.idx, reaction };
+    }
+
+    setChannelState(channelIdx, phase, progress) {
+      const chn = this.channels[channelIdx];
+      if (!chn || !chn.active) return;
+      chn.phase = phase;
+      chn.progress = clamp(progress, 0, 1);
+    }
+
+    endClash(channelIdx) {
+      const chn = this.channels[channelIdx];
+      if (!chn) return;
+      chn.active = false;
+      chn.phase = "IDLE";
+      chn.progress = 0;
+      chn.charA = null;
+      chn.charB = null;
+      chn.charC = null;
+      chn.root.visible = false;
+      chn.beamA.mesh.visible = false;
+      chn.beamB.mesh.visible = false;
+      chn.beamC.mesh.visible = false;
+      chn.orbA.visible = false;
+      chn.orbB.visible = false;
+      chn.orbC.visible = false;
+      chn.impactCore.visible = false;
+      chn.shockRingH.visible = false;
+      chn.shockRingV.visible = false;
+      chn.vortexRing.visible = false;
+      chn.arcLines.visible = false;
+      for (const s of chn.shards) s.visible = false;
+    }
+
+    _spawnParticle(x, y, z, vx, vy, vz, lifeSec, colorHex) {
+      const i = this._pCursor;
+      this._pCursor = (this._pCursor + 1) % this._maxP;
+      const i3 = i * 3;
+      this._pPos[i3] = x;
+      this._pPos[i3 + 1] = y;
+      this._pPos[i3 + 2] = z;
+      this._pVel[i3] = vx;
+      this._pVel[i3 + 1] = vy;
+      this._pVel[i3 + 2] = vz;
+      this._pLife[i] = lifeSec;
+      this._pMaxLife[i] = lifeSec;
+      this._tmpColC.setHex(colorHex);
+      this._pBaseCol[i3] = this._tmpColC.r;
+      this._pBaseCol[i3 + 1] = this._tmpColC.g;
+      this._pBaseCol[i3 + 2] = this._tmpColC.b;
+      this._pCol[i3] = this._tmpColC.r;
+      this._pCol[i3 + 1] = this._tmpColC.g;
+      this._pCol[i3 + 2] = this._tmpColC.b;
+    }
+
+    _rebuildArcs(chn, mid) {
+      const attr = chn.arcLines.geometry.getAttribute("position");
+      const arr = attr.array;
+      let vIdx = 0;
+      const branches = 5;
+      for (let b = 0; b < branches && vIdx < 56; b++) {
+        const ang = (b / branches) * Math.PI * 2 + Math.random() * 0.7;
+        let x = mid.x;
+        let y = mid.y;
+        let z = mid.z;
+        for (let s = 0; s < 3 && vIdx < 62; s++) {
+          const r = 0.24 + s * 0.22;
+          const nx = mid.x + Math.cos(ang + s * 0.35) * r + (Math.random() - 0.5) * 0.16;
+          const ny = mid.y + Math.sin(ang - s * 0.25) * r * 0.65 + (Math.random() - 0.5) * 0.14;
+          const nz = mid.z + (Math.random() - 0.5) * 0.22;
+          arr[vIdx * 3] = x; arr[vIdx * 3 + 1] = y; arr[vIdx * 3 + 2] = z; vIdx++;
+          arr[vIdx * 3] = nx; arr[vIdx * 3 + 1] = ny; arr[vIdx * 3 + 2] = nz; vIdx++;
+          x = nx; y = ny; z = nz;
+        }
+      }
+      chn.arcLines.geometry.setDrawRange(0, vIdx);
+      attr.needsUpdate = true;
+    }
+
+    update(dt, clockSec) {
+      const safeDt = Math.min(0.05, Math.max(0.001, dt));
+      const pScale = this.perf ? this.perf.getProfile().particleScale : 1.0;
+
+      // 1. Update pooled reaction particles
+      for (let i = 0; i < this._maxP; i++) {
+        if (this._pLife[i] <= 0) continue;
+        this._pLife[i] -= safeDt;
+        const i3 = i * 3;
+        if (this._pLife[i] <= 0) {
+          this._pPos[i3 + 1] = -999;
+          continue;
+        }
+        this._pPos[i3] += this._pVel[i3] * safeDt;
+        this._pPos[i3 + 1] += this._pVel[i3 + 1] * safeDt;
+        this._pPos[i3 + 2] += this._pVel[i3 + 2] * safeDt;
+        this._pVel[i3] *= Math.exp(-safeDt * 1.4);
+        this._pVel[i3 + 1] *= Math.exp(-safeDt * 0.8);
+        const f = clamp(this._pLife[i] / this._pMaxLife[i], 0, 1);
+        const fade = Math.sin(f * Math.PI);
+        this._pCol[i3] = this._pBaseCol[i3] * fade;
+        this._pCol[i3 + 1] = this._pBaseCol[i3 + 1] * fade;
+        this._pCol[i3 + 2] = this._pBaseCol[i3 + 2] * fade;
+      }
+      this._pPoints.geometry.getAttribute("position").needsUpdate = true;
+      this._pPoints.geometry.getAttribute("color").needsUpdate = true;
+
+      // 2. Update active clash channels
+      for (const chn of this.channels) {
+        if (!chn.active || !chn.charA || !chn.charB) continue;
+
+        const A = chn.charA;
+        const B = chn.charB;
+        const C = chn.charC;
+        const rxn = chn.reaction;
+        const ph = chn.phase;
+        const p = chn.progress;
+
+        // Live anchor points strictly outside each god's silhouette & aura rim (ZERO face obstruction!)
+        const dirAB = Math.sign(B.position.x - A.position.x) || 1;
+        const sepX = Math.abs(B.position.x - A.position.x);
+        const edgeOff = clamp(sepX * 0.27, 0.52, 0.96);
+        this._tmpA.set(A.position.x + dirAB * edgeOff, (A.altitude || 0.14) + 0.90, A.position.z - 0.14);
+        this._tmpB.set(B.position.x - dirAB * edgeOff, (B.altitude || 0.14) + 0.90, B.position.z - 0.14);
+
+        if (C) {
+          this._tmpC.set(C.position.x, (C.altitude || 0.16) + 0.88, C.position.z - 0.14);
+          this._tmpMid.set(
+            (this._tmpA.x + this._tmpB.x + this._tmpC.x) / 3,
+            (this._tmpA.y + this._tmpB.y + this._tmpC.y) / 3,
+            (this._tmpA.z + this._tmpB.z + this._tmpC.z) / 3 - 0.06
+          );
+        } else {
+          this._tmpMid.lerpVectors(this._tmpA, this._tmpB, 0.5);
+          this._tmpMid.z -= 0.06;
+        }
+
+        // Curved control points arcing slightly above/below for dynamic anime combat trajectories
+        this._tmpCtrlA.lerpVectors(this._tmpA, this._tmpMid, 0.5);
+        this._tmpCtrlA.y += 0.20;
+        this._tmpCtrlB.lerpVectors(this._tmpB, this._tmpMid, 0.5);
+        this._tmpCtrlB.y -= 0.14;
+        if (C) {
+          this._tmpCtrlC.lerpVectors(this._tmpC, this._tmpMid, 0.5);
+          this._tmpCtrlC.y += 0.24;
+        }
+
+        this._tmpColA.setHex(A.colorHex);
+        this._tmpColB.setHex(B.colorHex);
+        if (C) this._tmpColC.setHex(C.colorHex);
+
+        // Phase visibility & choreography
+        const isCharge = ph === "CHARGE";
+        const isLaunch = ph === "LAUNCH";
+        const isImpact = ph === "IMPACT" || ph === "REACTION_BLOOM";
+        const isDiss = ph === "DISSIPATE";
+
+        // Sleek focal energy orbs launching cleanly from outer corridor rim toward midpoint
+        const orbOp = isCharge ? p * 0.62 : isLaunch ? 0.68 : isImpact ? 0.45 * (1 - p * 0.55) : isDiss ? (1 - p) * 0.28 : 0;
+        const orbScale = isCharge ? 0.14 + p * 0.16 : isLaunch ? 0.25 : 0.19;
+        chn.orbA.visible = orbOp > 0.02;
+        chn.orbB.visible = orbOp > 0.02;
+        chn.orbC.visible = Boolean(C && orbOp > 0.02);
+        if (chn.orbA.visible) {
+          const tFly = isLaunch ? p : 0;
+          chn.orbA.position.lerpVectors(this._tmpA, this._tmpMid, tFly);
+          chn.orbA.scale.setScalar(orbScale * (0.9 + 0.12 * Math.sin(clockSec * 12)));
+          chn.orbA.material.opacity = orbOp;
+          chn.orbB.position.lerpVectors(this._tmpB, this._tmpMid, tFly);
+          chn.orbB.scale.setScalar(orbScale * (0.9 + 0.12 * Math.cos(clockSec * 12)));
+          chn.orbB.material.opacity = orbOp;
+          if (C) {
+            chn.orbC.position.lerpVectors(this._tmpC, this._tmpMid, tFly);
+            chn.orbC.scale.setScalar(orbScale);
+            chn.orbC.material.opacity = orbOp;
+          }
+        }
+
+        // Curved 3D Energy Beams bridging outer aura rims -> open-air midpoint
+        const beamOp = isLaunch ? 0.76 : isImpact ? 0.80 * (1 - p * 0.35) : isDiss ? (1 - p) * 0.44 : 0;
+        const beamProg = isLaunch ? clamp(p * 1.15, 0.05, 1.0) : 1.0;
+        chn.beamA.mesh.visible = beamOp > 0.02;
+        chn.beamB.mesh.visible = beamOp > 0.02;
+        chn.beamC.mesh.visible = Boolean(C && beamOp > 0.02);
+        if (beamOp > 0.02) {
+          updateBeamStrip(chn.beamA, this._tmpA, this._tmpCtrlA, this._tmpMid, this._tmpColA, 0.82, beamProg, clockSec);
+          chn.beamA.mesh.material.opacity = beamOp;
+          updateBeamStrip(chn.beamB, this._tmpB, this._tmpCtrlB, this._tmpMid, this._tmpColB, 0.82, beamProg, clockSec + 1.1);
+          chn.beamB.mesh.material.opacity = beamOp;
+          if (C) {
+            updateBeamStrip(chn.beamC, this._tmpC, this._tmpCtrlC, this._tmpMid, this._tmpColC, 0.78, beamProg, clockSec + 2.2);
+            chn.beamC.mesh.material.opacity = beamOp;
+          }
+        }
+
+        // Jewel-sharp Midpoint Impact Flash + Twin Shockwaves + Reaction Shards / Swirl / Arcs
+        if (isImpact || isDiss) {
+          const env = isImpact ? Math.sin(clamp(p, 0, 1) * Math.PI * 0.82 + 0.18) : (1 - p);
+          const grow = isImpact ? 0.38 + p * 0.92 : 1.30 + p * 0.38;
+
+          chn.impactCore.visible = env > 0.02;
+          chn.impactCore.position.copy(this._tmpMid);
+          chn.impactCore.scale.setScalar((0.40 + env * 0.36) * (0.94 + 0.08 * Math.sin(clockSec * 16)));
+          chn.impactCore.material.opacity = clamp(env * 0.78, 0, 0.80);
+
+          chn.shockRingH.visible = env > 0.02;
+          chn.shockRingH.position.set(this._tmpMid.x, 0.06, this._tmpMid.z);
+          chn.shockRingH.scale.setScalar(grow * 0.78);
+          chn.shockRingH.rotation.z += safeDt * 3.2;
+          chn.shockRingH.material.opacity = clamp(env * 0.72, 0, 0.76);
+
+          chn.shockRingV.visible = env > 0.02;
+          chn.shockRingV.position.copy(this._tmpMid);
+          chn.shockRingV.scale.setScalar(grow * 0.62);
+          chn.shockRingV.rotation.z -= safeDt * 2.6;
+          chn.shockRingV.material.opacity = clamp(env * 0.60, 0, 0.64);
+
+          chn.vortexRing.visible = rxn.swirlVortex && env > 0.02;
+          if (chn.vortexRing.visible) {
+            chn.vortexRing.position.copy(this._tmpMid);
+            chn.vortexRing.rotation.x = 0.65 + Math.sin(clockSec * 3.0) * 0.25;
+            chn.vortexRing.rotation.z += safeDt * 6.5;
+            chn.vortexRing.scale.setScalar(0.62 + env * 0.55);
+            chn.vortexRing.material.opacity = clamp(env * 0.80, 0, 0.82);
+          }
+
+          // Orbiting 3D Reaction Crystals / Bloom Cores / Ice Shards
+          const showShards = (rxn.crystalShards || rxn.bloomCores) && env > 0.03;
+          chn.shardMat.opacity = clamp(env * 0.88, 0, 0.90);
+          for (let k = 0; k < chn.shards.length; k++) {
+            const s = chn.shards[k];
+            s.visible = showShards;
+            if (!showShards) continue;
+            const ang = clockSec * 3.4 + (k / chn.shards.length) * Math.PI * 2;
+            const rad = 0.32 + grow * 0.32;
+            s.position.set(
+              this._tmpMid.x + Math.cos(ang) * rad,
+              this._tmpMid.y + Math.sin(ang * 1.4) * rad * 0.55,
+              this._tmpMid.z + Math.sin(ang) * 0.28
+            );
+            s.rotation.y = ang * 1.8;
+            s.rotation.x = clockSec * 2.4 + k;
+            s.scale.setScalar(0.75 + env * 0.45);
+          }
+
+          // Procedural Reaction Lightning / Lunar Arcs
+          chn.arcLines.visible = rxn.lightningArcs && env > 0.05;
+          if (chn.arcLines.visible) {
+            chn.boltTimer -= safeDt;
+            if (chn.boltTimer <= 0) {
+              chn.boltTimer = 0.055;
+              this._rebuildArcs(chn, this._tmpMid);
+            }
+            chn.arcLines.material.opacity = clamp(env * 0.92, 0, 0.94);
+          }
+
+          // Reaction Particle Burst (steam / sparks / crystal shards / swirl embers / bloom petals!)
+          const rate = (isImpact ? 32 : 10) * pScale;
+          chn.emitAccum += safeDt * rate;
+          const palette = [rxn.primaryHex, rxn.secondaryHex, rxn.tertiaryHex];
+          while (chn.emitAccum >= 1) {
+            chn.emitAccum -= 1;
+            const ang = Math.random() * Math.PI * 2;
+            const spd = (rxn.steamPlume ? 0.65 : 1.25) + Math.random() * 0.85;
+            const up = rxn.steamPlume ? 0.65 + Math.random() * 0.55 : (Math.random() - 0.35) * 0.95;
+            const tint = palette[(Math.random() * 3) | 0];
+            this._spawnParticle(
+              this._tmpMid.x + (Math.random() - 0.5) * 0.22,
+              this._tmpMid.y + (Math.random() - 0.5) * 0.18,
+              this._tmpMid.z + (Math.random() - 0.5) * 0.18,
+              Math.cos(ang) * spd,
+              up,
+              Math.sin(ang) * 0.42,
+              0.42 + Math.random() * 0.38,
+              tint
+            );
+          }
+        } else {
+          chn.impactCore.visible = false;
+          chn.shockRingH.visible = false;
+          chn.shockRingV.visible = false;
+          chn.vortexRing.visible = false;
+          chn.arcLines.visible = false;
+          for (const s of chn.shards) s.visible = false;
+        }
+      }
+    }
+
+    getDiagnostics() {
+      const activeChannels = this.channels
+        .filter((c) => c.active)
+        .map((c) => ({
+          idx: c.idx,
+          phase: c.phase,
+          progress: Number(c.progress.toFixed(2)),
+          reaction: c.reaction?.id || null,
+          classification: c.reaction?.classification || null,
+          participants: [c.charA?.id, c.charB?.id, c.charC?.id].filter(Boolean),
+        }));
+      return {
+        totalClashesTriggered: this.totalClashesTriggered,
+        activeChannelCount: activeChannels.length,
+        activeChannels,
+        recentReactions: this.recentReactions.slice(-6),
+      };
+    }
+
+    dispose() {
+      for (const chn of this.channels) {
+        this.scene.remove(chn.root);
+      }
+      this.scene.remove(this._pPoints);
+      for (const d of this.disposables) d?.dispose?.();
+      Object.values(this.tex).forEach((t) => t?.dispose?.());
+      this.channels = [];
+      this.disposables = [];
+    }
+  }
+
+  global.OmodaArchonsClashVFX = Object.freeze({
+    ElementalClashVFXManager,
+    resolveElementalReaction,
+  });
+})(globalThis);
+
+;
+/* === MODULE: cockpit/archons/interaction-combat-director.js === */
+/* ==========================================================================
+   OMODA C5 LUXURY — GENSHIN IMPACT: DIVINE INTERACTION & COMBAT (v35)
+   InteractionCombatDirector — Automatic Divine Interaction, Elemental Combat,
+   Dynamic Position Exchange & Multi-Formation Coordinator
+   - STRICT SCOPE LOCK: Pure internal coordinator inside `cockpit/archons/`
+     with ZERO external UI/buttons/panels and ZERO added/removed characters.
+   - Coordinates seamlessly with `ChaseController` & `ElementalClashVFXManager`:
+       1. 7 Dynamic Formations (`HORIZONTAL`, `ARC`, `DIVINE_ORBIT`,
+          `DUEL_CENTER`, `TRIANGLE_COMBO`, `SWAP_EXCHANGE`, `CELESTIAL_TIERS`)
+       2. Dynamic Position Exchange (`slotOrder` live permutation + 3D curved
+          non-intersecting Bézier lane crossings — ZERO teleportation/overlap!)
+       3. Full 12-State Genshin-Style Combat Sequence (`COMBAT_PREP`,
+          `COMBAT_APPROACH`, `COMBAT_ATTACK`, `COMBAT_DODGE`, `COMBAT_DEFEND`,
+          `COMBAT_COUNTER`, `COMBAT_CLASH`, `COMBAT_AERIAL`, `COMBAT_RETREAT`,
+          `COMBAT_RETURN`, plus `INTERACT_ORBIT`, `COMBO_SYNC`, `POSITION_SWAP`)
+       4. 6 Multi-Character Choreography Modes:
+          `DUEL_CLASH`, `AERIAL_COMBAT`, `DUAL_COMBO`, `TRIPLE_COMBO`,
+          `POSITION_SWAP`, `DIVINE_TEAM_SHOWCASE`
+       5. Smart Anti-Repetition & Fair Participation Scheduler: tracks pair
+          history & per-slot activity so EVERY god actively interacts/duels
+          and zero consecutive pair repetition occurs!
+   ========================================================================== */
+(function (global) {
+  "use strict";
+
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const smoothstep = (t) => {
+    const c = clamp(t, 0, 1);
+    return c * c * (3 - 2 * c);
+  };
+  const smootherstep = (t) => {
+    const c = clamp(t, 0, 1);
+    return c * c * c * (c * (c * 6 - 15) + 10);
+  };
+
+  function makeRng(seed) {
+    let s = (seed >>> 0) || 8821;
+    return () => {
+      s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+      return s / 4294967296;
+    };
+  }
+
+  function evalCubic(p0, p1, p2, p3, t, out) {
+    const u = 1 - t;
+    const uu = u * u;
+    const tt = t * t;
+    const uuu = uu * u;
+    const ttt = tt * t;
+    out.x = uuu * p0.x + 3 * uu * t * p1.x + 3 * u * tt * p2.x + ttt * p3.x;
+    out.y = uuu * p0.y + 3 * uu * t * p1.y + 3 * u * tt * p2.y + ttt * p3.y;
+    out.z = uuu * p0.z + 3 * uu * t * p1.z + 3 * u * tt * p2.z + ttt * p3.z;
+    return out;
+  }
+
+  const FORMATIONS = Object.freeze([
+    "HORIZONTAL",
+    "ARC",
+    "DIVINE_ORBIT",
+    "DUEL_CENTER",
+    "TRIANGLE_COMBO",
+    "SWAP_EXCHANGE",
+    "CELESTIAL_TIERS",
+  ]);
+
+  const EVENT_MODES = Object.freeze([
+    "DUEL_CLASH",
+    "DUAL_COMBO",
+    "POSITION_SWAP",
+    "AERIAL_COMBAT",
+    "TRIPLE_COMBO",
+    "DIVINE_TEAM_SHOWCASE",
+  ]);
+
+  // Helper: score elemental chemistry between two active gods (prefers iconic Genshin reactions!)
+  function scorePairChemistry(charA, charB) {
+    const resolver = global.OmodaArchonsClashVFX?.resolveElementalReaction;
+    if (!resolver) return 1.0;
+    const rxn = resolver(charA, charB);
+    return rxn.classification === "canonical-genshin-reaction" ? 2.4 : rxn.id === "lunar_resonance" ? 1.8 : 1.0;
+  }
+
+  class InteractionCombatDirector {
+    constructor(characters, motionCtl, clashVfx) {
+      const THREE = global.THREE;
+      this.THREE = THREE;
+      this.characters = characters;
+      this.motionCtl = motionCtl;
+      this.clashVfx = clashVfx;
+      this.count = characters.length;
+      this.rng = makeRng(20261231);
+
+      // Dynamic spatial rank order: `slotOrder[rank] = slotIndex` (live permuted on every swap!)
+      this.slotOrder = characters.map((_, idx) => idx);
+      this.currentFormation = "HORIZONTAL";
+      this._formationCycleIdx = 0;
+      this._formationHoldTimer = 11.5;
+
+      // Active choreographed event (strictly 1 primary spotlight event at a time for crisp readability!)
+      this.activeEvent = null;
+      this._eventCooldown = 2.6; // First lively duel/interaction begins cleanly ~2.6s after entrance!
+      this._eventSeqCursor = 0;
+
+      // Anti-repetition & equitable participation metrics
+      this.interactionCounts = new Array(this.count).fill(0);
+      this.recentPairKeys = [];
+      this.stats = {
+        totalEvents: 0,
+        duelsCompleted: 0,
+        aerialCombatsCompleted: 0,
+        dualCombosCompleted: 0,
+        tripleCombosCompleted: 0,
+        positionSwapsCompleted: 0,
+        teamShowcasesCompleted: 0,
+        formationChanges: 0,
+      };
+
+      this._tmpVec = new THREE.Vector3();
+      this._lastRx = this.motionCtl.radii?.rx || 32.0;
+      this._applyFormationTargets(this.currentFormation, true);
+    }
+
+    _getRankOfSlot(slotIdx) {
+      return this.slotOrder.indexOf(slotIdx);
+    }
+
+    /**
+     * Swaps two characters' ranks inside `slotOrder` so their new positions persist naturally
+     * after every curved Bézier Position Exchange or Post-Duel cross-over!
+     */
+    _commitOrderSwap(slotA, slotB) {
+      const rA = this._getRankOfSlot(slotA);
+      const rB = this._getRankOfSlot(slotB);
+      if (rA < 0 || rB < 0 || rA === rB) return;
+      this.slotOrder[rA] = slotB;
+      this.slotOrder[rB] = slotA;
+      this._applyFormationTargets(this.currentFormation, false);
+    }
+
+    _commitCyclicOrderRotate(slotA, slotB, slotC) {
+      const rA = this._getRankOfSlot(slotA);
+      const rB = this._getRankOfSlot(slotB);
+      const rC = this._getRankOfSlot(slotC);
+      if (rA < 0 || rB < 0 || rC < 0) return;
+      this.slotOrder[rA] = slotB;
+      this.slotOrder[rB] = slotC;
+      this.slotOrder[rC] = slotA;
+      this._applyFormationTargets(this.currentFormation, false);
+    }
+
+    _computeRankHome(rank, formation, radii) {
+      const rx = Math.max(5.8, radii?.rx || 32.0);
+      const rz = clamp(radii?.rz || 1.05, 0.72, 1.32);
+      const usableHalfW = rx * 0.94;
+      const sectorW = (usableHalfW * 2) / Math.max(1, this.count);
+      const frac = this.count > 1 ? rank / (this.count - 1) : 0.5;
+      const baseX = lerp(-usableHalfW + sectorW * 0.38, usableHalfW - sectorW * 0.38, frac);
+      const centered = frac * 2 - 1; // -1..+1
+
+      let x = baseX;
+      let yOff = 0;
+      let z = (rank % 2 === 0 ? 0.28 : -0.22) * rz;
+
+      if (formation === "ARC") {
+        // Graceful concave crescent arc curving forward at wings & rising gently at center!
+        z = (centered * centered * 1.15 - 0.55) * rz * 0.78;
+        yOff = (1 - centered * centered) * 0.11;
+      } else if (formation === "DIVINE_ORBIT") {
+        const ang = frac * Math.PI * 2;
+        x = baseX * 0.92 + Math.sin(ang) * sectorW * 0.22;
+        z = Math.sin(ang) * rz * 0.68;
+        yOff = 0.05 + Math.cos(ang) * 0.07;
+      } else if (formation === "DUEL_CENTER") {
+        // Outer bystanders step gracefully into the background arc to frame foreground duel stage!
+        x = baseX * 1.04;
+        z = (-0.42 - Math.abs(centered) * 0.22) * rz;
+        yOff = 0.02;
+      } else if (formation === "TRIANGLE_COMBO") {
+        x = baseX * 1.02;
+        z = (rank % 2 === 0 ? -0.52 : -0.26) * rz;
+        yOff = 0.04;
+      } else if (formation === "SWAP_EXCHANGE") {
+        z = (rank % 2 === 0 ? 0.36 : -0.36) * rz;
+        yOff = rank % 2 === 0 ? 0.07 : 0.0;
+      } else if (formation === "CELESTIAL_TIERS") {
+        // Multi-tier altitude showcase: alternating upper celestial tier & grounded sovereign tier!
+        yOff = rank % 2 === 0 ? 0.15 : -0.02;
+        z = (rank % 2 === 0 ? -0.32 : 0.34) * rz;
+      }
+
+      return {
+        x: clamp(x, -rx * 0.92, rx * 0.92),
+        yOff,
+        z: clamp(z, -rz * 0.80, rz * 0.80),
+      };
+    }
+
+    _applyFormationTargets(formation, immediate = false) {
+      if (!FORMATIONS.includes(formation)) return false;
+      const changed = this.currentFormation !== formation;
+      this.currentFormation = formation;
+      if (changed) this.stats.formationChanges++;
+
+      const radii = this.motionCtl.radii;
+      for (let rank = 0; rank < this.slotOrder.length; rank++) {
+        const slotIdx = this.slotOrder[rank];
+        const ag = this.motionCtl.agents[slotIdx];
+        if (!ag) continue;
+        const h = this._computeRankHome(rank, formation, radii);
+        const baseY = ag.ch.spec.motionProfile.floating.baseY;
+        const targetY = clamp(baseY + h.yOff, 0.04, 0.38);
+        this.motionCtl.setAgentFormationHome(slotIdx, h.x, targetY, h.z, immediate);
+      }
+      return true;
+    }
+
+    setFormation(formationName) {
+      if (!FORMATIONS.includes(formationName)) return false;
+      this._formationHoldTimer = 14.0;
+      return this._applyFormationTargets(formationName, false);
+    }
+
+    onResize() {
+      const newRx = this.motionCtl.radii?.rx || 32.0;
+      const prevRx = this._lastRx || newRx;
+      this._lastRx = newRx;
+      const majorResize = Math.abs(newRx / Math.max(1, prevRx) - 1) > 0.16;
+      if (majorResize && this.activeEvent) {
+        this._releaseEventParticipants(this.activeEvent);
+        this.activeEvent = null;
+        this._eventCooldown = 0.65;
+      }
+      this._applyFormationTargets(this.currentFormation, majorResize);
+    }
+
+    _findSlotByRef(idOrSlot) {
+      if (typeof idOrSlot === "number" && idOrSlot >= 0 && idOrSlot < this.count) return idOrSlot;
+      if (typeof idOrSlot === "string") {
+        const idx = this.characters.findIndex((c) => c.id === idOrSlot || c.characterId === idOrSlot);
+        if (idx >= 0) return idx;
+      }
+      return -1;
+    }
+
+    _isSlotEligible(slotIdx, allowBusy = false) {
+      const ag = this.motionCtl.agents[slotIdx];
+      if (!ag) return false;
+      if (ag.state === "ENTRANCE" || ag.state === "EXIT" || ag.state === "ROTATE_EXIT") return false;
+      if (ag.isUserDragging) return false;
+      if (!allowBusy && ag.directorOverride) return false;
+      return true;
+    }
+
+    _recordPair(slotA, slotB) {
+      const idA = this.characters[slotA]?.id || slotA;
+      const idB = this.characters[slotB]?.id || slotB;
+      const key = idA < idB ? `${idA}::${idB}` : `${idB}::${idA}`;
+      this.recentPairKeys.push(key);
+      if (this.recentPairKeys.length > 8) this.recentPairKeys.shift();
+      this.interactionCounts[slotA]++;
+      this.interactionCounts[slotB]++;
+    }
+
+    _pickFairPair(preferNearby = false) {
+      const eligible = [];
+      for (let i = 0; i < this.count; i++) {
+        if (this._isSlotEligible(i)) eligible.push(i);
+      }
+      if (eligible.length < 2) return null;
+
+      let bestPair = null;
+      let bestScore = -Infinity;
+
+      for (let a = 0; a < eligible.length; a++) {
+        for (let b = a + 1; b < eligible.length; b++) {
+          const i = eligible[a];
+          const j = eligible[b];
+          const chA = this.characters[i];
+          const chB = this.characters[j];
+          const key = chA.id < chB.id ? `${chA.id}::${chB.id}` : `${chB.id}::${chA.id}`;
+          const recentIdx = this.recentPairKeys.lastIndexOf(key);
+          const recencyPenalty = recentIdx >= 0 ? (recentIdx + 2) * 3.5 : 0;
+          const fairnessBonus = -(this.interactionCounts[i] + this.interactionCounts[j]) * 1.4;
+          const chemBonus = scorePairChemistry(chA, chB);
+          const rankDist = Math.abs(this._getRankOfSlot(i) - this._getRankOfSlot(j));
+          const distTerm = preferNearby ? -rankDist * 0.45 : rankDist >= 2 ? 0.85 : 0.2;
+          const score = chemBonus + fairnessBonus - recencyPenalty + distTerm + this.rng() * 0.9;
+          if (score > bestScore) {
+            bestScore = score;
+            bestPair = [i, j];
+          }
+        }
+      }
+      return bestPair;
+    }
+
+    _pickFairTriple() {
+      const eligible = [];
+      for (let i = 0; i < this.count; i++) {
+        if (this._isSlotEligible(i)) eligible.push(i);
+      }
+      if (eligible.length < 3) return null;
+      // Sort by lowest participation count + slight jitter so every god enters Triple Combos!
+      eligible.sort((a, b) => this.interactionCounts[a] - this.interactionCounts[b] + (this.rng() - 0.5) * 1.2);
+      return [eligible[0], eligible[1], eligible[2]];
+    }
+
+    _releaseEventParticipants(ev) {
+      if (!ev) return;
+      if (ev.clashChannelIdx !== null && ev.clashChannelIdx !== undefined) {
+        this.clashVfx?.endClash(ev.clashChannelIdx);
+      }
+      for (const slotIdx of ev.slots || []) {
+        this.motionCtl.clearDirectorOverride(slotIdx);
+      }
+    }
+
+    /* ---------- Public Programmatic Triggers (Zero External UI Chrome!) ---------- */
+    triggerDuel(refA, refB, aerial = false) {
+      if (this.activeEvent) {
+        this._releaseEventParticipants(this.activeEvent);
+        this.activeEvent = null;
+      }
+      let sA = this._findSlotByRef(refA);
+      let sB = this._findSlotByRef(refB);
+      if (sA < 0 || sB < 0 || sA === sB) {
+        const pair = this._pickFairPair(false);
+        if (!pair) return false;
+        [sA, sB] = pair;
+      }
+      if (!this._isSlotEligible(sA, true) || !this._isSlotEligible(sB, true)) return false;
+
+      // Order left/right cleanly by current world X so approach never unnecessarily tangles!
+      const posA = this.motionCtl.agents[sA].pos;
+      const posB = this.motionCtl.agents[sB].pos;
+      if (posA.x > posB.x) [sA, sB] = [sB, sA];
+
+      const radii = this.motionCtl.radii;
+      const rx = radii.rx;
+      const rz = radii.rz;
+      const duelHalfGap = clamp(Math.min(3.25, rx * 0.145), 1.45, 3.20);
+      const midX = clamp((this.motionCtl.agents[sA].pos.x + this.motionCtl.agents[sB].pos.x) * 0.5, -rx * 0.52, rx * 0.52);
+      const baseAlt = aerial ? 0.27 : 0.17;
+      const duelZ = clamp(0.52 * rz, -rz * 0.4, rz * 0.68);
+
+      this._recordPair(sA, sB);
+      this._applyFormationTargets("DUEL_CENTER", false);
+
+      const agA = this.motionCtl.agents[sA];
+      const agB = this.motionCtl.agents[sB];
+
+      this.activeEvent = {
+        kind: aerial ? "AERIAL_COMBAT" : "DUEL_CLASH",
+        aerial,
+        slots: [sA, sB],
+        elapsed: 0,
+        clashChannelIdx: null,
+        clashStarted: false,
+        swapCommitted: false,
+        startA: agA.pos.clone(),
+        startB: agB.pos.clone(),
+        homeA: new this.THREE.Vector3(agA.homeX, agA.homeY, agA.homeZ),
+        homeB: new this.THREE.Vector3(agB.homeX, agB.homeY, agB.homeZ),
+        duelA: new this.THREE.Vector3(midX - duelHalfGap, baseAlt, duelZ),
+        duelB: new this.THREE.Vector3(midX + duelHalfGap, baseAlt, duelZ),
+        midX,
+        duelHalfGap,
+        baseAlt,
+        duelZ,
+        // Timed beats (seconds)
+        beats: aerial
+          ? [
+              { name: "PREP", dur: 0.55 },
+              { name: "APPROACH", dur: 0.80 },
+              { name: "ATTACK_DODGE", dur: 0.90 },
+              { name: "COUNTER_DEFEND", dur: 0.95 },
+              { name: "CLASH", dur: 1.65 },
+              { name: "AERIAL", dur: 1.15 },
+              { name: "RETREAT_SWAP", dur: 1.25 },
+              { name: "RETURN", dur: 0.65 },
+            ]
+          : [
+              { name: "PREP", dur: 0.60 },
+              { name: "APPROACH", dur: 0.85 },
+              { name: "ATTACK_DODGE", dur: 0.95 },
+              { name: "COUNTER_DEFEND", dur: 1.00 },
+              { name: "CLASH", dur: 1.75 },
+              { name: "AERIAL", dur: 0.85 },
+              { name: "RETREAT_SWAP", dur: 1.25 },
+              { name: "RETURN", dur: 0.70 },
+            ],
+      };
+
+      this.stats.totalEvents++;
+      return true;
+    }
+
+    triggerDualCombo(refA, refB) {
+      if (this.activeEvent) {
+        this._releaseEventParticipants(this.activeEvent);
+        this.activeEvent = null;
+      }
+      let sA = this._findSlotByRef(refA);
+      let sB = this._findSlotByRef(refB);
+      if (sA < 0 || sB < 0 || sA === sB) {
+        const pair = this._pickFairPair(true);
+        if (!pair) return false;
+        [sA, sB] = pair;
+      }
+      if (!this._isSlotEligible(sA, true) || !this._isSlotEligible(sB, true)) return false;
+      if (this.motionCtl.agents[sA].pos.x > this.motionCtl.agents[sB].pos.x) [sA, sB] = [sB, sA];
+
+      const radii = this.motionCtl.radii;
+      const halfGap = clamp(Math.min(2.4, radii.rx * 0.12), 1.32, 2.35);
+      const midX = clamp((this.motionCtl.agents[sA].pos.x + this.motionCtl.agents[sB].pos.x) * 0.5, -radii.rx * 0.58, radii.rx * 0.58);
+
+      this._recordPair(sA, sB);
+      this._applyFormationTargets("ARC", false);
+
+      const agA = this.motionCtl.agents[sA];
+      const agB = this.motionCtl.agents[sB];
+
+      this.activeEvent = {
+        kind: "DUAL_COMBO",
+        slots: [sA, sB],
+        elapsed: 0,
+        clashChannelIdx: null,
+        clashStarted: false,
+        swapCommitted: false,
+        startA: agA.pos.clone(),
+        startB: agB.pos.clone(),
+        homeA: new this.THREE.Vector3(agA.homeX, agA.homeY, agA.homeZ),
+        homeB: new this.THREE.Vector3(agB.homeX, agB.homeY, agB.homeZ),
+        midX,
+        halfGap,
+        beats: [
+          { name: "APPROACH", dur: 0.85 },
+          { name: "ORBIT", dur: 1.55 },
+          { name: "COMBO_CLASH", dur: 1.85 },
+          { name: "RETREAT_SWAP", dur: 1.25 },
+          { name: "RETURN", dur: 0.65 },
+        ],
+      };
+
+      this.stats.totalEvents++;
+      return true;
+    }
+
+    triggerTripleCombo(refA, refB, refC) {
+      if (this.activeEvent) {
+        this._releaseEventParticipants(this.activeEvent);
+        this.activeEvent = null;
+      }
+      let sA = this._findSlotByRef(refA);
+      let sB = this._findSlotByRef(refB);
+      let sC = this._findSlotByRef(refC);
+      if (sA < 0 || sB < 0 || sC < 0 || new Set([sA, sB, sC]).size < 3) {
+        const tri = this._pickFairTriple();
+        if (!tri) return false;
+        [sA, sB, sC] = tri;
+      }
+      if (!this._isSlotEligible(sA, true) || !this._isSlotEligible(sB, true) || !this._isSlotEligible(sC, true)) {
+        return false;
+      }
+
+      // Sort left, center-apex, right by current X for silky smooth non-tangling entry
+      const sorted = [sA, sB, sC].sort((x, y) => this.motionCtl.agents[x].pos.x - this.motionCtl.agents[y].pos.x);
+      [sA, sB, sC] = sorted;
+
+      this._recordPair(sA, sB);
+      this.interactionCounts[sC]++;
+      this._applyFormationTargets("TRIANGLE_COMBO", false);
+
+      const radii = this.motionCtl.radii;
+      const spreadX = clamp(Math.min(3.3, radii.rx * 0.16), 1.65, 3.25);
+      const midX = clamp((this.motionCtl.agents[sA].pos.x + this.motionCtl.agents[sB].pos.x + this.motionCtl.agents[sC].pos.x) / 3, -radii.rx * 0.42, radii.rx * 0.42);
+      const rz = radii.rz;
+
+      const agA = this.motionCtl.agents[sA];
+      const agB = this.motionCtl.agents[sB];
+      const agC = this.motionCtl.agents[sC];
+
+      this.activeEvent = {
+        kind: "TRIPLE_COMBO",
+        slots: [sA, sB, sC],
+        elapsed: 0,
+        clashChannelIdx: null,
+        clashStarted: false,
+        swapCommitted: false,
+        startPos: [agA.pos.clone(), agB.pos.clone(), agC.pos.clone()],
+        homePos: [
+          new this.THREE.Vector3(agA.homeX, agA.homeY, agA.homeZ),
+          new this.THREE.Vector3(agB.homeX, agB.homeY, agB.homeZ),
+          new this.THREE.Vector3(agC.homeX, agC.homeY, agC.homeZ),
+        ],
+        triPos: [
+          new this.THREE.Vector3(midX - spreadX, 0.15, clamp(0.32 * rz, -rz, rz)),
+          new this.THREE.Vector3(midX, 0.28, clamp(-0.34 * rz, -rz, rz)),
+          new this.THREE.Vector3(midX + spreadX, 0.15, clamp(0.32 * rz, -rz, rz)),
+        ],
+        beats: [
+          { name: "FORM_TRIANGLE", dur: 0.95 },
+          { name: "SEQ_A", dur: 0.85 },
+          { name: "SEQ_B", dur: 0.85 },
+          { name: "SEQ_C", dur: 0.85 },
+          { name: "TRI_CONVERGE", dur: 1.75 },
+          { name: "CYCLIC_SWAP", dur: 1.35 },
+          { name: "RETURN", dur: 0.65 },
+        ],
+      };
+
+      this.stats.totalEvents++;
+      return true;
+    }
+
+    triggerPositionSwap(refA, refB) {
+      if (this.activeEvent) {
+        this._releaseEventParticipants(this.activeEvent);
+        this.activeEvent = null;
+      }
+      let sA = this._findSlotByRef(refA);
+      let sB = this._findSlotByRef(refB);
+      if (sA < 0 || sB < 0 || sA === sB) {
+        const pair = this._pickFairPair(false);
+        if (!pair) return false;
+        [sA, sB] = pair;
+      }
+      if (!this._isSlotEligible(sA, true) || !this._isSlotEligible(sB, true)) return false;
+
+      // Optional 2nd independent pair with non-overlapping horizontal rank span for silky dual-weaving!
+      const swaps = [[sA, sB]];
+      const rA1 = this._getRankOfSlot(sA);
+      const rB1 = this._getRankOfSlot(sB);
+      const lo1 = Math.min(rA1, rB1);
+      const hi1 = Math.max(rA1, rB1);
+      const leftSide = [];
+      const rightSide = [];
+      for (let i = 0; i < this.count; i++) {
+        if (i === sA || i === sB || !this._isSlotEligible(i)) continue;
+        const r = this._getRankOfSlot(i);
+        if (r < lo1) leftSide.push(i);
+        else if (r > hi1) rightSide.push(i);
+      }
+      const disjointPool = leftSide.length >= 2 ? leftSide : rightSide.length >= 2 ? rightSide : null;
+      if (disjointPool) {
+        const i2 = disjointPool[0];
+        const j2 = disjointPool[disjointPool.length - 1];
+        swaps.push([i2, j2]);
+      }
+
+      const nextFormation = FORMATIONS[(this._formationCycleIdx + 1) % FORMATIONS.length];
+      this._formationCycleIdx++;
+      this._applyFormationTargets(nextFormation === "DUEL_CENTER" ? "CELESTIAL_TIERS" : nextFormation, false);
+
+      const pairData = swaps.map(([a, b]) => {
+        this._recordPair(a, b);
+        const agA = this.motionCtl.agents[a];
+        const agB = this.motionCtl.agents[b];
+        return {
+          a,
+          b,
+          startA: agA.pos.clone(),
+          startB: agB.pos.clone(),
+          targetA: new this.THREE.Vector3(agB.homeX, agB.homeY, agB.homeZ),
+          targetB: new this.THREE.Vector3(agA.homeX, agA.homeY, agA.homeZ),
+        };
+      });
+
+      this.activeEvent = {
+        kind: "POSITION_SWAP",
+        slots: swaps.flat(),
+        pairData,
+        elapsed: 0,
+        clashChannelIdx: null,
+        swapCommitted: false,
+        beats: [
+          { name: "SWEEP", dur: 1.85 },
+          { name: "SETTLE", dur: 0.55 },
+        ],
+      };
+
+      this.stats.totalEvents++;
+      return true;
+    }
+
+    triggerTeamShowcase() {
+      if (this.activeEvent) {
+        this._releaseEventParticipants(this.activeEvent);
+        this.activeEvent = null;
+      }
+      const eligible = [];
+      for (let i = 0; i < this.count; i++) {
+        if (this._isSlotEligible(i)) eligible.push(i);
+      }
+      if (eligible.length < 4) return false;
+      eligible.sort((a, b) => this._getRankOfSlot(a) - this._getRankOfSlot(b));
+      const waveSlots = eligible.slice(0, Math.min(5, eligible.length));
+      for (const s of waveSlots) this.interactionCounts[s]++;
+
+      this._applyFormationTargets(this.rng() < 0.5 ? "CELESTIAL_TIERS" : "ARC", false);
+
+      this.activeEvent = {
+        kind: "DIVINE_TEAM_SHOWCASE",
+        slots: waveSlots,
+        elapsed: 0,
+        clashChannelIdx: null,
+        triggeredFlags: waveSlots.map(() => false),
+        beats: [{ name: "WAVE", dur: 4.8 }],
+      };
+
+      this.stats.totalEvents++;
+      return true;
+    }
+
+    _getBeatInfo(ev) {
+      let acc = 0;
+      for (let i = 0; i < ev.beats.length; i++) {
+        const b = ev.beats[i];
+        if (ev.elapsed < acc + b.dur) {
+          return { index: i, name: b.name, t: clamp((ev.elapsed - acc) / Math.max(0.05, b.dur), 0, 1), done: false };
+        }
+        acc += b.dur;
+      }
+      return { index: ev.beats.length, name: "DONE", t: 1, done: true };
+    }
+
+    _updateDuelEvent(ev, beat, clockSec) {
+      const [sA, sB] = ev.slots;
+      const chA = this.characters[sA];
+      const chB = this.characters[sB];
+      const rz = this.motionCtl.radii.rz;
+      const t = beat.t;
+      const ease = smootherstep(t);
+
+      // Safe volumetric 2.5D mutual facing (±0.28 rad toward opponent, never edge-on!)
+      const faceRight = 0.28;
+      const faceLeft = -0.28;
+
+      if (beat.name === "PREP") {
+        this.motionCtl.setDirectorOverride(sA, {
+          state: "COMBAT_PREP",
+          x: lerp(ev.startA.x, ev.startA.x + 0.18, ease),
+          y: lerp(ev.startA.y, ev.baseAlt, ease),
+          z: lerp(ev.startA.z, ev.duelZ, ease),
+          yaw: faceRight,
+          bank: -0.05 * ease,
+          pitch: 0.03 * ease,
+          skillPhase: "PREPARE",
+          skillSubStage: "PREPARE",
+          skillProgress: t,
+          skillIntensity: ease * 0.30,
+        });
+        this.motionCtl.setDirectorOverride(sB, {
+          state: "COMBAT_PREP",
+          x: lerp(ev.startB.x, ev.startB.x - 0.18, ease),
+          y: lerp(ev.startB.y, ev.baseAlt, ease),
+          z: lerp(ev.startB.z, ev.duelZ, ease),
+          yaw: faceLeft,
+          bank: 0.05 * ease,
+          pitch: 0.03 * ease,
+          skillPhase: "PREPARE",
+          skillSubStage: "PREPARE",
+          skillProgress: t,
+          skillIntensity: ease * 0.30,
+        });
+      } else if (beat.name === "APPROACH") {
+        const arcY = Math.sin(t * Math.PI) * (ev.aerial ? 0.11 : 0.07);
+        this.motionCtl.setDirectorOverride(sA, {
+          state: "COMBAT_APPROACH",
+          x: lerp(ev.startA.x, ev.duelA.x, ease),
+          y: clamp(lerp(ev.startA.y, ev.duelA.y, ease) + arcY, 0.04, 0.42),
+          z: lerp(ev.startA.z, ev.duelZ + 0.06, ease),
+          yaw: 0.34,
+          bank: -0.11 * Math.sin(t * Math.PI),
+          pitch: 0.06 * Math.sin(t * Math.PI),
+          skillPhase: "GATHER",
+          skillSubStage: "POSE_OPEN",
+          skillProgress: t,
+          skillIntensity: 0.32 + ease * 0.25,
+        });
+        this.motionCtl.setDirectorOverride(sB, {
+          state: "COMBAT_APPROACH",
+          x: lerp(ev.startB.x, ev.duelB.x, ease),
+          y: clamp(lerp(ev.startB.y, ev.duelB.y, ease) + arcY, 0.04, 0.42),
+          z: lerp(ev.startB.z, ev.duelZ - 0.06, ease),
+          yaw: -0.34,
+          bank: 0.11 * Math.sin(t * Math.PI),
+          pitch: 0.06 * Math.sin(t * Math.PI),
+          skillPhase: "GATHER",
+          skillSubStage: "POSE_OPEN",
+          skillProgress: t,
+          skillIntensity: 0.32 + ease * 0.25,
+        });
+      } else if (beat.name === "ATTACK_DODGE") {
+        // Attacker A lunges decisively forward (stopping strictly short of B!) while Defender B dashes/arcs back-upward (DODGE!)
+        const strike = Math.sin(t * Math.PI);
+        const dodgeArc = Math.sin(t * Math.PI);
+        const lungeX = ev.duelA.x + strike * Math.min(0.72, ev.duelHalfGap * 0.38);
+        const dodgeX = ev.duelB.x + dodgeArc * 0.72;
+        const dodgeY = clamp(ev.baseAlt + dodgeArc * 0.13, 0.05, 0.43);
+
+        this.motionCtl.setDirectorOverride(sA, {
+          state: "COMBAT_ATTACK",
+          x: lungeX,
+          y: ev.baseAlt + strike * 0.04,
+          z: ev.duelZ + 0.08,
+          yaw: 0.38,
+          bank: -0.13 * strike,
+          pitch: 0.08 * strike,
+          skillPhase: "ACTIVATE",
+          skillSubStage: "WEAPON_INTERACT",
+          skillProgress: t,
+          skillIntensity: 0.65 + strike * 0.35,
+        });
+        this.motionCtl.setDirectorOverride(sB, {
+          state: "COMBAT_DODGE",
+          x: dodgeX,
+          y: dodgeY,
+          z: clamp(ev.duelZ - dodgeArc * 0.34, -rz, rz),
+          yaw: -0.32,
+          bank: -0.14 * dodgeArc,
+          pitch: -0.07 * dodgeArc,
+          skillPhase: "PREPARE",
+          skillSubStage: "SIGNATURE_GESTURE",
+          skillProgress: t,
+          skillIntensity: 0.45 + dodgeArc * 0.20,
+        });
+      } else if (beat.name === "COUNTER_DEFEND") {
+        // Defender B springs forward into a blazing COUNTERATTACK while A braces in COMBAT_DEFEND & charges burst!
+        const counter = Math.sin(t * Math.PI);
+        if (!ev.clashStarted && this.clashVfx) {
+          const res = this.clashVfx.startClash(chA, chB, null);
+          ev.clashChannelIdx = res.channelIdx;
+          ev.clashStarted = true;
+        }
+        if (ev.clashChannelIdx !== null) {
+          this.clashVfx.setChannelState(ev.clashChannelIdx, t < 0.6 ? "CHARGE" : "LAUNCH", t < 0.6 ? t / 0.6 : (t - 0.6) / 0.4);
+        }
+
+        this.motionCtl.setDirectorOverride(sA, {
+          state: "COMBAT_DEFEND",
+          x: ev.duelA.x - counter * 0.34,
+          y: ev.baseAlt - counter * 0.03,
+          z: ev.duelZ + 0.06,
+          yaw: 0.30,
+          bank: 0.08 * counter,
+          pitch: -0.04 * counter,
+          skillPhase: "GATHER",
+          skillSubStage: "WEAPON_INTERACT",
+          skillProgress: t,
+          skillIntensity: 0.70 + t * 0.28,
+        });
+        this.motionCtl.setDirectorOverride(sB, {
+          state: "COMBAT_COUNTER",
+          x: ev.duelB.x - counter * Math.min(0.68, ev.duelHalfGap * 0.36),
+          y: ev.baseAlt + counter * 0.06,
+          z: ev.duelZ - 0.04,
+          yaw: -0.38,
+          bank: 0.14 * counter,
+          pitch: 0.07 * counter,
+          skillPhase: "ACTIVATE",
+          skillSubStage: "ELEMENTAL_ACTIVATE",
+          skillProgress: t,
+          skillIntensity: 0.78 + counter * 0.32,
+        });
+      } else if (beat.name === "CLASH") {
+        // FULL ELEMENTAL CLASH — twin beams meet at midpoint triggering authentic Genshin Elemental Reaction!
+        if (ev.clashChannelIdx !== null) {
+          const cPhase = t < 0.18 ? "LAUNCH" : t < 0.84 ? "IMPACT" : "DISSIPATE";
+          const cProg = t < 0.18 ? t / 0.18 : t < 0.84 ? (t - 0.18) / 0.66 : (t - 0.84) / 0.16;
+          this.clashVfx.setChannelState(ev.clashChannelIdx, cPhase, cProg);
+        }
+        const recoil = smoothstep(clamp((t - 0.12) / 0.75, 0, 1)) * 0.32;
+        const vib = Math.sin(clockSec * 18) * 0.025 * (1 - t);
+        this.motionCtl.setDirectorOverride(sA, {
+          state: "COMBAT_CLASH",
+          x: ev.duelA.x - recoil + vib,
+          y: ev.baseAlt + 0.05 + Math.sin(clockSec * 5) * 0.02,
+          z: ev.duelZ,
+          yaw: 0.32,
+          bank: 0.06,
+          pitch: -0.04,
+          skillPhase: "SHOWCASE",
+          skillSubStage: "CLIMAX_PEAK",
+          skillProgress: t,
+          skillIntensity: 1.05 - t * 0.12,
+        });
+        this.motionCtl.setDirectorOverride(sB, {
+          state: "COMBAT_CLASH",
+          x: ev.duelB.x + recoil - vib,
+          y: ev.baseAlt + 0.05 + Math.cos(clockSec * 5) * 0.02,
+          z: ev.duelZ,
+          yaw: -0.32,
+          bank: -0.06,
+          pitch: -0.04,
+          skillPhase: "SHOWCASE",
+          skillSubStage: "CLIMAX_PEAK",
+          skillProgress: t,
+          skillIntensity: 1.05 - t * 0.12,
+        });
+      } else if (beat.name === "AERIAL") {
+        // Dramatic aerial flourish / elevated micro-orbit before exchanging positions!
+        if (ev.clashChannelIdx !== null) {
+          this.clashVfx.setChannelState(ev.clashChannelIdx, "DISSIPATE", t);
+        }
+        const ang = t * Math.PI * 0.65;
+        const radX = ev.duelHalfGap * 0.92;
+        const airY = clamp(ev.baseAlt + 0.12 + Math.sin(t * Math.PI) * 0.06, 0.14, 0.43);
+        this.motionCtl.setDirectorOverride(sA, {
+          state: "COMBAT_AERIAL",
+          x: ev.midX - Math.cos(ang) * radX,
+          y: airY,
+          z: clamp(Math.sin(ang) * rz * 0.56, -rz * 0.85, rz * 0.85),
+          yaw: 0.24,
+          bank: -0.10,
+          pitch: 0.04,
+          skillPhase: "SHOWCASE",
+          skillSubStage: "FINALE_POSE",
+          skillProgress: t,
+          skillIntensity: 0.72 * (1 - t * 0.45),
+        });
+        this.motionCtl.setDirectorOverride(sB, {
+          state: "COMBAT_AERIAL",
+          x: ev.midX + Math.cos(ang) * radX,
+          y: airY,
+          z: clamp(-Math.sin(ang) * rz * 0.56, -rz * 0.85, rz * 0.85),
+          yaw: -0.24,
+          bank: 0.10,
+          pitch: 0.04,
+          skillPhase: "SHOWCASE",
+          skillSubStage: "FINALE_POSE",
+          skillProgress: t,
+          skillIntensity: 0.72 * (1 - t * 0.45),
+        });
+      } else if (beat.name === "RETREAT_SWAP") {
+        // POST-DUEL POSITION EXCHANGE: A flies to B's home while B flies to A's home along separated 3D Z-lanes!
+        const agA = this.motionCtl.agents[sA];
+        const agB = this.motionCtl.agents[sB];
+        if (!ev.swapCommitted) {
+          ev.retreatStartA = agA.pos.clone();
+          ev.retreatStartB = agB.pos.clone();
+          if (ev.clashChannelIdx !== null) {
+            this.clashVfx.endClash(ev.clashChannelIdx);
+            ev.clashChannelIdx = null;
+          }
+          this._commitOrderSwap(sA, sB);
+          ev.swapCommitted = true;
+          this.stats.positionSwapsCompleted++;
+        }
+        const rsA = ev.retreatStartA || ev.duelA;
+        const rsB = ev.retreatStartB || ev.duelB;
+        const crossSin = Math.sin(t * Math.PI);
+        this.motionCtl.setDirectorOverride(sA, {
+          state: "COMBAT_RETREAT",
+          x: lerp(rsA.x, agA.homeX, ease),
+          y: clamp(lerp(rsA.y, agA.homeY, ease) + crossSin * 0.10, 0.04, 0.43),
+          z: clamp(lerp(rsA.z, agA.homeZ, ease) + crossSin * rz * 0.56, -rz * 0.90, rz * 0.90),
+          yaw: clamp(Math.sign(agA.homeX - rsA.x) * 0.34, -0.38, 0.38),
+          bank: -Math.sign(agA.homeX - rsA.x) * 0.12 * crossSin,
+          pitch: 0.03 * crossSin,
+          skillPhase: "DISSIPATE",
+          skillSubStage: "RETURN_IDLE",
+          skillProgress: t,
+          skillIntensity: 0.35 * (1 - t),
+        });
+        this.motionCtl.setDirectorOverride(sB, {
+          state: "COMBAT_RETREAT",
+          x: lerp(rsB.x, agB.homeX, ease),
+          y: clamp(lerp(rsB.y, agB.homeY, ease) - crossSin * 0.03, 0.04, 0.42),
+          z: clamp(lerp(rsB.z, agB.homeZ, ease) - crossSin * rz * 0.56, -rz * 0.90, rz * 0.90),
+          yaw: clamp(Math.sign(agB.homeX - rsB.x) * 0.34, -0.38, 0.38),
+          bank: -Math.sign(agB.homeX - rsB.x) * 0.12 * crossSin,
+          pitch: -0.02 * crossSin,
+          skillPhase: "DISSIPATE",
+          skillSubStage: "RETURN_IDLE",
+          skillProgress: t,
+          skillIntensity: 0.35 * (1 - t),
+        });
+      } else if (beat.name === "RETURN") {
+        const agA = this.motionCtl.agents[sA];
+        const agB = this.motionCtl.agents[sB];
+        this.motionCtl.setDirectorOverride(sA, {
+          state: "COMBAT_RETURN",
+          x: lerp(agA.pos.x, agA.homeX, ease),
+          y: lerp(agA.pos.y, agA.homeY, ease),
+          z: lerp(agA.pos.z, agA.homeZ, ease),
+          yaw: agA.homeX < 0 ? 0.16 : -0.16,
+          bank: 0,
+          pitch: 0,
+          skillPhase: "RETURN",
+          skillSubStage: "RETURN_IDLE",
+          skillProgress: t,
+          skillIntensity: 0,
+        });
+        this.motionCtl.setDirectorOverride(sB, {
+          state: "COMBAT_RETURN",
+          x: lerp(agB.pos.x, agB.homeX, ease),
+          y: lerp(agB.pos.y, agB.homeY, ease),
+          z: lerp(agB.pos.z, agB.homeZ, ease),
+          yaw: agB.homeX < 0 ? 0.16 : -0.16,
+          bank: 0,
+          pitch: 0,
+          skillPhase: "RETURN",
+          skillSubStage: "RETURN_IDLE",
+          skillProgress: t,
+          skillIntensity: 0,
+        });
+      }
+    }
+
+    _updateDualComboEvent(ev, beat) {
+      const [sA, sB] = ev.slots;
+      const chA = this.characters[sA];
+      const chB = this.characters[sB];
+      const rz = this.motionCtl.radii.rz;
+      const t = beat.t;
+      const ease = smootherstep(t);
+
+      if (beat.name === "APPROACH") {
+        this.motionCtl.setDirectorOverride(sA, {
+          state: "INTERACT_ORBIT",
+          x: lerp(ev.startA.x, ev.midX - ev.halfGap, ease),
+          y: lerp(ev.startA.y, 0.20, ease),
+          z: lerp(ev.startA.z, 0.12 * rz, ease),
+          yaw: 0.26,
+          bank: -0.06 * Math.sin(t * Math.PI),
+          pitch: 0,
+          skillPhase: "PREPARE",
+          skillSubStage: "PREPARE",
+          skillProgress: t,
+          skillIntensity: ease * 0.35,
+        });
+        this.motionCtl.setDirectorOverride(sB, {
+          state: "INTERACT_ORBIT",
+          x: lerp(ev.startB.x, ev.midX + ev.halfGap, ease),
+          y: lerp(ev.startB.y, 0.20, ease),
+          z: lerp(ev.startB.z, -0.12 * rz, ease),
+          yaw: -0.26,
+          bank: 0.06 * Math.sin(t * Math.PI),
+          pitch: 0,
+          skillPhase: "PREPARE",
+          skillSubStage: "PREPARE",
+          skillProgress: t,
+          skillIntensity: ease * 0.35,
+        });
+      } else if (beat.name === "ORBIT") {
+        // Two gods gracefully fly a half-revolution around each other, observing & gathering harmony!
+        const ang = t * Math.PI;
+        const radX = ev.halfGap;
+        const radZ = rz * 0.54;
+        this.motionCtl.setDirectorOverride(sA, {
+          state: "INTERACT_ORBIT",
+          x: ev.midX - Math.cos(ang) * radX,
+          y: 0.21 + Math.sin(ang) * 0.08,
+          z: clamp(Math.sin(ang) * radZ, -rz * 0.85, rz * 0.85),
+          yaw: clamp(Math.cos(ang) * 0.32, -0.34, 0.34),
+          bank: -0.08 * Math.sin(ang),
+          pitch: 0,
+          skillPhase: "GATHER",
+          skillSubStage: "SIGNATURE_GESTURE",
+          skillProgress: t,
+          skillIntensity: 0.42 + t * 0.30,
+        });
+        this.motionCtl.setDirectorOverride(sB, {
+          state: "INTERACT_ORBIT",
+          x: ev.midX + Math.cos(ang) * radX,
+          y: 0.19 - Math.sin(ang) * 0.04,
+          z: clamp(-Math.sin(ang) * radZ, -rz * 0.85, rz * 0.85),
+          yaw: clamp(-Math.cos(ang) * 0.32, -0.34, 0.34),
+          bank: 0.08 * Math.sin(ang),
+          pitch: 0,
+          skillPhase: "GATHER",
+          skillSubStage: "SIGNATURE_GESTURE",
+          skillProgress: t,
+          skillIntensity: 0.42 + t * 0.30,
+        });
+      } else if (beat.name === "COMBO_CLASH") {
+        // Harmonious Dual Combo elemental convergence! (Notice A is now on right & B is on left after half-orbit!)
+        if (!ev.clashStarted && this.clashVfx) {
+          const res = this.clashVfx.startClash(chA, chB, null);
+          ev.clashChannelIdx = res.channelIdx;
+          ev.clashStarted = true;
+        }
+        if (ev.clashChannelIdx !== null) {
+          const ph = t < 0.22 ? "LAUNCH" : t < 0.82 ? "IMPACT" : "DISSIPATE";
+          const pg = t < 0.22 ? t / 0.22 : t < 0.82 ? (t - 0.22) / 0.60 : (t - 0.82) / 0.18;
+          this.clashVfx.setChannelState(ev.clashChannelIdx, ph, pg);
+        }
+        this.motionCtl.setDirectorOverride(sA, {
+          state: "COMBO_SYNC",
+          x: ev.midX + ev.halfGap,
+          y: 0.23,
+          z: 0.08 * rz,
+          yaw: -0.28,
+          bank: 0,
+          pitch: 0,
+          skillPhase: "SHOWCASE",
+          skillSubStage: "CLIMAX_PEAK",
+          skillProgress: t,
+          skillIntensity: 0.98 * (1 - t * 0.15),
+        });
+        this.motionCtl.setDirectorOverride(sB, {
+          state: "COMBO_SYNC",
+          x: ev.midX - ev.halfGap,
+          y: 0.23,
+          z: -0.08 * rz,
+          yaw: 0.28,
+          bank: 0,
+          pitch: 0,
+          skillPhase: "SHOWCASE",
+          skillSubStage: "CLIMAX_PEAK",
+          skillProgress: t,
+          skillIntensity: 0.98 * (1 - t * 0.15),
+        });
+      } else if (beat.name === "RETREAT_SWAP") {
+        const agA = this.motionCtl.agents[sA];
+        const agB = this.motionCtl.agents[sB];
+        if (!ev.swapCommitted) {
+          ev.retreatStartA = agA.pos.clone();
+          ev.retreatStartB = agB.pos.clone();
+          if (ev.clashChannelIdx !== null) {
+            this.clashVfx.endClash(ev.clashChannelIdx);
+            ev.clashChannelIdx = null;
+          }
+          this._commitOrderSwap(sA, sB);
+          ev.swapCommitted = true;
+          this.stats.positionSwapsCompleted++;
+        }
+        const rsA = ev.retreatStartA;
+        const rsB = ev.retreatStartB;
+        const cross = Math.sin(t * Math.PI);
+        this.motionCtl.setDirectorOverride(sA, {
+          state: "POSITION_SWAP",
+          x: lerp(rsA.x, agA.homeX, ease),
+          y: clamp(lerp(rsA.y, agA.homeY, ease) + cross * 0.08, 0.04, 0.42),
+          z: clamp(lerp(rsA.z, agA.homeZ, ease) + cross * 0.54 * rz, -rz * 0.90, rz * 0.90),
+          yaw: agA.homeX < 0 ? 0.16 : -0.16,
+          bank: 0,
+          pitch: 0,
+          skillPhase: "DISSIPATE",
+          skillSubStage: "RETURN_IDLE",
+          skillProgress: t,
+          skillIntensity: 0.30 * (1 - t),
+        });
+        this.motionCtl.setDirectorOverride(sB, {
+          state: "POSITION_SWAP",
+          x: lerp(rsB.x, agB.homeX, ease),
+          y: clamp(lerp(rsB.y, agB.homeY, ease) - cross * 0.02, 0.04, 0.42),
+          z: clamp(lerp(rsB.z, agB.homeZ, ease) - cross * 0.54 * rz, -rz * 0.90, rz * 0.90),
+          yaw: agB.homeX < 0 ? 0.16 : -0.16,
+          bank: 0,
+          pitch: 0,
+          skillPhase: "DISSIPATE",
+          skillSubStage: "RETURN_IDLE",
+          skillProgress: t,
+          skillIntensity: 0.30 * (1 - t),
+        });
+      } else {
+        const agA = this.motionCtl.agents[sA];
+        const agB = this.motionCtl.agents[sB];
+        this.motionCtl.setDirectorOverride(sA, {
+          state: "COMBAT_RETURN",
+          x: lerp(agA.pos.x, agA.homeX, ease), y: lerp(agA.pos.y, agA.homeY, ease), z: lerp(agA.pos.z, agA.homeZ, ease),
+          yaw: agA.homeX < 0 ? 0.16 : -0.16, bank: 0, pitch: 0, skillPhase: "RETURN", skillSubStage: "RETURN_IDLE", skillProgress: t, skillIntensity: 0,
+        });
+        this.motionCtl.setDirectorOverride(sB, {
+          state: "COMBAT_RETURN",
+          x: lerp(agB.pos.x, agB.homeX, ease), y: lerp(agB.pos.y, agB.homeY, ease), z: lerp(agB.pos.z, agB.homeZ, ease),
+          yaw: agB.homeX < 0 ? 0.16 : -0.16, bank: 0, pitch: 0, skillPhase: "RETURN", skillSubStage: "RETURN_IDLE", skillProgress: t, skillIntensity: 0,
+        });
+      }
+    }
+
+    _updateTripleComboEvent(ev, beat) {
+      const [sA, sB, sC] = ev.slots;
+      const chA = this.characters[sA];
+      const chB = this.characters[sB];
+      const chC = this.characters[sC];
+      const t = beat.t;
+      const ease = smootherstep(t);
+      const rz = this.motionCtl.radii.rz;
+
+      if (beat.name === "FORM_TRIANGLE") {
+        for (let k = 0; k < 3; k++) {
+          const sl = ev.slots[k];
+          const sp = ev.startPos[k];
+          const tp = ev.triPos[k];
+          this.motionCtl.setDirectorOverride(sl, {
+            state: "COMBAT_APPROACH",
+            x: lerp(sp.x, tp.x, ease),
+            y: lerp(sp.y, tp.y, ease) + Math.sin(t * Math.PI) * 0.06,
+            z: lerp(sp.z, tp.z, ease),
+            yaw: k === 0 ? 0.28 : k === 2 ? -0.28 : 0.0,
+            bank: 0,
+            pitch: 0,
+            skillPhase: "PREPARE",
+            skillSubStage: "PREPARE",
+            skillProgress: t,
+            skillIntensity: ease * 0.30,
+          });
+        }
+      } else if (beat.name === "SEQ_A" || beat.name === "SEQ_B" || beat.name === "SEQ_C") {
+        const activeIdx = beat.name === "SEQ_A" ? 0 : beat.name === "SEQ_B" ? 1 : 2;
+        for (let k = 0; k < 3; k++) {
+          const sl = ev.slots[k];
+          const tp = ev.triPos[k];
+          const isMe = k === activeIdx;
+          const alreadyLit = k < activeIdx;
+          this.motionCtl.setDirectorOverride(sl, {
+            state: isMe ? "COMBO_SYNC" : "COMBAT_PREP",
+            x: tp.x,
+            y: tp.y + (isMe ? Math.sin(t * Math.PI) * 0.06 : 0),
+            z: tp.z,
+            yaw: k === 0 ? 0.30 : k === 2 ? -0.30 : 0.0,
+            bank: 0,
+            pitch: 0,
+            skillPhase: isMe ? "ACTIVATE" : alreadyLit ? "GATHER" : "PREPARE",
+            skillSubStage: isMe ? "ELEMENTAL_ACTIVATE" : "POSE_OPEN",
+            skillProgress: t,
+            skillIntensity: isMe ? 0.72 + Math.sin(t * Math.PI) * 0.32 : alreadyLit ? 0.58 : 0.25,
+          });
+        }
+      } else if (beat.name === "TRI_CONVERGE") {
+        if (!ev.clashStarted && this.clashVfx) {
+          const res = this.clashVfx.startClash(chA, chC, chB);
+          ev.clashChannelIdx = res.channelIdx;
+          ev.clashStarted = true;
+        }
+        if (ev.clashChannelIdx !== null) {
+          const ph = t < 0.20 ? "LAUNCH" : t < 0.84 ? "IMPACT" : "DISSIPATE";
+          const pg = t < 0.20 ? t / 0.20 : t < 0.84 ? (t - 0.20) / 0.64 : (t - 0.84) / 0.16;
+          this.clashVfx.setChannelState(ev.clashChannelIdx, ph, pg);
+        }
+        for (let k = 0; k < 3; k++) {
+          const sl = ev.slots[k];
+          const tp = ev.triPos[k];
+          this.motionCtl.setDirectorOverride(sl, {
+            state: "COMBAT_CLASH",
+            x: tp.x,
+            y: tp.y + 0.04,
+            z: tp.z,
+            yaw: k === 0 ? 0.30 : k === 2 ? -0.30 : 0.0,
+            bank: 0,
+            pitch: 0,
+            skillPhase: "SHOWCASE",
+            skillSubStage: "CLIMAX_PEAK",
+            skillProgress: t,
+            skillIntensity: 1.02 - t * 0.16,
+          });
+        }
+      } else if (beat.name === "CYCLIC_SWAP") {
+        if (!ev.swapCommitted) {
+          if (ev.clashChannelIdx !== null) {
+            this.clashVfx.endClash(ev.clashChannelIdx);
+            ev.clashChannelIdx = null;
+          }
+          this._commitCyclicOrderRotate(sA, sB, sC);
+          ev.swapCommitted = true;
+          this.stats.positionSwapsCompleted++;
+        }
+        const zLanes = [0.56 * rz, -0.56 * rz, 0.22 * rz];
+        for (let k = 0; k < 3; k++) {
+          const sl = ev.slots[k];
+          const ag = this.motionCtl.agents[sl];
+          const tp = ev.triPos[k];
+          const cross = Math.sin(t * Math.PI);
+          this.motionCtl.setDirectorOverride(sl, {
+            state: "POSITION_SWAP",
+            x: lerp(tp.x, ag.homeX, ease),
+            y: clamp(lerp(tp.y, ag.homeY, ease) + (k === 1 ? 0.08 : 0) * cross, 0.04, 0.42),
+            z: clamp(lerp(tp.z, ag.homeZ, ease) + zLanes[k] * cross, -rz * 0.90, rz * 0.90),
+            yaw: clamp(Math.sign(ag.homeX - tp.x) * 0.32, -0.36, 0.36),
+            bank: -Math.sign(ag.homeX - tp.x) * 0.10 * cross,
+            pitch: 0,
+            skillPhase: "DISSIPATE",
+            skillSubStage: "RETURN_IDLE",
+            skillProgress: t,
+            skillIntensity: 0.28 * (1 - t),
+          });
+        }
+      } else {
+        for (let k = 0; k < 3; k++) {
+          const sl = ev.slots[k];
+          const ag = this.motionCtl.agents[sl];
+          this.motionCtl.setDirectorOverride(sl, {
+            state: "COMBAT_RETURN",
+            x: lerp(ag.pos.x, ag.homeX, ease), y: lerp(ag.pos.y, ag.homeY, ease), z: lerp(ag.pos.z, ag.homeZ, ease),
+            yaw: ag.homeX < 0 ? 0.16 : -0.16, bank: 0, pitch: 0, skillPhase: "RETURN", skillSubStage: "RETURN_IDLE", skillProgress: t, skillIntensity: 0,
+          });
+        }
+      }
+    }
+
+    _updatePositionSwapEvent(ev, beat) {
+      const rz = this.motionCtl.radii.rz;
+      const t = beat.t;
+      const ease = smootherstep(t);
+
+      if (beat.name === "SWEEP") {
+        const cross = Math.sin(t * Math.PI);
+        for (let pIdx = 0; pIdx < ev.pairData.length; pIdx++) {
+          const pd = ev.pairData[pIdx];
+          const dirA = Math.sign(pd.targetA.x - pd.startA.x) || 1;
+          const dirB = -dirA;
+
+          // Smooth non-intersecting 3D cubic Bézier curves: A sweeps foreground-up, B sweeps background-low!
+          const p1A = { x: lerp(pd.startA.x, pd.targetA.x, 0.33), y: clamp(lerp(pd.startA.y, pd.targetA.y, 0.33) + 0.13, 0.05, 0.43), z: clamp(rz * 0.68, -rz * 0.9, rz * 0.9) };
+          const p2A = { x: lerp(pd.startA.x, pd.targetA.x, 0.67), y: clamp(lerp(pd.startA.y, pd.targetA.y, 0.67) + 0.11, 0.05, 0.43), z: clamp(rz * 0.64, -rz * 0.9, rz * 0.9) };
+          evalCubic(pd.startA, p1A, p2A, pd.targetA, ease, this._tmpVec);
+          this.motionCtl.setDirectorOverride(pd.a, {
+            state: "POSITION_SWAP",
+            x: this._tmpVec.x,
+            y: this._tmpVec.y,
+            z: this._tmpVec.z,
+            yaw: dirA * 0.34,
+            bank: -dirA * 0.11 * cross,
+            pitch: 0.04 * cross,
+            skillPhase: "NONE",
+            skillSubStage: "NONE",
+            skillProgress: t,
+            skillIntensity: 0.18 * cross,
+          });
+
+          const p1B = { x: lerp(pd.startB.x, pd.targetB.x, 0.33), y: clamp(lerp(pd.startB.y, pd.targetB.y, 0.33) - 0.02, 0.03, 0.40), z: clamp(-rz * 0.68, -rz * 0.9, rz * 0.9) };
+          const p2B = { x: lerp(pd.startB.x, pd.targetB.x, 0.67), y: clamp(lerp(pd.startB.y, pd.targetB.y, 0.67) - 0.01, 0.03, 0.40), z: clamp(-rz * 0.64, -rz * 0.9, rz * 0.9) };
+          evalCubic(pd.startB, p1B, p2B, pd.targetB, ease, this._tmpVec);
+          this.motionCtl.setDirectorOverride(pd.b, {
+            state: "POSITION_SWAP",
+            x: this._tmpVec.x,
+            y: this._tmpVec.y,
+            z: this._tmpVec.z,
+            yaw: dirB * 0.34,
+            bank: -dirB * 0.11 * cross,
+            pitch: -0.02 * cross,
+            skillPhase: "NONE",
+            skillSubStage: "NONE",
+            skillProgress: t,
+            skillIntensity: 0.18 * cross,
+          });
+        }
+      } else {
+        if (!ev.swapCommitted) {
+          for (const pd of ev.pairData) {
+            this._commitOrderSwap(pd.a, pd.b);
+          }
+          ev.swapCommitted = true;
+          this.stats.positionSwapsCompleted += ev.pairData.length;
+        }
+        for (const sl of ev.slots) {
+          const ag = this.motionCtl.agents[sl];
+          this.motionCtl.setDirectorOverride(sl, {
+            state: "COMBAT_RETURN",
+            x: lerp(ag.pos.x, ag.homeX, ease), y: lerp(ag.pos.y, ag.homeY, ease), z: lerp(ag.pos.z, ag.homeZ, ease),
+            yaw: ag.homeX < 0 ? 0.16 : -0.16, bank: 0, pitch: 0, skillPhase: "NONE", skillSubStage: "NONE", skillProgress: t, skillIntensity: 0,
+          });
+        }
+      }
+    }
+
+    _updateTeamShowcaseEvent(ev, beat) {
+      const n = ev.slots.length;
+      for (let k = 0; k < n; k++) {
+        const triggerAt = (k / Math.max(1, n)) * 0.72;
+        if (beat.t >= triggerAt && !ev.triggeredFlags[k]) {
+          ev.triggeredFlags[k] = true;
+          const ch = this.characters[ev.slots[k]];
+          if (ch) this.motionCtl.triggerSkill(ch.id, true);
+        }
+      }
+    }
+
+    _scheduleNextAutoEvent() {
+      const mode = EVENT_MODES[this._eventSeqCursor % EVENT_MODES.length];
+      this._eventSeqCursor++;
+
+      let ok = false;
+      if (mode === "DUEL_CLASH") ok = this.triggerDuel(null, null, false);
+      else if (mode === "AERIAL_COMBAT") ok = this.triggerDuel(null, null, true);
+      else if (mode === "DUAL_COMBO") ok = this.triggerDualCombo(null, null);
+      else if (mode === "TRIPLE_COMBO") ok = this.triggerTripleCombo(null, null, null);
+      else if (mode === "POSITION_SWAP") ok = this.triggerPositionSwap(null, null);
+      else if (mode === "DIVINE_TEAM_SHOWCASE") ok = this.triggerTeamShowcase();
+
+      if (!ok) {
+        ok = this.triggerDuel(null, null, false) || this.triggerPositionSwap(null, null);
+      }
+      this._eventCooldown = ok ? 2.4 + this.rng() * 1.4 : 1.2;
+    }
+
+    update(dt, clockSec) {
+      const safeDt = Math.min(0.05, Math.max(0.001, dt));
+
+      // Gentle ambient formation cycling when no duel/combo is active
+      if (!this.activeEvent) {
+        this._formationHoldTimer -= safeDt;
+        if (this._formationHoldTimer <= 0) {
+          const ambientFormations = ["HORIZONTAL", "ARC", "DIVINE_ORBIT", "CELESTIAL_TIERS"];
+          const nextF = ambientFormations[this._formationCycleIdx % ambientFormations.length];
+          this._formationCycleIdx++;
+          this._applyFormationTargets(nextF, false);
+          this._formationHoldTimer = 11.0 + this.rng() * 4.0;
+        }
+
+        this._eventCooldown -= safeDt;
+        if (this._eventCooldown <= 0) {
+          this._scheduleNextAutoEvent();
+        }
+        return;
+      }
+
+      const ev = this.activeEvent;
+      ev.elapsed += safeDt;
+      const beat = this._getBeatInfo(ev);
+
+      if (beat.done) {
+        if (ev.kind === "DUEL_CLASH") this.stats.duelsCompleted++;
+        else if (ev.kind === "AERIAL_COMBAT") this.stats.aerialCombatsCompleted++;
+        else if (ev.kind === "DUAL_COMBO") this.stats.dualCombosCompleted++;
+        else if (ev.kind === "TRIPLE_COMBO") this.stats.tripleCombosCompleted++;
+        else if (ev.kind === "DIVINE_TEAM_SHOWCASE") this.stats.teamShowcasesCompleted++;
+
+        this._releaseEventParticipants(ev);
+        this.activeEvent = null;
+        this._eventCooldown = 2.4 + this.rng() * 1.4;
+        return;
+      }
+
+      if (ev.kind === "DUEL_CLASH" || ev.kind === "AERIAL_COMBAT") {
+        this._updateDuelEvent(ev, beat, clockSec);
+      } else if (ev.kind === "DUAL_COMBO") {
+        this._updateDualComboEvent(ev, beat);
+      } else if (ev.kind === "TRIPLE_COMBO") {
+        this._updateTripleComboEvent(ev, beat);
+      } else if (ev.kind === "POSITION_SWAP") {
+        this._updatePositionSwapEvent(ev, beat);
+      } else if (ev.kind === "DIVINE_TEAM_SHOWCASE") {
+        this._updateTeamShowcaseEvent(ev, beat);
+      }
+    }
+
+    getDiagnostics() {
+      const ev = this.activeEvent;
+      const beat = ev ? this._getBeatInfo(ev) : null;
+      return {
+        currentFormation: this.currentFormation,
+        availableFormations: FORMATIONS,
+        slotOrder: this.slotOrder.slice(),
+        slotOrderIds: this.slotOrder.map((idx) => this.characters[idx]?.id || null),
+        activeEvent: ev
+          ? {
+              kind: ev.kind,
+              beat: beat?.name || "NONE",
+              beatProgress: Number((beat?.t || 0).toFixed(2)),
+              participants: ev.slots.map((idx) => this.characters[idx]?.id || null),
+            }
+          : null,
+        participationCounts: this.characters.map((c, idx) => ({ id: c.id, count: this.interactionCounts[idx] })),
+        stats: { ...this.stats },
+      };
+    }
+
+    dispose() {
+      if (this.activeEvent) {
+        this._releaseEventParticipants(this.activeEvent);
+        this.activeEvent = null;
+      }
+    }
+  }
+
+  global.OmodaArchonsInteractionDirector = Object.freeze({
+    InteractionCombatDirector,
+    FORMATIONS,
+    EVENT_MODES,
+  });
+})(globalThis);
+
+;
 /* === MODULE: cockpit/archons/archons-stage-bootstrap.js === */
 /* ==========================================================================
    OMODA C5 LUXURY — GENSHIN IMPACT: DIVINE GODS OF TEYVAT (v34)
@@ -24093,6 +26679,8 @@ globalThis.OMODA_ARCHON_ATLASES = {"venti":{"atlas":"data:image/webp;base64,UklG
     const { MoonlightVFXManager } = global.OmodaArchonsMoonlightVFX;
     const FacialAnimationController = global.OmodaArchonsFacial?.FacialAnimationController || null;
     const AuraSphereManager = global.OmodaArchonsAuraSphere?.AuraSphereManager || null;
+    const ElementalClashVFXManager = global.OmodaArchonsClashVFX?.ElementalClashVFXManager || null;
+    const InteractionCombatDirector = global.OmodaArchonsInteractionDirector?.InteractionCombatDirector || null;
 
     const perf = new PerformanceManager(global.innerWidth || 1440);
     let sceneMgr;
@@ -24116,6 +26704,10 @@ globalThis.OMODA_ARCHON_ATLASES = {"venti":{"atlas":"data:image/webp;base64,UklG
     const skillMgr = new SkillShowcaseManager(sceneMgr.scene, characters, perf);
     const elemVfx = new ElementalVFXManager(sceneMgr.scene, characters, perf);
     const moonVfx = new MoonlightVFXManager(sceneMgr.scene, columbinaRig, perf);
+    const clashVfx = ElementalClashVFXManager ? new ElementalClashVFXManager(sceneMgr.scene, perf) : null;
+    const interactionDir = InteractionCombatDirector
+      ? new InteractionCombatDirector(characters, motionCtl, clashVfx)
+      : null;
 
     // Wire zero-GC atomic slot rotation: ROTATE_EXIT (opacity 0) -> swap texture/rig + sync Aura/Elemental/Skill VFX -> ENTRANCE!
     motionCtl.setSlotRotateCallback((slotIndex, forcedNextId) => {
@@ -24159,6 +26751,7 @@ globalThis.OMODA_ARCHON_ATLASES = {"venti":{"atlas":"data:image/webp;base64,UklG
       const radii = sceneMgr.resize();
       lightingMgr.syncFrustum(radii.rx);
       motionCtl.rebuildCurve(radii);
+      interactionDir?.onResize();
       elemVfx.resetTrails();
       moonVfx.resetTrails();
       if (perf.reducedMotion || paused) {
@@ -24288,12 +26881,14 @@ globalThis.OMODA_ARCHON_ATLASES = {"venti":{"atlas":"data:image/webp;base64,UklG
       motionCtl.setSpeedScale(motionCtl._manualSpeedScale ?? 1.0);
 
       // Single coordinated pipeline (ZERO extra RAF loops!)
+      interactionDir?.update(effDt, clockSec);
       motionCtl.update(effDt, clockSec);
       animMgr.update(effDt, clockSec);
       facialMgr?.update(effDt, clockSec);
       sceneMgr.scene.updateMatrixWorld(false);
       auraMgr?.update(effDt, clockSec);
       skillMgr.update(effDt, clockSec);
+      clashVfx?.update(effDt, clockSec);
       lightingMgr.update(characters, clockSec);
       elemVfx.update(effDt, clockSec);
       moonVfx.update(effDt, clockSec);
@@ -24369,6 +26964,25 @@ globalThis.OMODA_ARCHON_ATLASES = {"venti":{"atlas":"data:image/webp;base64,UklG
       summonCharacter(charId) {
         return motionCtl.summonCharacter(charId);
       },
+      // v35 Divine Interaction, Elemental Combat, Dynamic Formation & Position Exchange API (zero UI!)
+      triggerDuel(charA, charB, aerial = false) {
+        return interactionDir ? interactionDir.triggerDuel(charA, charB, aerial) : false;
+      },
+      triggerDualCombo(charA, charB) {
+        return interactionDir ? interactionDir.triggerDualCombo(charA, charB) : false;
+      },
+      triggerTripleCombo(charA, charB, charC) {
+        return interactionDir ? interactionDir.triggerTripleCombo(charA, charB, charC) : false;
+      },
+      triggerPositionSwap(charA, charB) {
+        return interactionDir ? interactionDir.triggerPositionSwap(charA, charB) : false;
+      },
+      triggerTeamShowcase() {
+        return interactionDir ? interactionDir.triggerTeamShowcase() : false;
+      },
+      setFormation(formationName) {
+        return interactionDir ? interactionDir.setFormation(formationName) : false;
+      },
       getCollectionLibrary() {
         const lib = global.OmodaDivineCollection;
         return lib
@@ -24410,12 +27024,14 @@ globalThis.OMODA_ARCHON_ATLASES = {"venti":{"atlas":"data:image/webp;base64,UklG
         return {
           renderer: "Three.js WebGL",
           threeVersion: global.THREE?.REVISION || "unknown",
-          assetMode: "volumetric-2.5d-pbr-relief-master-art-v34",
+          assetMode: "volumetric-2.5d-pbr-relief-combat-interaction-v35",
           styleProfile: "reference2-celestial-master-chibi",
           honestRenderingDisclosure:
-            "16x16 convex subdivided 6-part articulated volumetric 2.5D/3D PBR relief rigs driven by 21 1:1 Studio Master Chibi Artworks (hot-swap ready for external GLB meshes)",
+            "16x16 convex subdivided 6-part articulated volumetric 2.5D/3D PBR relief rigs driven by 21 1:1 Studio Master Chibi Artworks with Divine Interaction, Elemental Combat, Dynamic Formations & Position Exchange",
           auraSphereActive: Boolean(auraMgr),
           triluneColumbinaSpotlight: Boolean(columbinaRig?.isPrioritySpotlight && moonVfx?.moonRings?.length === 3),
+          interactionDirectorActive: Boolean(interactionDir),
+          elementalClashVfxActive: Boolean(clashVfx),
           showcaseStageCount: 8,
           facialSystemActive: Boolean(facialMgr),
           autoSpinningEnabled: false,
@@ -24425,6 +27041,8 @@ globalThis.OMODA_ARCHON_ATLASES = {"venti":{"atlas":"data:image/webp;base64,UklG
           totalTriangles,
           collectionSummary: lib ? lib.getCatalogSummary() : null,
           rotation: charMgr.getRotationDiagnostics(),
+          interaction: interactionDir ? interactionDir.getDiagnostics() : null,
+          clashVfx: clashVfx ? clashVfx.getDiagnostics() : null,
           viewport: { width: sceneMgr.width, height: sceneMgr.height },
           trackRadii: { ...sceneMgr.trackRadii },
           performance: perf.getDiagnostics(),
@@ -24479,6 +27097,8 @@ globalThis.OMODA_ARCHON_ATLASES = {"venti":{"atlas":"data:image/webp;base64,UklG
         canvasEl.removeEventListener("pointercancel", onPointerCancel);
         canvasEl.removeEventListener("webglcontextlost", onContextLost);
         canvasEl.removeEventListener("webglcontextrestored", onContextRestored);
+        interactionDir?.dispose();
+        clashVfx?.dispose();
         auraMgr?.dispose();
         skillMgr.dispose();
         elemVfx.dispose();
