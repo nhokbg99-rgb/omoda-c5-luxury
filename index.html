@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b0f19">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-bcSSGyYjZ1NRpYYs6APO7bvfsQ16nLGyNVP0vSvCsdo=&#x27; https://maps.googleapis.com https://maps.gstatic.com https://www.youtube.com https://s.ytimg.com https://www.youtube-nocookie.com; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://fonts.googleapis.com; font-src &#x27;self&#x27; data: https://fonts.gstatic.com; img-src &#x27;self&#x27; data: blob: https://i.ytimg.com https://i1.ytimg.com https://i2.ytimg.com https://i3.ytimg.com https://i4.ytimg.com https://maps.googleapis.com https://maps.gstatic.com https://tile.openstreetmap.org; connect-src &#x27;self&#x27; https:; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://vtvgo.vn; media-src &#x27;self&#x27; data: blob: https:; manifest-src &#x27;self&#x27;; worker-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-sRU+30NzqMt7+R6pyWhhlfX36Ek/gYrkej2O3JW/Lx4=&#x27; https://maps.googleapis.com https://maps.gstatic.com https://www.youtube.com https://s.ytimg.com https://www.youtube-nocookie.com; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://fonts.googleapis.com; font-src &#x27;self&#x27; data: https://fonts.gstatic.com; img-src &#x27;self&#x27; data: blob: https://i.ytimg.com https://i1.ytimg.com https://i2.ytimg.com https://i3.ytimg.com https://i4.ytimg.com https://maps.googleapis.com https://maps.gstatic.com https://tile.openstreetmap.org; connect-src &#x27;self&#x27; https:; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://vtvgo.vn; media-src &#x27;self&#x27; data: blob: https:; manifest-src &#x27;self&#x27;; worker-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
 <title>PHAN ĐẠI VƯƠNG • Omoda C5 Luxury</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMxMTE1MWQiLz48cGF0aCBkPSJNMTQgMTUgMzIgNDkgNTAgMTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmNDA1NSIgc3Ryb2tlLXdpZHRoPSI5Ii8+PC9zdmc+">
 <style>/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */
@@ -10987,7 +10987,7 @@ globalThis.OMODA_HUTAO_TRANSPARENT_ART="data:image/webp;base64,UklGRjSUAABXRUJQV
   }
 
   /* 3D Perspective-Accurate Rotating Multi-Spoke Alloy Wheel (Front & Rear near wheels) */
-  function drawNearAlloyWheel(ctx, box, wh, angleRad, speedKmh, envLight, ambientDim, clockSec) {
+  function drawProceduralAlloyWheel(ctx, box, wh, angleRad, speedKmh, envLight, ambientDim, clockSec) {
     const cx = box.x + wh.cx * box.w;
     const cy = box.y + wh.cy * box.h;
     const rx = wh.rx * box.w;
@@ -11148,6 +11148,83 @@ globalThis.OMODA_HUTAO_TRANSPARENT_ART="data:image/webp;base64,UklGRjSUAABXRUJQV
     ctx.arc(0, 0, R * 0.158, 0, Math.PI * 2);
     ctx.fill();
 
+    ctx.restore();
+  }
+
+  /*
+   * Native OMODA alloy texture rotation.
+   * The body-shell art has transparent wheel apertures; the paired full-car render
+   * contains the matching factory-style wheel face at the exact same 1024x499
+   * coordinates. Rotate that original image region rather than inventing a new rim.
+   * This remains a 2D image-layer simulation, not a 3D wheel mesh.
+   */
+  function drawNearAlloyWheel(ctx, box, wh, angleRad, speedKmh, envLight, ambientDim, clockSec, rimImage) {
+    const imageReady = rimImage && rimImage.complete && rimImage.naturalWidth > 0 && rimImage.naturalHeight > 0;
+    if (!imageReady) {
+      drawProceduralAlloyWheel(ctx, box, wh, angleRad, speedKmh, envLight, ambientDim, clockSec);
+      return;
+    }
+
+    const cx = box.x + wh.cx * box.w;
+    const cy = box.y + wh.cy * box.h;
+    const rx = wh.rx * box.w;
+    const ry = wh.ry * box.h;
+    const R = ry;
+    const squashX = rx / Math.max(1, ry);
+    const sourceCx = wh.cx * rimImage.naturalWidth;
+    const sourceCy = wh.cy * rimImage.naturalHeight;
+    const sourceRx = wh.rx * rimImage.naturalWidth;
+    const sourceRy = wh.ry * rimImage.naturalHeight;
+    const sourceX = Math.max(0, sourceCx - sourceRx);
+    const sourceY = Math.max(0, sourceCy - sourceRy);
+    const sourceW = Math.min(sourceRx * 2, rimImage.naturalWidth - sourceX);
+    const sourceH = Math.min(sourceRy * 2, rimImage.naturalHeight - sourceY);
+    const rpmBlur = clamp((speedKmh - 16) / 100, 0, 1);
+    const dimMul = 1 - ambientDim * 0.42;
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(wh.tilt);
+    ctx.scale(squashX, 1);
+
+    // Match the transparent aperture precisely; the tire sidewall remains on the body shell.
+    ctx.beginPath();
+    ctx.arc(0, 0, R * 0.985, 0, Math.PI * 2);
+    ctx.clip();
+
+    // Rotate only the native wheel artwork; never rotate the vehicle body image.
+    ctx.save();
+    ctx.rotate(angleRad);
+    ctx.drawImage(rimImage, sourceX, sourceY, sourceW, sourceH, -R, -R, R * 2, R * 2);
+    ctx.restore();
+
+    // Low-energy rotational sheen: keep original spokes legible instead of washing them out.
+    if (rpmBlur > 0.025) {
+      ctx.save();
+      ctx.rotate(angleRad * 0.28);
+      ctx.lineCap = 'round';
+      for (let i = 0; i < 4; i++) {
+        const radius = R * (0.44 + i * 0.115);
+        const start = i * 1.37 + angleRad * 0.22;
+        ctx.strokeStyle = `rgba(235, 244, 255, ${(rpmBlur * (0.035 + i * 0.009) * dimMul).toFixed(3)})`;
+        ctx.lineWidth = Math.max(0.8, R * 0.018);
+        ctx.beginPath();
+        ctx.arc(0, 0, radius, start, start + 0.22 + rpmBlur * 0.30);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // Subtle ambient tint follows the same environment light as the body paint.
+    const sheen = ctx.createLinearGradient(-R * 0.7, -R * 0.85, R * 0.7, R * 0.85);
+    sheen.addColorStop(0, `rgba(${envLight.r}, ${envLight.g}, ${envLight.b}, ${(0.075 * dimMul + Math.sin(clockSec * 0.8) * 0.008).toFixed(3)})`);
+    sheen.addColorStop(0.42, 'rgba(255, 255, 255, 0)');
+    sheen.addColorStop(0.72, 'rgba(0, 0, 0, 0)');
+    sheen.addColorStop(1, `rgba(4, 7, 14, ${(0.20 + ambientDim * 0.18).toFixed(3)})`);
+    ctx.fillStyle = sheen;
+    ctx.beginPath();
+    ctx.arc(0, 0, R * 0.985, 0, Math.PI * 2);
+    ctx.fill();
     ctx.restore();
   }
 
@@ -11756,7 +11833,7 @@ globalThis.OMODA_HUTAO_TRANSPARENT_ART="data:image/webp;base64,UklGRjSUAABXRUJQV
 
       // Synchronized Front & Rear 3D Rotating Multi-Spoke Alloy Wheels
       for (const wh of NEAR_WHEELS) {
-        drawNearAlloyWheel(ctx, box, wh, wheelAngle, cur.speedKmh, envLight, cur.ambientDim, clockSec);
+        drawNearAlloyWheel(ctx, box, wh, wheelAngle, cur.speedKmh, envLight, cur.ambientDim, clockSec, reflectImg);
       }
 
       // Physically Lit Soul Red Metallic OMODA C5 Body Shell
@@ -30614,7 +30691,7 @@ globalThis.OMODA_HUTAO_ATLAS = {"id":"hutao","atlas":"data:image/webp;base64,Ukl
         if(delta>physicalLimit || (accuracy>120&&previous.accuracy<30)) return null;
         const canEstimate=accuracy<=20&&previous.accuracy<=20&&dt>=1.5;
         if(canEstimate&&delta>Math.max(9,uncertainty*1.35)&&delta/dt<60){
-          if(rawSpeedKmh===null){rawSpeedKmh=delta/dt*3.6;speedSource="derived";}
+          if(rawSpeedKmh===null||rawSpeedKmh===0){rawSpeedKmh=delta/dt*3.6;speedSource="derived";}
           if(heading===null){heading=bearing(a,current);headingEstimated=true;}
         }else if(rawSpeedKmh===null&&canEstimate&&accuracy<=9&&previous.accuracy<=9&&delta<=Math.min(2.2,dt*.55)){
           // Require sustained high-quality stillness over several samples. Otherwise show no speed.
